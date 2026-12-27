@@ -146,12 +146,80 @@ Each entry: the decision, the reason, and what was rejected.
   pair stands as far apart as in Regular, in gaps of "nn". It only pulls, by at most 45% of the apostrophe's
   width, and never nearer than 0.25 gaps. In the round drawing the apostrophe and the curly quotes are
   scaled towards their top: 100% at the Regular stem, 72% from the stem of weight 800 (`QUOTE`). The owner
-  chose 72% from three pictures on 2026-12-27.
+  chose 72% from three pictures on 2026-12-27. The low quotes „ and ‚ follow, scaled towards the baseline
+  (`LOW_QUOTES`), because „ next to a smaller “ looked like two fonts. The comma keeps its size.
 - **Why:** bold letters stand closer together, but the apostrophe had the same kerning in every weight, so
   it stood 1.06 gaps from `д` in Black against 0.87 in Regular. Fixel pulls it in the same way.
 - **Rejected:** shrinking only the apostrophe (’ and ” would differ in English text); changing the sharp
   sources (D7); pulling `ку` together to even out `кую` (the sharp tips of к and у would touch, and
   `check_cyrillic.py` failed in 36 styles), so only `ую` is pushed apart.
+
+### D24. Heavy round letters give back the side room that rounding opened
+- **Decision:** in the round drawing a letter is moved and its advance reduced by 80% (`TRIM`) of the distance
+  between its sharp and its round outline on each side. The share grows with weight like the quote size: 0 at
+  the Regular stem, full from the stem of weight 800. Accented letters take the values of their letter.
+  The owner chose 80% from pictures of 50%, 80% and 100% on 2026-12-27. Later the same day the start moved
+  below Regular (`TRIM_FROM` 0.03 of the em), so Regular gives back 46% of the full share, and the marks
+  `, . ; : …` give back half of their left side room in every weight (`STOP_TRIM`): the owner marked `к,`,
+  `а,` and `я.` as too wide at Regular and chose the strongest of three pictures.
+- **Why:** rounding takes the tip off a diagonal end. In Black the leg of K ends 197 units further left, so
+  `K,` stood 378 units apart against 314 for `H,`, and `жж` in Black display had a wide gap where the sharp
+  letters touch.
+- **Rejected:** kerning. It is shared by the sharp and the round design, and the sharp `ж` already touch, so
+  no pull was possible there. Separate kerning for the round design would need 85 more full masters.
+- **Guard:** the first build failed both spacing checks in 11 styles (`Kg` 5% of `nn` in bold slanted display,
+  `RY` 3% in wide Black). Kerning tucks such pairs together for the sharp tips. Now every kerned pair keeps
+  0.3 of the gap in `nn` (`CLOSE`; the checks ask for 0.2), and a neighbour of ї 20 units, kerned or not; the
+  two sides involved give back less. One tight pair holds a whole side in that master. Punctuation counts as
+  a neighbour (`k–`, `x–` failed without it).
+- **Between masters:** at opsz 144, weight 700, width 25 the kerning of `ОУ` is -44 against -15 and -17 at the
+  masters around it, so pairs came within 6% of `нн` there. Two narrow rules: condensed display masters count
+  every pair as tightly kerned as in the tightest display master (`TIGHT_IN`), and the weight 700 display
+  master gives back at most the mean of its lighter and heavier neighbour (`BETWEEN`).
+- **Tried and dropped:** the tightest kerning of all masters, for all masters. It cancelled nearly every change.
+- **Cost:** these letters are narrower when round, so a line can reflow when roundness changes.
+
+### D25. Small counters lose their corners in the round drawing
+- **Decision:** a counter with corners that is smaller than 1.2 stems is rounded, fully below 0.6 stems
+  (`HOLE`, `HOLE_ROUND`). A drawn hole (я, R) has its corners rounded. A counter left between overlapping
+  shapes (д, Д, A) gets a small patch in each corner; in the sharp drawing the patch has no size.
+- **Why:** in Black display the counter of `д` was a sharp box next to the round dot counters of `о` and `а`.
+- **Rejected:** merging the overlapping shapes, which would change the point structure of 85 masters.
+
+### D26. The round apostrophe stands lower
+- **Decision:** in the round design the apostrophe and the raised quotes (’ ‘ ” “ ʼ) shrink towards their
+  lower end, not their top, and stand 120 units lower in every weight, Regular included (`QUOTE_DROP`,
+  `QUOTE_ANCHOR`). The owner chose 120 from pictures of 0, 60 and 120 on 2026-12-27.
+- **Why:** shrinking towards the top lifted the lower end in bold, so the mark floated above the small letters.
+- **Kerning:** `ukrainian_pairs.py` measures each apostrophe pair at the drawn and at the lower place and takes
+  the nearer one, because kerning is shared (`’я` in Black display came within 17% of `нн` before).
+- **Not changed:** the sharp design, and the straight quote `'`.
+
+### D27. The bowl of я follows its leg
+- **Decision:** in the round drawing the bowl of `я` and `Я` is scaled towards the stem until its edge has moved
+  in as far as rounding shortened the leg (`BOWL` 1.0, `BOWLS`). The change fades out over the bar under the
+  counter. The owner chose the full amount over half from pictures on 2026-12-27.
+- **Why:** the rounded leg ends further right, so in Black the bowl overhung it and the letter looked top-heavy.
+- **Rejected:** a longer leg, which would undo the rounding at its end.
+
+### D28. A stroke end that points sideways is a round cap
+- **Decision:** the two corners of a hook or tail end share the cut between them half way between "the same
+  radius" and "the same length" (`END_SPLIT` 0.5), and their cuts may follow the side round a bend of 110°
+  instead of 60° (`END_BEND`). Ends that stand on a line are unchanged, and so are punctuation and quotes: the tail of a comma stays thin. Corners from 30° are rounded (`CORNER`).
+  The owner saw two rounds of pictures on 2026-12-27 and chose the rounder one.
+- **Why:** the inner side of a short hook is one tight curve, so the inner corner got a small radius and the
+  outer one a large one, and the end looked like a beak.
+- **Rejected:** half the cut for each corner (`END_SPLIT` 1), which made the arms of `r` and `f` straight.
+- **Exception:** `r`, see D29.
+
+### D29. The arm of round r is longer in heavy weights
+- **Decision:** in the round drawing the arm of `r` is stretched away from the stem by 80% of its length from
+  weight 800 up (`ARM_OUT`, growing from Regular), and the advance grows by the same amount. `r` is left out of
+  the round caps of D28 (`NO_CAPS`). The owner chose 80% from pictures of 80%, 110% and 140% on 2026-12-27.
+- **Why:** in Black the arm is 227 units long and 342 thick, also in the sharp design, so any round end ate
+  the whole arm: the cap of D28 made it a pointed wedge. A first try that only gave back what rounding took
+  changed nothing, because rounding took almost nothing.
+- **Cost:** round `r` is wider than sharp `r` in heavy weights.
 
 ### D22. The uniformity check reports, it does not fail the build
 - **Decision:** `tools/check_uniformity.py` compares the font with itself and lists uneven kerning. It is

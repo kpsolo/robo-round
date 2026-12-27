@@ -26,7 +26,15 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | Round stems looked shorter than round letters, because a round end touches the line in one point | In the round version, stems, legs and the foot of `a` pass the line by 16 to 24 units (`o` passes it by 30). Widths and spacing stay the same |
 | `KA` stood far apart in bold display styles: 152 units at weight 600, with `AA` at 63 | The pair is pushed apart by 30 instead of 67 there, so it stands 115 apart. Weight 400 and Regular do not change |
 | The apostrophe stood far from its letters in bold styles: `д’` 0 kerning in Black, where Regular spacing would need 76 units less | Lowercase letters and the apostrophe (’ ' ʼ) stand as far apart in every style as in Regular, measured in gaps of "nn": `д’` −38 at weight 700, −76 in Black. Next to ї the apostrophe may come 40% nearer to the dots than another dot |
-| The apostrophe looked too heavy in bold round styles | In the round version the apostrophe and curly quotes shrink with weight: full size in Regular, 72% from weight 800 up. The space on both sides stays |
+| The apostrophe looked too heavy in bold round styles | In the round version the apostrophe and curly quotes shrink with weight: full size in Regular, 72% from weight 800 up. The space on both sides stays. The low quotes „ and ‚ shrink the same way, towards the baseline, so „…“ pairs match |
+| In heavy round styles `ж`, `к`, `К`, `у`, `я` stood far from their neighbours and from the comma: rounding takes the tip off a leg (K in Black: 197 units on the right) | A heavy round letter gives back 80% of the side room that rounding opened, on each side (`TRIM`). It grows with the stem (`TRIM_FROM`): 46% of that at Regular, full from weight 800. Accented letters follow their letter. A pair that kerning already tucks together keeps 0.3 of the gap in `nn` (`CLOSE`), and a neighbour of ї 20 units, so a side gives back less where such a pair is tight. The sharp design is unchanged |
+| The round apostrophe sat too high, more so in bold, where it shrank towards its top | In the round design the apostrophe and the raised quotes shrink towards their lower end and stand 120 units lower in every weight (`QUOTE_DROP`). The owner chose 120 from pictures of 0, 60 and 120 |
+| The comma and the full stop stood far from the letter before them in the round design (`к,` 375 units at Regular against 264 sharp) | In the round design `, . ; : …` give back half of their left side room in every weight (`STOP_TRIM`), and letters with legs also move closer at Regular. The owner chose this from pictures of three strengths |
+| In heavy round styles the bowl of `я` overhung its leg, which rounding had shortened | In the round design the bowl of `я` and `Я` moves in towards the stem by as much as the leg lost (`BOWL`). Nothing where the leg keeps its length |
+| Hook ends in heavy round styles looked like beaks (`л`, `у`, `f`, `j`, `t`, `r`): one corner of the end got a large radius and the other a small one | An end that points sideways is now a round cap: its two corners share the cut half way between the same radius and the same length (`END_SPLIT`), and a cut may follow the hook round a bend of 110° (`END_BEND`) |
+| The left tip of `4` had one round and one sharp corner | Corners from 30° are rounded, not 35° (`CORNER`). This adds 6 corners in 5 glyphs: `4`, `Z`, `δ`, `ŋ` and the tabular `4` |
+| The arm of round `r` was a short pointed wedge in heavy styles | The arm is 80% longer from weight 800 up (`ARM_OUT`; nothing at Regular) and the letter is as much wider; its end keeps the plain corner rounding (`NO_CAPS`), which gives a level top and a blunt round end. `ŕ`, `ř`, `ŗ` follow |
+| The counter of `д` (and `Д`, `я`, `A`, `R`) stayed a sharp box in heavy round styles | A counter smaller than 1.2 stems gets round corners, fully below 0.6 stems (`HOLE`). Regular is unchanged |
 | In `кую` the gap after у looked smaller than the gap before it | `ую` is pushed apart by 0.045 of the gap in "nn": 13 units in Regular, 12 at weight 700 |
 
 ![Kerning and bold dots before and after](images/kerning-and-dots.svg)
@@ -65,9 +73,21 @@ That master has no kerning of its own.
   because the tool sees one drawing at a time. Dots drawn with their letter (i, j, ї, !) keep 90% of their gap.
 - The small apostrophe in Black display is close in size to the dots of ї, so `’ї` can read as three dots.
   The owner chose this size from pictures.
+- Heavy round letters with diagonal ends are narrower than their sharp form, so text can reflow when roundness
+  changes. The owner chose 80% from pictures on 2026-12-27; at 80% `жж` almost touch in Black display.
+- How much a letter gives back differs between masters, because one tight kerned pair holds a whole side: in Black
+  display `K` gives back less on the right than in Black text. `K,` in Black display is still wider than `H,`.
+- Condensed display masters give back least: there every pair counts as kerned as tightly as in the tightest
+  display master (`TIGHT_IN`), because kerning between masters is tighter than at them.
+- A glyph made of two letters (a ligature drawn from parts) keeps its width, while its letters move.
+- A counter that is one self-crossing outline (`4`, `e`) is not rounded.
+- With the longer arm of `r`, a comma or full stop after it stands further from the stem than before.
+- The bowl rule covers `я` and `Я` only. Latin `R`, their mirror image, is unchanged; nobody has asked for it.
 - `ку` is not pulled together, although it looks loose in bold round styles (198 units at weight 700, `нн` 260).
   With sharp corners the tips are 9 to 30 units apart, and kerning is the same for both.
-- Ends that point sideways are not lengthened: the hook of `t`, the foot of `Л`, arms and crossbars.
+- Ends that point sideways are round caps but are not lengthened: the hook of `t`, the foot of `Л`, arms and
+  crossbars. A small notch stays where a short hook meets its stem.
+- The owner marked the crossbar of `t` (2026-12-27) and then skipped the question of what to change there.
   Lengthening the foot of `Л` put it 2 units from `Е` at weight 600, display size.
 
 **Known limits of the kerning:** `Ty` and `Ту` almost touch in wide Black with sharp corners, without any kerning. `F.` is not kerned in the

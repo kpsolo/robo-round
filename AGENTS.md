@@ -30,8 +30,8 @@ Run from the repository root. Python is `.venv\Scripts\python.exe -X utf8` (setu
 
 | Goal | Command | Time |
 |---|---|---|
-| Build everything and check it | `tools\build.py` | 3 to 5 min |
-| Rebuild after a kerning, groups or feature change | `tools\build.py --quick` | about 1.5 min |
+| Build everything and check it | `tools\build.py` | 6 to 8 min |
+| Rebuild after a feature change only (it stops if kerning or groups changed) | `tools\build.py --quick` | about 2 min |
 | Try a shape change on a few letters | `tools\build.py --preview "їЖк"` | about 20 s |
 | Run only the checks | `tools\build.py --check` | under 1 min |
 | Try every axis by hand, compare with older builds | open `build\tester.html` in a browser | written by every build |

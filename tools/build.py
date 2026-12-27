@@ -1,7 +1,7 @@
 """Build Round Sans and run every check. One build at a time.
 
     python tools/build.py                  whole font, then all checks (2 to 4 minutes)
-    python tools/build.py --quick          only kerning, groups or features changed: no new outlines (about 1.5 minutes)
+    python tools/build.py --quick          only features changed: no new outlines (about 2 minutes)
     python tools/build.py --preview "їЖк"  small font with these characters only, no checks (about 20 seconds)
     python tools/build.py --check          only run the checks on the current build
 
@@ -95,7 +95,9 @@ def main():
             for ufo in glob.glob(os.path.join(ROOT, "round-sans/sources/1A-drawings/**/*.ufo"), recursive=True):
                 for name in ("kerning.plist", "groups.plist"):
                     dst = os.path.join(ROOT, "build/round", os.path.basename(ufo), name)
-                    if os.path.exists(os.path.join(ufo, name)) and os.path.exists(dst): shutil.copy(os.path.join(ufo, name), dst)
+                    # the round letters are as wide as the kerning allows (CLOSE in round_axis.py), so new kerning needs new outlines
+                    if os.path.exists(os.path.join(ufo, name)) and os.path.exists(dst) and open(os.path.join(ufo, name), "rb").read() != open(dst, "rb").read():
+                        sys.exit(f"{name} changed in {os.path.basename(ufo)}: the round outlines depend on it; run without --quick")
             fea = glob.glob(os.path.join(ROOT, "build/round/*/features.fea"))
             if len(fea) == 1: shutil.copy(os.path.join(ROOT, "round-sans/sources/1A-drawings/features/RobotoFlex.fea"), fea[0])
         else:

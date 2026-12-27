@@ -1941,17 +1941,17 @@
 		<key>iukran</key>
 		<integer>-6</integer>
 		<key>te</key>
-		<integer>-16</integer>
+		<integer>-18</integer>
 		<key>w</key>
 		<integer>9</integer>
 		<key>ya</key>
-		<integer>-73</integer>
+		<integer>-75</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
 		<key>zhe</key>
-		<integer>19</integer>
+		<integer>18</integer>
 	</dict>
 	<key>asterisk</key>
 	<dict>
@@ -4530,7 +4530,7 @@
 		<key>w</key>
 		<integer>9</integer>
 		<key>ya</key>
-		<integer>-75</integer>
+		<integer>-76</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -4711,7 +4711,7 @@
 		<key>apostrophemod</key>
 		<integer>-39</integer>
 		<key>quoteright</key>
-		<integer>-39</integer>
+		<integer>-38</integer>
 		<key>quotesingle</key>
 		<integer>-45</integer>
 	</dict>

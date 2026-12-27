@@ -1938,6 +1938,8 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>de</key>
+		<integer>-55</integer>
 		<key>iukran</key>
 		<integer>-20</integer>
 		<key>w</key>
@@ -2039,9 +2041,9 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>apostrophemod</key>
-		<integer>-47</integer>
+		<integer>0</integer>
 		<key>quoteright</key>
-		<integer>-31</integer>
+		<integer>0</integer>
 		<key>quotesingle</key>
 		<integer>-42</integer>
 		<key>yi</key>
@@ -4540,7 +4542,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>de</key>
-		<integer>-58</integer>
+		<integer>-67</integer>
 		<key>h</key>
 		<integer>29</integer>
 		<key>iukran</key>
@@ -4616,7 +4618,7 @@
 		<key>yi_yi</key>
 		<integer>0</integer>
 		<key>zhe</key>
-		<integer>14</integer>
+		<integer>11</integer>
 	</dict>
 	<key>quotesingle</key>
 	<dict>

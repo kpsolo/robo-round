@@ -47,8 +47,8 @@ The largest corner radius is set by `RADIUS` at the top of the script.
 
 ### Build
 
-One command builds the font and runs every check (2 to 4 minutes). `--quick` is for kerning or feature
-changes, `--preview "TEXT"` builds a few characters, `--check` only runs the checks:
+One command builds the font and runs every check (6 to 8 minutes). `--quick` is for feature
+changes only, `--preview "TEXT"` builds a few characters, `--check` only runs the checks:
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 tools\build.py

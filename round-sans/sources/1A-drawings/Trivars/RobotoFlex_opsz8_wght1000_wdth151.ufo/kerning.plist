@@ -2360,7 +2360,7 @@
 	<key>ghe</key>
 	<dict>
 		<key>quoteright</key>
-		<integer>-10</integer>
+		<integer>15</integer>
 	</dict>
 	<key>gheup</key>
 	<dict>
@@ -4506,12 +4506,34 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>be</key>
+		<integer>-6</integer>
+		<key>de</key>
+		<integer>-79</integer>
+		<key>el</key>
+		<integer>-82</integer>
+		<key>em</key>
+		<integer>-47</integer>
+		<key>en</key>
+		<integer>-47</integer>
+		<key>er</key>
+		<integer>-47</integer>
+		<key>ghe</key>
+		<integer>-47</integer>
+		<key>gheup</key>
+		<integer>-47</integer>
 		<key>h</key>
 		<integer>37</integer>
+		<key>icyr</key>
+		<integer>-47</integer>
+		<key>ishort</key>
+		<integer>-26</integer>
 		<key>iukran</key>
-		<integer>-49</integer>
+		<integer>-48</integer>
 		<key>k</key>
 		<integer>37</integer>
+		<key>ka</key>
+		<integer>-47</integer>
 		<key>l</key>
 		<integer>37</integer>
 		<key>lj</key>
@@ -4562,6 +4584,8 @@
 		<integer>-147</integer>
 		<key>otildemacron</key>
 		<integer>-147</integer>
+		<key>pe</key>
+		<integer>-47</integer>
 		<key>public.kern2.s_LC</key>
 		<integer>-104</integer>
 		<key>s</key>
@@ -4576,12 +4600,28 @@
 		<integer>-128</integer>
 		<key>scommaaccent</key>
 		<integer>-128</integer>
+		<key>sha</key>
+		<integer>-47</integer>
+		<key>shcha</key>
+		<integer>-47</integer>
+		<key>soft</key>
+		<integer>-47</integer>
+		<key>te</key>
+		<integer>-18</integer>
+		<key>tse</key>
+		<integer>-47</integer>
+		<key>ve</key>
+		<integer>-47</integer>
 		<key>w</key>
 		<integer>10</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+		<key>yu</key>
+		<integer>-47</integer>
+		<key>zhe</key>
+		<integer>13</integer>
 	</dict>
 	<key>quotesingle</key>
 	<dict>
@@ -4822,7 +4862,7 @@
 	<key>te</key>
 	<dict>
 		<key>quoteright</key>
-		<integer>-4</integer>
+		<integer>15</integer>
 	</dict>
 	<key>tse</key>
 	<dict>

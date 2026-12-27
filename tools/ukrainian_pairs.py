@@ -7,7 +7,9 @@
    a lowercase letter and an apostrophe (’ ' ʼ), on both sides, is pulled in until it stands as far away
    as in Regular, measured in gaps of "nn". Fixel does the same (0.68 stems in Bold, ours 0.95 before).
    Pairs with ї are left to ukrainian.py, which keeps the dots clear. A pair is never pushed apart, and
-   never pulled closer than ROOM gaps of "nn", nor by more than MOST of the apostrophe's width.
+   never pulled closer than ROOM gaps of "nn", nor by more than MOST of the apostrophe's width. The round
+   design draws ’ and ʼ lower (QUOTE_DROP in round_axis.py), so each pair is measured in both places and
+   the nearer one counts.
 2. у before ю. The gap after у looked smaller than the gap before it in "ку", because the arm of к
    opens to the right. у ю is pushed apart by EVEN gaps of "nn". к у is not pulled together: with sharp
    corners the tips of к and у are 9 to 30 units apart, and check_cyrillic.py fails if they come closer.
@@ -18,6 +20,7 @@ the change. Safe to run again. --check only reports.
 import argparse, math, os, plistlib
 import xml.etree.ElementTree as ET
 from ukrainian import Master, polygon, OTHER_LOWER
+from round_axis import QUOTE_DROP
 
 APOSTROPHES = "quoteright quotesingle apostrophemod".split()
 LETTERS = OTHER_LOWER + ["iukran", "ishort"]      # ї is handled by ukrainian.py
@@ -29,8 +32,13 @@ SMALL = 6                      # changes below this are not written
 def points(m, n): return [q for c in m.contours(n) for q in polygon(c, 4)]
 
 def distance(m, a, b, kern=0):
-    shift = m.glyph(a)[0] + kern; second = [(x + shift, y) for x, y in points(m, b)]
-    return min(math.dist(p, q) for p in points(m, a) for q in second)
+    """Closest distance of a pair. An apostrophe is also tried where the round design draws it, QUOTE_DROP lower."""
+    shift = m.glyph(a)[0] + kern; best = 9e9
+    for drop in (0, QUOTE_DROP) if a in APOSTROPHES[::2] or b in APOSTROPHES[::2] else (0,):
+        first = [(x, y - drop * (a in APOSTROPHES)) for x, y in points(m, a)]
+        second = [(x + shift, y - drop * (b in APOSTROPHES)) for x, y in points(m, b)]
+        best = min(best, min(math.dist(p, q) for p in first for q in second))
+    return best
 
 def group_value(kerning, groups, a, b, ours):
     """What the pair gets from its groups, leaving out the values this script writes."""

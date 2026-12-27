@@ -1950,13 +1950,13 @@
 		<key>acyr</key>
 		<integer>-65</integer>
 		<key>be</key>
-		<integer>-14</integer>
+		<integer>0</integer>
 		<key>che</key>
 		<integer>-57</integer>
 		<key>de</key>
 		<integer>-65</integer>
 		<key>ef</key>
-		<integer>-7</integer>
+		<integer>-29</integer>
 		<key>el</key>
 		<integer>-65</integer>
 		<key>em</key>
@@ -1980,9 +1980,9 @@
 		<key>ieukran</key>
 		<integer>-66</integer>
 		<key>ishort</key>
-		<integer>-48</integer>
+		<integer>-10</integer>
 		<key>iukran</key>
-		<integer>-42</integer>
+		<integer>-11</integer>
 		<key>ka</key>
 		<integer>-60</integer>
 		<key>ocyr</key>
@@ -2136,9 +2136,9 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>apostrophemod</key>
-		<integer>-16</integer>
+		<integer>0</integer>
 		<key>quoteright</key>
-		<integer>-41</integer>
+		<integer>-53</integer>
 		<key>quotesingle</key>
 		<integer>-43</integer>
 		<key>yi</key>
@@ -2303,7 +2303,7 @@
 	<key>ef</key>
 	<dict>
 		<key>apostrophemod</key>
-		<integer>-52</integer>
+		<integer>-57</integer>
 		<key>quoteright</key>
 		<integer>-59</integer>
 		<key>quotesingle</key>
@@ -2525,7 +2525,7 @@
 	<key>gheup</key>
 	<dict>
 		<key>apostrophemod</key>
-		<integer>-39</integer>
+		<integer>2</integer>
 		<key>quotesingle</key>
 		<integer>-32</integer>
 		<key>yi</key>
@@ -2582,7 +2582,7 @@
 	<key>ishort</key>
 	<dict>
 		<key>apostrophemod</key>
-		<integer>-44</integer>
+		<integer>0</integer>
 		<key>quotesingle</key>
 		<integer>-25</integer>
 		<key>yi</key>
@@ -4750,13 +4750,13 @@
 		<key>acyr</key>
 		<integer>-67</integer>
 		<key>be</key>
-		<integer>-8</integer>
+		<integer>-9</integer>
 		<key>che</key>
 		<integer>-59</integer>
 		<key>de</key>
 		<integer>-67</integer>
 		<key>ef</key>
-		<integer>-34</integer>
+		<integer>-52</integer>
 		<key>el</key>
 		<integer>-67</integer>
 		<key>em</key>
@@ -4782,9 +4782,9 @@
 		<key>ieukran</key>
 		<integer>-68</integer>
 		<key>ishort</key>
-		<integer>-27</integer>
+		<integer>0</integer>
 		<key>iukran</key>
-		<integer>-24</integer>
+		<integer>-10</integer>
 		<key>k</key>
 		<integer>5</integer>
 		<key>ka</key>

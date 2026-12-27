@@ -39,7 +39,7 @@ from fontTools.ufoLib import UFOReader, UFOWriter
 from fontTools.ufoLib.glifLib import GlyphSet
 
 LAYER = "rond100"
-CORNER = math.radians(35)      # smaller turns are treated as smooth
+CORNER = math.radians(30)      # smaller turns are treated as smooth (35 left one corner of 4 and of Z sharp)
 BEND = math.radians(60)        # a cut stops where the outline has bent this much
 RADIUS = 0.55                  # largest corner radius, as a share of the stem
 STEM_GLYPH = "l"
@@ -59,11 +59,39 @@ END_TURN = (math.radians(145), math.radians(215))   # the two corners of a strok
 END_ROUND = 0.75               # their curves take at least this share of the cut between them,
 END_SIDE = 0.6                 # and the stroke runs back at least this many cuts on both sides
 END_GAP = 0.1                  # an end that faces a dot ("i", "!") takes at most this share of the gap,
+END_BEND = math.radians(float(os.environ.get("ROUND_END_BEND", 110)))   # at a sideways stroke end a cut may follow the side this far round a bend
+END_SPLIT = float(os.environ.get("ROUND_END_SPLIT", 0.5))   # how the cut of a sideways end is shared: 0 the same radius for both corners, 1 half the cut each
 END_NEAR = 4                   # when the dot is nearer than this many stroke widths
-QUOTES = "quoteright quoteleft quotedblright quotedblleft apostrophemod".split()
+QUOTES = "quoteright quoteleft quotedblright quotedblleft apostrophemod quotesinglbase quotedblbase".split()
+LOW_QUOTES = "quotesinglbase quotedblbase".split()   # these sit on the baseline, so they shrink towards it
 QUOTE = 0.72             # size of the apostrophe and curly quotes in heavy masters, as a share of the drawn size
 QUOTE_FROM, QUOTE_FULL = 0.091, 0.163     # stem as a share of the em: Regular (full size) and weight 800 (QUOTE)
 UPM = 2048
+QUOTE_DROP = float(os.environ.get("ROUND_QUOTE_DROP", 120))   # the raised quotes and the apostrophe stand this much lower when round, in units
+QUOTE_ANCHOR = float(os.environ.get("ROUND_QUOTE_ANCHOR", 0))  # they shrink towards this height: 1 their top, 0 their lower end
+TRIM = float(os.environ.get("ROUND_TRIM", 0.8))   # a heavy round letter gives back this share of the side room that rounding opened
+TRIM_KINDS = ("Lu", "Ll", "Lo")
+TRIM_FROM = float(os.environ.get("ROUND_TRIM_FROM", 0.03))   # stem as a share of the em where letters start to give room back (Regular is 0.091, so it gives back 46% of TRIM)
+BOWL = float(os.environ.get("ROUND_BOWL", 1.0))   # the bowl of я follows its leg: it moves in by this share of what rounding took off the leg
+BOWLS = {"ya": -1, "Ya": -1}                      # letter -> side the leg points to (-1 left)
+ARM_OUT = float(os.environ.get("ROUND_ARM_OUT", 0.8))   # in heavy round masters the arm of r is longer by this share of its length; the letter is as much wider
+ARMS_OUT = ("r",)
+NO_CAPS = tuple(os.environ.get("ROUND_NO_CAPS", "r").split())   # letters whose sideways ends keep the plain corner rounding
+STOPS = "comma period semicolon colon ellipsis".split()
+STOP_TRIM = float(os.environ.get("ROUND_STOP_TRIM", 0.5))   # these marks give back this share of their left side room when round, in every weight
+CLOSE = 0.3              # ... but a kerned pair keeps this share of the gap in "nn" (the checks ask for 0.2 in every style,
+                         # also between masters), and
+CLOSE_DOTS = 20          # a neighbour of ї this many units (the check asks for 12), kerned or not
+# Between masters the kerning can be much tighter than at the masters, where the guard cannot see it: at opsz 144,
+# weight 700, width 25, "ОУ" has -44 against -15 and -17 at the masters around it. So the masters named in TIGHT_IN
+# count every pair as kerned as tightly, in gaps of "nn", as in the tightest master named in TIGHT_FROM.
+TIGHT_FROM, TIGHT_IN = "opsz144", ("opsz144", "wdth25")
+# A master between two others on the weight axis gives back at most the mean of the two. More would add to every
+# style beside it (at opsz 144, weight 700, width 25 it put "РА" at 16% of "нн").
+BETWEEN = {"RobotoFlex_opsz144_wght700.ufo": ("RobotoFlex_opsz144.ufo", "RobotoFlex_opsz144_wght1000.ufo")}
+BAND, REACH = 24, 5      # the gap of a pair is measured in bands this high, and across this many bands
+HOLE = (0.6, 1.2)        # a counter with corners (д, я, A) is rounded when it is smaller than this many stems: fully, not at all
+HOLE_ROUND = 0.8         # ... with this share of the largest radius that fits
 BAR_KINDS = ("Lu", "Ll", "Lo", "Nd", "No")   # thicker bars are for letters and digits, not punctuation, symbols or accents
 SLANT = math.tan(math.radians(10))
 
@@ -145,7 +173,8 @@ def area(poly):
     return sum(a[0]*b[1] - b[0]*a[1] for a, b in zip(poly, poly[1:] + poly[:1])) / 2
 
 def find_corners(contours):
-    """Per contour: (nodes to round, nodes a cut must not pass, curves per rounded node). Node i starts segment i."""
+    """Per contour: (nodes to round, nodes a cut must not pass, curves per rounded node, corners of a counter with
+    their curves). Node i starts segment i."""
     polys = [flatten(c) if c else None for c in contours]
     areas = [area(q) if q else 0 for q in polys]
     # a hole lies inside a contour drawn in the opposite direction
@@ -153,8 +182,8 @@ def find_corners(contours):
                 for k in range(len(polys)) if polys[k]) if q else False for i, q in enumerate(polys)]
     out = []
     for ci, segs in enumerate(contours):
-        if not segs: out.append(((), (), ())); continue
-        keep, stop, parts = [], [], []
+        if not segs: out.append(((), (), (), ())); continue
+        keep, stop, parts, inner = [], [], [], []
         side = -1 if (areas[ci] > 0) != hole[ci] else 1     # some sources are drawn in reverse
         for i in range(len(segs)):
             a = side * turn(tangent(segs, i - 1, True), tangent(segs, i, False))
@@ -162,8 +191,10 @@ def find_corners(contours):
             if abs(a) < CORNER or not seg_length(segs[i]): continue
             hidden = any(q and k != ci and not hole[k] and covered(p, q) for k, q in enumerate(polys))
             if a > 0 and not hidden: keep.append(i); parts.append(max(2, math.ceil(a / ARC - 0.05)))
-            else: stop.append(i)
-        out.append((tuple(keep), tuple(stop), tuple(parts)))
+            else:
+                stop.append(i)
+                if hole[ci] and a < 0: inner.append((i, max(2, math.ceil(-a / ARC - 0.05))))
+        out.append((tuple(keep), tuple(stop), tuple(parts), tuple(inner) if not keep else ()))
     return out
 
 def arc(p1, x, p2, th, n):
@@ -258,13 +289,19 @@ def bend(s, p0, p2):
         if h: k = (v[0] * u[0] + v[1] * u[1]) / h / 2; c = (c[0] + u[0] * k, c[1] + u[1] * k)
     return c
 
-def round_contour(segs, keep, stop, parts, radius, over=None, others=()):
+def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=False):
     """Returns (sharp points, round points), structurally identical."""
     n = len(segs); L = [seg_length(s) for s in segs]; parts = dict(zip(keep, parts))
     theta = {i: min(max(abs(turn(tangent(segs, i - 1, True), tangent(segs, i, False))), 0.05), math.radians(150)) for i in keep}
     share = {i: math.tan(th / 2) for i, th in theta.items()}
+    ends = set()                                          # the two corners of every stroke end that points sideways (a hook, a tail)
+    for i in keep if caps else ():                        # only in letters and digits: the tail of a comma stays thin
+        j = (i + 1) % n
+        if j in theta and j != i and len(segs[i]) == 2 and L[i] and END_TURN[0] <= theta[i] + theta[j] <= END_TURN[1] \
+                and abs(segs[j][0][1] - segs[i][0][1]) > 0.1 * L[i]: ends |= {i, j}      # one that stands on a line is lengthened below instead
     def walk(i, step):
         """Longest cut allowed from node i in one direction."""
+        BEND = END_BEND if i in ends else globals()["BEND"]
         run, k = 0, i
         d0 = tangent(segs, i, False) if step > 0 else tangent(segs, i - 1, True)
         for _ in range(n):
@@ -277,7 +314,8 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=()):
                     part += dist(pt, prev); prev = pt
             run += seg_length(s); k = (k + step) % n
             if k in share:                                # shared edge: one circle touches both corners
-                return run * share[i] / (share[i] + share[k])
+                even = run * share[i] / (share[i] + share[k])
+                return even + (run / 2 - even) * END_SPLIT if i in ends and k in ends else even
             if k in stop: return run * 0.9
             v = tangent(segs, k, False) if step > 0 else tangent(segs, k - 1, True)
             if abs(turn(d0, v)) > BEND: return max(run, 1)
@@ -314,7 +352,7 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=()):
         while k != after: longer[k] = tuple(shift(q) for q in longer[k]); k = (k + 1) % n
         s = longer[before]; end = shift(s[-1]); longer[before] = (s[0], end) if len(s) == 2 else (s[0], bend(s, s[0], end), end)
         s = longer[after]; start = shift(s[0]); longer[after] = (start, s[1]) if len(s) == 2 else (start, bend(s, start, s[2]), s[2])
-    if longer is not None: return round_contour(longer, keep, stop, list(parts.values()), radius)
+    if longer is not None: return round_contour(longer, keep, stop, list(parts.values()), radius, caps=caps)
     new = list(segs); arcs = {}
     for i, (d, th) in cut.items():
         left, k = d, i                                    # forwards from the corner
@@ -441,6 +479,12 @@ def thicker_bars(n, contours, bars, k, lean):
 class Glyph: pass
 
 def read(gs, name):
+    """A glyph of a master: its record, contours and components. Kept, because one glyph is asked for many times."""
+    kept = gs.__dict__.setdefault("_round_axis_read", {})
+    if name not in kept: kept[name] = read_file(gs, name)
+    return kept[name]
+
+def read_file(gs, name):
     g, pen = Glyph(), RecordingPointPen()
     gs.readGlyph(name, g, pen); contours, comps = [], []
     for op, args, kw in pen.value:
@@ -459,26 +503,123 @@ def draw(contours, comps):
     return f
 
 def plan(ufo, names):
-    gs = GlyphSet(ufo + "/glyphs"); out = {}; width = stem(gs)
+    """Corners to round in every glyph, and the corners of counters, which are rounded only where the counter is small."""
+    gs = GlyphSet(ufo + "/glyphs"); out, holes = {}, {}; width = stem(gs)
     for n in names or gs.keys():
         segs = [to_segments(c) for c in read(gs, n)[1]]
         if segs:
+            found = find_corners(segs)
             out[n] = [(keep, stop, parts, find_arms(s, keep) if n in ARMS and keep and all(len(x) == 2 for x in s) else (),
-                       not keep and bool(s) and is_dot(segs, k, width)) for k, ((keep, stop, parts), s) in enumerate(zip(find_corners(segs), segs))]
-    return out
+                       not keep and bool(s) and is_dot(segs, k, width)) for k, ((keep, stop, parts, _), s) in enumerate(zip(found, segs))]
+            if any(f[3] for f in found): holes[n] = {k: f[3] for k, f in enumerate(found) if f[3]}
+    return out, holes
 
 def stem(gs):
     c = read(gs, STEM_GLYPH)[1][0]
     return abs(c[-1][0][0] - c[0][0][0])
 
-def smaller(g, contours, f):
-    """Scale a mark towards its top; the space on both sides stays, so the advance shrinks with it."""
-    xs = [xy[0] for c in contours for xy, _ in c]; top = max(xy[1] for c in contours for xy, _ in c); x0 = min(xs)
+def smaller(g, contours, f, low=False):
+    """Scale a mark towards its top (a low quote: towards the baseline); the space on both sides stays, so the advance shrinks with it."""
+    xs = [xy[0] for c in contours for xy, _ in c]; ys = [xy[1] for c in contours for xy, _ in c]; x0 = min(xs)
+    top = 0 if low else min(ys) + (max(ys) - min(ys)) * QUOTE_ANCHOR
     g = copy.copy(g); g.width = round(g.width - (max(xs) - x0) * (1 - f))
     return g, [[((x0 + (x - x0) * f, top + (y - top) * f), typ) for (x, y), typ in c] for c in contours]
 
+def counters(contours):
+    """Counters that no contour draws: the space left between overlapping shapes (д, A, 4). Each is a list of
+    corners (point, direction to the side before, its length, direction to the side after, its length),
+    counter-clockwise from the lower left one; the counters run from left to right."""
+    import pyclipper
+    polys = [flatten(to_segments(c)) for c in contours if len(c) > 2]
+    if len(polys) < 2: return []
+    pc = pyclipper.Pyclipper(); pc.AddPaths(pyclipper.scale_to_clipper(polys), pyclipper.PT_SUBJECT, True)
+    ink = 1 if sum(area(q) for q in polys) > 0 else -1; drawn = [abs(area(q)) for q in polys if area(q) * ink < 0]; out = []
+    for h in pyclipper.scale_from_clipper(pc.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)):
+        h = [tuple(q) for q in h]
+        if area(h) > 0 or any(abs(d - abs(area(h))) < 0.02 * abs(area(h)) + 4 for d in drawn): continue    # ink, or a drawn hole
+        h = [q for k, q in enumerate(h) if dist(q, h[k - 1]) > 6][::-1]                # now counter-clockwise
+        if len(h) < 3: continue
+        m = len(h); at = [k for k in range(m) if abs(turn(sub(h[k], h[k - 1]), sub(h[(k + 1) % m], h[k]))) >= CORNER]
+        if len(at) < 3: continue
+        first = min(range(len(at)), key=lambda j: h[at[j]][0] + h[at[j]][1]); at = at[first:] + at[:first]; found = []
+        for j, k in enumerate(at):
+            P = h[k]; before, after = h[at[j - 1]], h[at[(j + 1) % len(at)]]
+            u, v = sub(h[k - 1], P), sub(h[(k + 1) % m], P)
+            found.append((P, (u[0] / math.hypot(*u), u[1] / math.hypot(*u)), dist(P, before), (v[0] / math.hypot(*v), v[1] / math.hypot(*v)), dist(P, after)))
+        out.append(found)
+    return sorted(out, key=lambda c: (min(q[0][0] for q in c), min(q[0][1] for q in c)))
+
+def fillets(contours, want, stem_width, rounded):
+    """For every corner of the counters between shapes, a patch that rounds it, and the same patch with no size for
+    the sharp drawing. A counter larger than HOLE stems keeps its corners, and so does a corner that the round
+    drawing no longer has. None if this master has other counters."""
+    got = counters(contours); still = [q[0] for c in counters(rounded) for q in c]
+    if [len(c) for c in got] != list(want): return None
+    sign = 1 if sum(area(flatten(to_segments(c))) for c in contours) > 0 else -1; flat, soft = [], []
+    for c in got:
+        xs = [q[0][0] for q in c]; ys = [q[0][1] for q in c]; size = min(max(xs) - min(xs), max(ys) - min(ys))
+        small = min(1.0, max(0.0, (HOLE[1] * stem_width - size) / ((HOLE[1] - HOLE[0]) * stem_width)))
+        for P, u, lu, v, lv in c:
+            t = HOLE_ROUND * small * min(lu, lv) / 2 if any(dist(P, q) < 2 for q in still) else 0
+            A, B = (P[0] + u[0] * t, P[1] + u[1] * t), (P[0] + v[0] * t, P[1] + v[1] * t)
+            if ((A[0] - P[0]) * (B[1] - P[1]) - (A[1] - P[1]) * (B[0] - P[0])) * sign < 0: A, B = B, A      # drawn the way the letter is
+            flat.append([(P, "line"), (P, None), (P, "qcurve"), (P, "line")]); soft.append([(A, "line"), (P, None), (B, "qcurve"), (P, "line")])
+    return flat, soft
+
+def drop(layer, n):
+    """Delete a glyph; a run that stopped half way may have left its name without its file."""
+    try: layer.deleteGlyph(n)
+    except Exception: layer.contents.pop(n, None)
+
+def gap_nn(gs):
+    """The gap between two n."""
+    g, c, _ = read(gs, "n"); xs = [xy[0] for q in c for xy, _ in q]
+    return g.width - max(xs) + min(xs)
+
+def bowl_in(sharp, soft, side):
+    """Narrow the bowl of a letter like я as far as rounding shortened its leg, so the bowl does not overhang it.
+    The bowl is scaled towards the stem; the change fades out over the height of the bar under the counter."""
+    areas = [area(flatten(to_segments(c))) for c in sharp]; ink = 1 if sum(areas) > 0 else -1
+    holes = [c for c, v in zip(sharp, areas) if v * ink < 0]
+    if not holes: return soft
+    hole = max(holes, key=lambda c: abs(area(flatten(to_segments(c)))))
+    hx = [xy[0] for xy, _ in hole]; hy = [xy[1] for xy, _ in hole]; top = max(xy[1] for c in sharp for xy, _ in c)
+    y1 = min(hy); y0 = y1 - (top - max(hy)); stem_x = max(hx) if side < 0 else min(hx)
+    def reach(cs, low):
+        xs = [side * q[0] for c in cs for q in flatten(to_segments(c)) if (q[1] < y0) == low and (low or q[1] > y1)]
+        return max(xs) if xs else None
+    leg0, leg1, bowl = reach(sharp, True), reach(soft, True), reach(soft, False)
+    if None in (leg0, leg1, bowl) or leg0 - leg1 <= 0 or bowl - side * stem_x <= 0: return soft
+    s = min(0.5, BOWL * (leg0 - leg1) / (bowl - side * stem_x))
+    def move(x, y):
+        if side * (x - stem_x) <= 0 or y <= y0: return x
+        t = min(1.0, (y - y0) / (y1 - y0)); return x + (stem_x - x) * s * t * t * (3 - 2 * t)
+    return [[((move(x, y), y), typ) for (x, y), typ in c] for c in soft]
+
+def arm_out(sharp, soft, stem_width, share):
+    """Stretch the arm of r away from its stem by a share of its length. Returns the outline and how much wider it is."""
+    edge = min(xy[0] for c in sharp for xy, _ in c) + stem_width; far = max(q[0] for c in soft for q in flatten(to_segments(c)))
+    if far <= edge or share <= 0: return soft, 0
+    return [[((x + max(0.0, x - edge) * share, y), typ) for (x, y), typ in c] for c in soft], round((far - edge) * share)
+
+def kind(gs, n, g):
+    """Unicode category of a glyph; an alternate such as ka.bgr takes it from its base glyph."""
+    u = g.unicodes if getattr(g, "unicodes", None) else getattr(read(gs, n.split(".")[0])[0], "unicodes", None) if "." in n and n.split(".")[0] in gs else None
+    return unicodedata.category(chr(u[0])) if u else ""
+
+def moved(g, left, right):
+    """A copy of the glyph record with a narrower advance and its anchors shifted with the outline."""
+    g = copy.copy(g); g.width = round(g.width - left - right)
+    if getattr(g, "anchors", None): g.anchors = [{**a, "x": a["x"] - left} for a in g.anchors]
+    return g
+
+def trims(sharp, soft, share):
+    """Side room that rounding opened: how far the round outline stops short of the sharp one, left and right."""
+    xs = [xy[0] for c in sharp for xy, _ in c]; xr = [xy[0] for c in soft for xy, _ in c]
+    return round(share * max(0, min(xr) - min(xs))), round(share * max(0, max(xs) - max(xr)))
+
 def build_master(job):
-    src, dst, corners, names, bars = job
+    src, dst, corners, names, bars, *most = job
     gs = GlyphSet(src + "/glyphs"); width = stem(gs); radius = width * RADIUS; lean = SLANT if "slnt-10" in src else 0.0
     letter = bowls(read(gs, BAR_GLYPH)[1], lean)
     # the masters of the fine-tuning axes only hold a difference to the default master, so they follow it
@@ -486,19 +627,21 @@ def build_master(job):
     over = OVERSHOOT * max(0.0, -min(xy[1] for c in read(gs, "o")[1] for xy, typ in c if typ))
     heavy = min(1.0, max(0.0, (width / UPM - QUOTE_FROM) / (QUOTE_FULL - QUOTE_FROM)))
     quote = 1 - (1 - QUOTE) * heavy
-    changes = lambda n: n in QUOTES and quote < 0.995 or n in bars["delta"] or n in bars["waist"] or any(keep or dot for keep, *_, dot in corners.get(n, ()))
+    closer = min(1.0, max(0.0, (width / UPM - TRIM_FROM) / (QUOTE_FULL - TRIM_FROM)))
+    changes = lambda n: n in QUOTES and quote < 0.995 or n in bars["holes"] or n in bars["fillets"] or n in bars["delta"] or n in bars["waist"] or any(keep or dot for keep, *_, dot in corners.get(n, ()))
     r, w = UFOReader(src), UFOWriter(dst, formatVersion=3)
     info = Glyph(); r.readInfo(info); w.writeInfo(info)
     w.writeGroups(r.readGroups()); w.writeKerning(r.readKerning()); w.writeLib(r.readLib())
     base = w.getGlyphSet(); soft = w.getGlyphSet(LAYER, defaultLayer=False)
     wanted = set(names or gs.keys())                       # unchanged files are left alone
-    for n in set(base.keys()) - wanted: base.deleteGlyph(n)
-    for n in set(soft.keys()) - {n for n in wanted if changes(n)}: soft.deleteGlyph(n)
+    for n in set(base.keys()) - wanted: drop(base, n)
+    for n in set(soft.keys()): drop(soft, n)       # which accented letters belong here is only known below
+    done, cut, odd, held = {}, {}, [], []
     for n in sorted(wanted):
         g, contours, comps = read(gs, n)
         if not changes(n):
-            base.writeGlyph(n, g, draw(contours, comps)); continue
-        a, b = [], []
+            done[n] = (g, contours, comps, None); continue
+        a, b = [], []; caps = kind(gs, n, g) in BAR_KINDS and n not in NO_CAPS
         thick = thicker_bars(n, contours, bars, k, lean)
         plan = corners.get(n) or [((), (), (), (), False)] * len(contours)
         for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, plan)):
@@ -506,14 +649,106 @@ def build_master(job):
             if keep:
                 s = sharp_points(to_segments(c), keep, parts); segs = to_segments(c2)
                 rest = [xy for o, c3 in enumerate(thick) if o != ci for xy, _ in c3]
-                q = round_contour(thicken(segs, arms, ARM * width) if arms else segs, keep, stop, parts, radius, over, rest)[1]
+                q = round_contour(thicken(segs, arms, ARM * width) if arms else segs, keep, stop, parts, radius, over, rest, caps)[1]
             if dot: q = round_dot(c2)
+            inner = bars["holes"].get(n, {}).get(ci)
+            if inner and not keep:                         # a small counter loses its corners
+                nodes = [i for i, _ in inner]; curves = [p for _, p in inner]; xs = [xy[0] for xy, _ in c2]; ys = [xy[1] for xy, _ in c2]
+                size = min(max(xs) - min(xs), max(ys) - min(ys))
+                small = min(1.0, max(0.0, (HOLE[1] * width - size) / ((HOLE[1] - HOLE[0]) * width)))
+                rest = tuple(i for i in stop if i not in nodes)
+                s = sharp_points(to_segments(c), nodes, curves)
+                q = round_contour(to_segments(c2), nodes, rest, curves, max(1.0, HOLE_ROUND * small * size / 2))[1]
             a.append(s); b.append(q)
+        if n in bars["fillets"]:
+            patches = fillets(thick, bars["fillets"][n], width, b)
+            if patches is None:            # this master has no such counter: the patches stay, with no size
+                odd.append(n); spot = [[(b[0][0][0], t) for t in ("line", None, "qcurve", "line")] for _ in range(sum(bars["fillets"][n]))]; patches = (spot, spot)
+            a = a + patches[0]; b = b + patches[1]
+        wider = 0
+        if n in ARMS_OUT and ARM_OUT and not comps: b, wider = arm_out(thick, b, width, ARM_OUT * heavy)
+        if n in BOWLS and BOWL and len(a) > 1 and not comps: b = bowl_in(thick, b, BOWLS[n])
         g2 = g
-        if n in QUOTES and quote < 0.995 and not comps: g2, b = smaller(g, b, quote)
-        base.writeGlyph(n, g, draw(a, comps)); soft.writeGlyph(n, g2, draw(b, comps))
+        if n in QUOTES and quote < 0.995 and not comps: g2, b = smaller(g, b, quote, n in LOW_QUOTES)
+        elif n in STOPS and STOP_TRIM and b and not comps:
+            left = round(STOP_TRIM * max(0, min(xy[0] for c in b for xy, _ in c)))
+            if left: cut[n] = [left, 0]
+        elif closer > 0.005 and a and not comps and kind(gs, n, g) in TRIM_KINDS:
+            left, right = trims(a, b, TRIM * closer)
+            if left or right: cut[n] = [left, right]
+        if wider: cut[n] = [cut.get(n, [0, 0])[0], cut.get(n, [0, 0])[1] - wider]     # as much wider as its arm is longer; ŕ and ř follow
+        if n in QUOTES and n not in LOW_QUOTES and QUOTE_DROP and not comps: b = [[((x, y - QUOTE_DROP), typ) for (x, y), typ in c] for c in b]
+        done[n] = (g, a, comps, (g2, b))
+    for n, (left, right) in most[0].items() if most else ():      # the limits of a master between two others
+        if n in cut: cut[n] = [min(cut[n][0], left), min(cut[n][1], right)]
+    for n in set(cut) - set(most[0]) if most else (): cut[n] = [0, 0]
+    def follows(n, memo={}):
+        """The drawn letter whose side room a glyph made of parts shares (an accented letter, or Х made from X),
+        through any number of steps, and which of its parts that letter is. None for two letters in one glyph."""
+        if n in memo: return memo[n]
+        g, a, comps, _ = done[n] if n in done else (*read(gs, n), None); memo[n] = None
+        if a: memo[n] = (n, None) if changes(n) and kind(gs, n, g) in TRIM_KINDS else None
+        else:
+            found = [(i, follows(c[0][0])) for i, c in enumerate(comps) if c[0][0] in gs]; found = [(i, f[0]) for i, f in found if f]
+            if len(found) == 1: memo[n] = (found[0][1], found[0][0])
+        return memo[n]
+    def letter_of(n, memo={}):
+        """The drawing that stands for a glyph in a pair: itself, or the letter it is made from. Punctuation counts too."""
+        if n not in memo: memo[n] = None if n not in done else n if done[n][1] else follows(n)[0] if follows(n) else None
+        return memo[n]
+    def sides(n, memo={}):
+        """Advance, and the right and left edge of the round drawing in every band."""
+        if n not in memo:
+            right, left = {}, {}
+            for c in done[n][3][1] if done[n][3] else done[n][1]:
+                poly = flatten(to_segments(c))
+                for p, q in zip(poly, poly[1:] + poly[:1]):
+                    for t in range(int(dist(p, q) // (BAND / 2)) + 1):
+                        x, y = lerp(p, q, t / (int(dist(p, q) // (BAND / 2)) + 1)); y = int(y // BAND)
+                        right[y] = max(right.get(y, x), x); left[y] = min(left.get(y, x), x)
+            memo[n] = ((done[n][3][0] if done[n][3] else done[n][0]).width, right, left)      # a round quote is narrower
+        return memo[n]
+    def gap(a, b):
+        (adv, right, _), (_, _, left) = sides(a), sides(b); best = 9e9
+        for y, x in right.items():
+            for d in range(-REACH, REACH + 1):
+                if y + d in left: best = min(best, math.hypot(max(left[y + d] + adv - x, 0), max(abs(d) - 1, 0) * BAND) if left[y + d] + adv - x > 0 else left[y + d] + adv - x)
+        return best
+    if cut:                                                # a pair that kerning already tucks together keeps its room
+        kerning, groups = r.readKerning(), r.readGroups(); pairs = {}; space = gap_nn(gs)
+        tight = all(x in os.path.basename(src) for x in TIGHT_IN)
+        for (a0, b0), v in kerning.items():
+            for a in groups.get(a0, [a0]):
+                for b in groups.get(b0, [b0]):
+                    la, lb = letter_of(a), letter_of(b)
+                    if la and lb and (cut.get(la, (0, 0))[1] or cut.get(lb, (0, 0))[0]):
+                        if tight: v = min(v, bars["tight"].get((a0, b0), 0) * space)
+                        rank = (a == a0) + (b == b0); old = pairs.get((la, lb), (-1, 0))
+                        if rank >= old[0]: pairs[la, lb] = (rank, min(v, old[1]) if rank == old[0] else v)
+        for yi in ("yi", "Yi"):                            # ї has no kerning with most letters, and its dots are near
+            for la in cut if yi in done else ():
+                pairs.setdefault((la, yi), (0, 0)); pairs.setdefault((yi, la), (0, 0))
+        room = CLOSE * space
+        for (la, lb), (_, v) in sorted(pairs.items()):
+            ra, rb = cut.get(la, [0, 0]), cut.get(lb, [0, 0]); total = ra[1] + rb[0]
+            if total <= 0: continue
+            short = (CLOSE_DOTS if "yi" in (la.lower(), lb.lower()) else room) - (gap(la, lb) + v - total)
+            if short > 0:
+                f = max(0.0, 1 - short / total); ra[1] = round(ra[1] * f); rb[0] = round(rb[0] * f); held.append((la, lb))
+    for n in sorted(wanted):
+        g, a, comps, round_ = done[n]; base.writeGlyph(n, g, draw(a, comps))
+        letter, part = (follows(n) or (None, None)) if comps and not a else (None, None)
+        if letter:                 # as much narrower as its letter, and the accents move with the outline; written in every master
+            left, right = cut.get(letter, (0, 0))
+            shifted = [c if i == part else ((c[0][0], (*c[0][1][:4], c[0][1][4] - left, c[0][1][5])), c[1]) for i, c in enumerate(comps)]
+            soft.writeGlyph(n, moved(g, left, right), draw([], shifted))
+        elif round_ and n in cut:
+            left, right = cut[n]
+            soft.writeGlyph(n, moved(round_[0], left, right), draw([[((x - left, y), typ) for (x, y), typ in c] for c in round_[1]], comps))
+        elif round_: soft.writeGlyph(n, round_[0], draw(round_[1], comps))
     base.writeContents(); soft.writeContents()
     w.writeLayerContents(["public.default", LAYER]); w.close()
+    return os.path.basename(src), odd, held, {n: tuple(v) for n, v in cut.items()}
     return dst
 
 def closure(ufo, text):
@@ -535,12 +770,22 @@ def main():
     ds = DesignSpaceDocument.fromfile(a.designspace); root = os.path.dirname(os.path.abspath(a.designspace))
     default = os.path.join(root, ds.findDefault().filename)
     names = closure(default, a.text) if a.text else None
-    corners = plan(default, names)
+    corners, holes = plan(default, names)
     home = ds.findDefault().location; top = max(a.maximum for a in ds.axes if a.tag == BAR_AXIS); axis = next(a.name for a in ds.axes if a.tag == BAR_AXIS)
     thick = next(s for s in ds.sources if s.location[axis] == top and all(v == home[x] for x, v in s.location.items() if x != axis))
-    bars = plan_bars(default, os.path.join(root, thick.filename), names)
+    bars = plan_bars(default, os.path.join(root, thick.filename), names); bars["holes"] = holes
+    gs0 = GlyphSet(default + "/glyphs"); bars["fillets"] = {}
+    for n in names or gs0.keys():
+        c = read(gs0, n)[1]; found = counters(c) if len(c) > 1 else []
+        if found and not n.startswith("."): bars["fillets"][n] = [len(x) for x in found]
+    print(f"counters between shapes: {len(bars['fillets'])} glyphs ({' '.join(sorted(bars['fillets'])[:40])})")
     print(f"bars: {len(bars['delta'])} glyphs follow {os.path.basename(thick.filename)}; waist raised in {' '.join(sorted(bars['waist']))}")
     print(f"{sum(len(k) for g in corners.values() for k, *_ in g)} corners in {len(corners)} drawn glyphs")
+    bars["tight"] = {}
+    for u in dict.fromkeys(os.path.join(root, s.filename) for s in ds.sources):
+        if TIGHT_FROM in os.path.basename(u) and os.path.exists(os.path.join(u, "kerning.plist")):
+            space = gap_nn(GlyphSet(u + "/glyphs"))
+            for pair, v in UFOReader(u).readKerning().items(): bars["tight"][pair] = min(bars["tight"].get(pair, 0), v / space)
     os.makedirs(a.out, exist_ok=True); jobs = []
     for s in list(ds.sources):
         name = os.path.basename(s.filename)
@@ -552,8 +797,18 @@ def main():
     for i in ds.instances: i.location = {**i.location, "ROND": 0}
     if names: ds.rules, ds.instances = [], []
     with ProcessPoolExecutor(a.jobs) as pool:
-        for k, _ in enumerate(pool.map(build_master, jobs), 1):
+        cuts = {}
+        for k, (name, odd, held, cut) in enumerate(pool.map(build_master, jobs), 1):
+            cuts[name] = cut
+            if odd: print(f"  {name}: no such counter in {' '.join(odd)}")
+            if held: print(f"  {name}: {len(held)} kerned pairs held apart, such as {' '.join(a + '+' + b for a, b in held[:6])}")
             if k % 10 == 0 or k == len(jobs): print(f"{k}/{len(jobs)} masters", flush=True)
+    for name, (light, heavy) in BETWEEN.items():
+        job = next((j for j in jobs if os.path.basename(j[0]) == name), None)
+        if job and light in cuts and heavy in cuts:
+            a0, b0 = cuts[light], cuts[heavy]
+            most = {n: tuple((a0.get(n, (0, 0))[i] + b0.get(n, (0, 0))[i]) // 2 for i in (0, 1)) for n in set(a0) | set(b0)}
+            build_master((*job, most)); print(f"{name}: held to the mean of {light} and {heavy}")
     if not names:                                          # shared feature code
         fea = os.path.join(root, "1A-drawings", "features", "RobotoFlex.fea")
         with open(fea, encoding="utf-8") as f, open(os.path.join(a.out, os.path.basename(ds.findDefault().filename), "features.fea"), "w", encoding="utf-8", newline="\n") as o: o.write(f.read())

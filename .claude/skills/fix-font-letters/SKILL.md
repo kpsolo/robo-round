@@ -81,7 +81,8 @@ so one path can be restored without losing other work.
   the old code.
 - For a shape change, try it first on a small font: `tools/build.py --preview "їїЖк"`. That takes about
   20 seconds and shows whether the idea works.
-- A kerning, groups or feature change does not need new outlines: `tools/build.py --quick`.
+- A feature change does not need new outlines: `tools/build.py --quick`. A kerning or groups change needs the
+  full build, because heavy round letters are as wide as the kerning allows.
 - `build.py` keeps the build before the last one as `build/previous.ttf`. Copy it aside if you will build
   more than once; the pictures need the state from before your change.
 - When you read a build log, make sure it is from this build. Check the time of the font file.

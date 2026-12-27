@@ -2037,9 +2037,9 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>apostrophemod</key>
-		<integer>-25</integer>
+		<integer>0</integer>
 		<key>quoteright</key>
-		<integer>-20</integer>
+		<integer>0</integer>
 		<key>quotesingle</key>
 		<integer>-34</integer>
 		<key>yi</key>
@@ -4538,6 +4538,8 @@
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+		<key>zhe</key>
+		<integer>12</integer>
 	</dict>
 	<key>quotesingle</key>
 	<dict>
@@ -5075,6 +5077,11 @@
 	<dict>
 		<key>f</key>
 		<integer>16</integer>
+	</dict>
+	<key>yu</key>
+	<dict>
+		<key>quoteright</key>
+		<integer>-62</integer>
 	</dict>
 	<key>zhe</key>
 	<dict>
