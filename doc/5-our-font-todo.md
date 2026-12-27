@@ -84,6 +84,10 @@ That master has no kerning of its own.
   display master (`TIGHT_IN`), because kerning between masters is tighter than at them.
 - A glyph made of two letters (a ligature drawn from parts) keeps its width, while its letters move.
 - A counter that is one self-crossing outline (`4`, `e`) is not rounded.
+- In Black, pairs such as `ЩА`, `ЦА`, `АД`, `KA`, `AA`, `ЖЖ` touch in the round design, most in slanted styles. They touch
+  the same way in the sharp design (the base font's Black spacing); the closer round spacing gave back the room
+  rounding had opened. The guard covers only pairs with explicit kerning. The owner saw a picture on 2026-12-27
+  and chose to publish as is. A fix would be a minimum gap for every pair in round, or kerning in heavy masters.
 - The Cyrillic check measures a fixed list of pairs. `дд` and `Цд` are not on it, so it did not see the slanted feet collide.
 - With the longer arm of `r`, a comma or full stop after it stands further from the stem than before.
 - The bowl rule covers `я` and `Я` only. Latin `R`, their mirror image, is unchanged; nobody has asked for it.
