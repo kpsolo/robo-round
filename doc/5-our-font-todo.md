@@ -16,6 +16,7 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | Bold ї had tall, narrow dots: 271 wide and 418 high in Black | They are round, 349 × 360, and hang over the sides as in Fixel. Same for Ї. Regular is unchanged |
 | Heavy `її` needed a wide gap to keep four dots apart | It is now one joined drawing. The two inner dots merge into one wider shape. [Four dots are optional](#three-or-four-dots-in-її) |
 | In the heaviest styles ї almost touched К, У, Г and brackets | Every neighbour now keeps clear of the dots |
+| The font called itself Roboto Flex, which clashed with the real one | It is now Round Sans 0.100. Google is no longer named as the maker; the original copyright and designer credit stay |
 | No kerning for other Cyrillic pairs: Latin To −150, Cyrillic То 0 | Cyrillic letters now have the kerning of the Latin letters they resemble: То −150, Та −155, Уд −153, АТ −129, Р. −274 |
 
 ![Kerning and bold dots before and after](images/kerning-and-dots.svg)
@@ -44,12 +45,11 @@ That master has no kerning of its own.
 | # | Problem | Why it matters | How to fix |
 |---|---|---|---|
 | 1 | **Latin kerning is broken outside Regular** | This comes from the original Roboto Flex. P. is 0 in Black, and +274 (pushed apart) in thin condensed. Cyrillic does not have this problem | Fill the gaps the same way `tools/cyrillic_kerning.py` does for Cyrillic |
-| 2 | **The font calls itself Roboto Flex** | Clashes with the real one when installed | Choose a name, then change the name data |
-| 3 | **Bulgarian and Serbian forms are switched off** | Those readers get default shapes | See below |
-| 4 | Missing Ѐ ѐ | Macedonian | Е with a grave accent |
-| 5 | Missing Ӣ ӣ | Tajik. The only gap in Google's Cyrillic Core set | И with a macron |
-| 6 | No Bashkir or Chuvash alternates | Smaller audience | Draw Ғ Ҙ Ҫ variants |
-| 7 | Д and Л after capitals (ГД, ТЛ, УД) are not kerned | No Latin letter has their shape, so there was nothing to copy | Kern by eye |
+| 2 | **Bulgarian and Serbian forms are switched off** | Those readers get default shapes | See below |
+| 3 | Missing Ѐ ѐ | Macedonian | Е with a grave accent |
+| 4 | Missing Ӣ ӣ | Tajik. The only gap in Google's Cyrillic Core set | И with a macron |
+| 5 | No Bashkir or Chuvash alternates | Smaller audience | Draw Ғ Ҙ Ҫ variants |
+| 6 | Д and Л after capitals (ГД, ТЛ, УД) are not kerned | No Latin letter has their shape, so there was nothing to copy | Kern by eye |
 
 ## Bulgarian and Serbian are nearly free
 

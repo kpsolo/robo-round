@@ -18,7 +18,7 @@ select the font's `sources` folder (not yet tested with a project of this size).
 
 ## round-sans
 
-Working title. A rounded variable sans with Latin, Greek and Cyrillic.
+Family name: Round Sans, version 0.100. A rounded variable sans with Latin, Greek and Cyrillic.
 Varela Round is a visual reference only; none of its outlines or data are used.
 
 - Base: [Roboto Flex](https://github.com/googlefonts/roboto-flex), commit
@@ -65,6 +65,12 @@ Check: `ROND` 0 must equal the official Roboto Flex (except ї and Ї), and roun
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 tools\check_round.py build\RoundSans-ROND.ttf PATH\TO\RobotoFlex.ttf
+```
+
+Rename the font or change its version, then rebuild:
+
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\rename.py round-sans\sources\RoundSans.designspace "Round Sans" --version 0.100
 ```
 
 Ukrainian spacing and stress marks: `tools/ukrainian.py` writes the dots of heavy ї, the joined її, the kerning

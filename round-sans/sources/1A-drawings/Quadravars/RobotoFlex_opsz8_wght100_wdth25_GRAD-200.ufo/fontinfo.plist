@@ -10,8 +10,12 @@
     <string>Copyright 2017 The Roboto Flex Project Authors (https://github.com/TypeNetwork/Roboto-Flex)</string>
     <key>descender</key>
     <integer>-416</integer>
+    <key>macintoshFONDName</key>
+    <string>Round Sans</string>
+    <key>openTypeNameUniqueID</key>
+    <string>0.100;NONE;RoundSans-Regular</string>
     <key>familyName</key>
-    <string>Roboto Flex</string>
+    <string>Round Sans</string>
     <key>italicAngle</key>
     <integer>0</integer>
     <key>note</key>
@@ -40,19 +44,13 @@
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameDescription</key>
-    <string></string>
+    <string>A modified version of Roboto Flex with a roundness axis and Ukrainian improvements.</string>
     <key>openTypeNameDesigner</key>
     <string>Berlow after Robertson</string>
-    <key>openTypeNameDesignerURL</key>
-    <string>Google.com</string>
     <key>openTypeNameLicense</key>
     <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL</string>
     <key>openTypeNameLicenseURL</key>
     <string>https://scripts.sil.org/OFL</string>
-    <key>openTypeNameManufacturer</key>
-    <string>Google</string>
-    <key>openTypeNameManufacturerURL</key>
-    <string>Google.com</string>
     <key>openTypeNameSampleText</key>
     <string></string>
     <key>openTypeOS2CodePageRanges</key>
@@ -133,7 +131,7 @@
       <integer>69</integer>
     </array>
     <key>openTypeOS2VendorID</key>
-    <string>GOOG</string>
+    <string>NONE</string>
     <key>openTypeOS2WeightClass</key>
     <integer>100</integer>
     <key>openTypeOS2WidthClass</key>
@@ -190,14 +188,12 @@
     <string>Normal</string>
     <key>styleName</key>
     <string>opsz8_wght100_wdth25_GRAD-200</string>
-    <key>trademark</key>
-    <string>Roboto is a trademark of Google.</string>
     <key>unitsPerEm</key>
     <real>2048.0</real>
     <key>versionMajor</key>
-    <integer>3</integer>
-    <key>versionMinor</key>
     <integer>0</integer>
+    <key>versionMinor</key>
+    <integer>100</integer>
     <key>xHeight</key>
     <real>1089.12</real>
   </dict>

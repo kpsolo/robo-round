@@ -8,8 +8,16 @@
     <integer>1456</integer>
     <key>descender</key>
     <integer>-416</integer>
+    <key>macintoshFONDName</key>
+    <string>Round Sans</string>
+    <key>openTypeNameUniqueID</key>
+    <string>0.100;NONE;RoundSans-Regular</string>
+    <key>openTypeOS2VendorID</key>
+    <string>NONE</string>
+    <key>openTypeNameDescription</key>
+    <string>A modified version of Roboto Flex with a roundness axis and Ukrainian improvements.</string>
     <key>familyName</key>
-    <string>Roboto Flex</string>
+    <string>Round Sans</string>
     <key>guidelines</key>
     <array/>
     <key>italicAngle</key>
@@ -105,9 +113,9 @@
     <key>unitsPerEm</key>
     <integer>2048</integer>
     <key>versionMajor</key>
-    <integer>3</integer>
-    <key>versionMinor</key>
     <integer>0</integer>
+    <key>versionMinor</key>
+    <integer>100</integer>
     <key>xHeight</key>
     <real>1089.12</real>
   </dict>
