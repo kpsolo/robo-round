@@ -25,6 +25,9 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | Bars were thin next to round stems in bold display styles: 72% of the stem at weight 600, display size, and the middle bar of B 58% | In the round version, bars of letters and digits are 83% of the stem there, and the middle bar of B is 91% of the outer ones. Regular does not change |
 | Round stems looked shorter than round letters, because a round end touches the line in one point | In the round version, stems, legs and the foot of `a` pass the line by 16 to 24 units (`o` passes it by 30). Widths and spacing stay the same |
 | `KA` stood far apart in bold display styles: 152 units at weight 600, with `AA` at 63 | The pair is pushed apart by 30 instead of 67 there, so it stands 115 apart. Weight 400 and Regular do not change |
+| The apostrophe stood far from its letters in bold styles: `д’` 0 kerning in Black, where Regular spacing would need 76 units less | Lowercase letters and the apostrophe (’ ' ʼ) stand as far apart in every style as in Regular, measured in gaps of "nn": `д’` −38 at weight 700, −76 in Black. Next to ї the apostrophe may come 40% nearer to the dots than another dot |
+| The apostrophe looked too heavy in bold round styles | In the round version the apostrophe and curly quotes shrink with weight: full size in Regular, 72% from weight 800 up. The space on both sides stays |
+| In `кую` the gap after у looked smaller than the gap before it | `ую` is pushed apart by 0.045 of the gap in "nn": 13 units in Regular, 12 at weight 700 |
 
 ![Kerning and bold dots before and after](images/kerning-and-dots.svg)
 
@@ -60,6 +63,10 @@ That master has no kerning of its own.
   71% in Black display (a counter may lose 15% of its height, and up to 10% more for the middle bar).
 - A stem under an accent that is a separate part (ï, Í, ĺ) comes up to 24 units closer to the accent,
   because the tool sees one drawing at a time. Dots drawn with their letter (i, j, ї, !) keep 90% of their gap.
+- The small apostrophe in Black display is close in size to the dots of ї, so `’ї` can read as three dots.
+  The owner chose this size from pictures.
+- `ку` is not pulled together, although it looks loose in bold round styles (198 units at weight 700, `нн` 260).
+  With sharp corners the tips are 9 to 30 units apart, and kerning is the same for both.
 - Ends that point sideways are not lengthened: the hook of `t`, the foot of `Л`, arms and crossbars.
   Lengthening the foot of `Л` put it 2 units from `Е` at weight 600, display size.
 

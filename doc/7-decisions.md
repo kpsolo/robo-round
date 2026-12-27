@@ -141,6 +141,18 @@ Each entry: the decision, the reason, and what was rejected.
   At weight 400 it stands 81 apart, so only the Bold master was out of line.
 - **Rejected:** no push at all (the feet almost touch at display size).
 
+### D23. Apostrophe pairs are measured, and the apostrophe is smaller in heavy round styles
+- **Decision:** `tools/ukrainian_pairs.py` kerns every lowercase letter against the apostrophe so that the
+  pair stands as far apart as in Regular, in gaps of "nn". It only pulls, by at most 45% of the apostrophe's
+  width, and never nearer than 0.25 gaps. In the round drawing the apostrophe and the curly quotes are
+  scaled towards their top: 100% at the Regular stem, 72% from the stem of weight 800 (`QUOTE`). The owner
+  chose 72% from three pictures on 2026-12-27.
+- **Why:** bold letters stand closer together, but the apostrophe had the same kerning in every weight, so
+  it stood 1.06 gaps from `д` in Black against 0.87 in Regular. Fixel pulls it in the same way.
+- **Rejected:** shrinking only the apostrophe (’ and ” would differ in English text); changing the sharp
+  sources (D7); pulling `ку` together to even out `кую` (the sharp tips of к and у would touch, and
+  `check_cyrillic.py` failed in 36 styles), so only `ую` is pushed apart.
+
 ### D22. The uniformity check reports, it does not fail the build
 - **Decision:** `tools/check_uniformity.py` compares the font with itself and lists uneven kerning. It is
   not one of the four checks of `build.py`; its exit code is 0 unless `--strict` is given.

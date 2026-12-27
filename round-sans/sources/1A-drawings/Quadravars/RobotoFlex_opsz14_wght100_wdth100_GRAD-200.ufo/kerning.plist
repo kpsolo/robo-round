@@ -1903,6 +1903,15 @@
 		<key>yi_yi</key>
 		<integer>0</integer>
 	</dict>
+	<key>acyr</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-150</integer>
+		<key>quoteright</key>
+		<integer>-89</integer>
+		<key>quotesingle</key>
+		<integer>-107</integer>
+	</dict>
 	<key>ampersand</key>
 	<dict>
 		<key>Eth</key>
@@ -1938,12 +1947,76 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>acyr</key>
+		<integer>-92</integer>
+		<key>be</key>
+		<integer>-38</integer>
+		<key>che</key>
+		<integer>-47</integer>
+		<key>de</key>
+		<integer>-103</integer>
+		<key>ef</key>
+		<integer>-40</integer>
+		<key>el</key>
+		<integer>-96</integer>
+		<key>em</key>
+		<integer>-72</integer>
+		<key>en</key>
+		<integer>-72</integer>
+		<key>er</key>
+		<integer>-75</integer>
+		<key>es</key>
+		<integer>-91</integer>
+		<key>ghe</key>
+		<integer>-72</integer>
+		<key>gheup</key>
+		<integer>-74</integer>
+		<key>ha</key>
+		<integer>-27</integer>
+		<key>icyr</key>
+		<integer>-72</integer>
+		<key>ie</key>
+		<integer>-92</integer>
+		<key>ieukran</key>
+		<integer>-93</integer>
+		<key>ishort</key>
+		<integer>-50</integer>
+		<key>iukran</key>
+		<integer>-37</integer>
+		<key>ka</key>
+		<integer>-65</integer>
+		<key>ocyr</key>
+		<integer>-90</integer>
+		<key>pe</key>
+		<integer>-72</integer>
+		<key>sha</key>
+		<integer>-72</integer>
+		<key>shcha</key>
+		<integer>-72</integer>
+		<key>soft</key>
+		<integer>-72</integer>
+		<key>te</key>
+		<integer>-67</integer>
+		<key>tse</key>
+		<integer>-65</integer>
+		<key>ucyr</key>
+		<integer>1</integer>
+		<key>ve</key>
+		<integer>-72</integer>
 		<key>w</key>
 		<integer>10</integer>
+		<key>ya</key>
+		<integer>-73</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+		<key>yu</key>
+		<integer>-72</integer>
+		<key>ze</key>
+		<integer>-36</integer>
+		<key>zhe</key>
+		<integer>-30</integer>
 	</dict>
 	<key>asterisk</key>
 	<dict>
@@ -2036,6 +2109,12 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>apostrophemod</key>
+		<integer>-105</integer>
+		<key>quoteright</key>
+		<integer>-36</integer>
+		<key>quotesingle</key>
+		<integer>-58</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -2107,6 +2186,20 @@
 		<key>Utilde</key>
 		<integer>-17</integer>
 	</dict>
+	<key>che</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-81</integer>
+		<key>quoteright</key>
+		<integer>-35</integer>
+	</dict>
+	<key>de</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-61</integer>
+		<key>quoteright</key>
+		<integer>-16</integer>
+	</dict>
 	<key>e</key>
 	<dict>
 		<key>quoteright</key>
@@ -2172,6 +2265,15 @@
 		<key>quoteright</key>
 		<integer>-75</integer>
 	</dict>
+	<key>ef</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-92</integer>
+		<key>quoteright</key>
+		<integer>-23</integer>
+		<key>quotesingle</key>
+		<integer>-57</integer>
+	</dict>
 	<key>egrave</key>
 	<dict>
 		<key>quoteright</key>
@@ -2182,20 +2284,59 @@
 		<key>quoteright</key>
 		<integer>-75</integer>
 	</dict>
+	<key>el</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-74</integer>
+		<key>quoteright</key>
+		<integer>-29</integer>
+	</dict>
 	<key>ellipsis</key>
 	<dict>
 		<key>j</key>
 		<integer>0</integer>
+	</dict>
+	<key>em</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
 	</dict>
 	<key>emacron</key>
 	<dict>
 		<key>quoteright</key>
 		<integer>-75</integer>
 	</dict>
+	<key>en</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
+	</dict>
 	<key>eogonek</key>
 	<dict>
 		<key>quoteright</key>
 		<integer>-75</integer>
+	</dict>
+	<key>er</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-113</integer>
+		<key>quoteright</key>
+		<integer>-48</integer>
+		<key>quotesingle</key>
+		<integer>-78</integer>
+	</dict>
+	<key>es</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-97</integer>
+		<key>quoteright</key>
+		<integer>-31</integer>
+		<key>quotesingle</key>
+		<integer>-61</integer>
 	</dict>
 	<key>eth</key>
 	<dict>
@@ -2332,8 +2473,15 @@
 		<key>backslash</key>
 		<integer>-84</integer>
 	</dict>
+	<key>ghe</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-31</integer>
+	</dict>
 	<key>gheup</key>
 	<dict>
+		<key>apostrophemod</key>
+		<integer>-23</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -2344,13 +2492,47 @@
 		<key>quoteright</key>
 		<integer>-75</integer>
 	</dict>
+	<key>ha</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-56</integer>
+		<key>quoteright</key>
+		<integer>-9</integer>
+	</dict>
 	<key>hcircumflex</key>
 	<dict>
 		<key>quoteright</key>
 		<integer>-75</integer>
 	</dict>
+	<key>icyr</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
+	</dict>
+	<key>ie</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-73</integer>
+		<key>quotesingle</key>
+		<integer>-34</integer>
+	</dict>
+	<key>ieukran</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-95</integer>
+		<key>quoteright</key>
+		<integer>-28</integer>
+		<key>quotesingle</key>
+		<integer>-58</integer>
+	</dict>
 	<key>ishort</key>
 	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -2358,6 +2540,10 @@
 	</dict>
 	<key>iukran</key>
 	<dict>
+		<key>apostrophemod</key>
+		<integer>-53</integer>
+		<key>quoteright</key>
+		<integer>-26</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -2449,6 +2635,15 @@
 		<integer>-19</integer>
 		<key>q</key>
 		<integer>-19</integer>
+	</dict>
+	<key>ka</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-80</integer>
+		<key>quoteright</key>
+		<integer>-15</integer>
+		<key>ucyr</key>
+		<integer>0</integer>
 	</dict>
 	<key>lslash</key>
 	<dict>
@@ -2545,6 +2740,15 @@
 	<dict>
 		<key>quoteright</key>
 		<integer>-75</integer>
+	</dict>
+	<key>ocyr</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-142</integer>
+		<key>quoteright</key>
+		<integer>-76</integer>
+		<key>quotesingle</key>
+		<integer>-112</integer>
 	</dict>
 	<key>odblgrave</key>
 	<dict>
@@ -2659,6 +2863,13 @@
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+	</dict>
+	<key>pe</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
 	</dict>
 	<key>period</key>
 	<dict>
@@ -4450,10 +4661,48 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>acyr</key>
+		<integer>-79</integer>
+		<key>be</key>
+		<integer>-22</integer>
+		<key>che</key>
+		<integer>-27</integer>
+		<key>de</key>
+		<integer>-86</integer>
+		<key>ef</key>
+		<integer>-27</integer>
+		<key>el</key>
+		<integer>-80</integer>
+		<key>em</key>
+		<integer>-53</integer>
+		<key>en</key>
+		<integer>-53</integer>
+		<key>er</key>
+		<integer>-56</integer>
+		<key>es</key>
+		<integer>-80</integer>
+		<key>ghe</key>
+		<integer>-53</integer>
+		<key>gheup</key>
+		<integer>-55</integer>
 		<key>h</key>
 		<integer>30</integer>
+		<key>ha</key>
+		<integer>-7</integer>
+		<key>icyr</key>
+		<integer>-53</integer>
+		<key>ie</key>
+		<integer>-80</integer>
+		<key>ieukran</key>
+		<integer>-82</integer>
+		<key>ishort</key>
+		<integer>-31</integer>
+		<key>iukran</key>
+		<integer>-39</integer>
 		<key>k</key>
 		<integer>30</integer>
+		<key>ka</key>
+		<integer>-45</integer>
 		<key>l</key>
 		<integer>30</integer>
 		<key>lj</key>
@@ -4476,6 +4725,8 @@
 		<integer>-120</integer>
 		<key>ocircumflextilde</key>
 		<integer>-120</integer>
+		<key>ocyr</key>
+		<integer>-77</integer>
 		<key>odblgrave</key>
 		<integer>-120</integer>
 		<key>odieresis</key>
@@ -4504,6 +4755,8 @@
 		<integer>-120</integer>
 		<key>otildemacron</key>
 		<integer>-120</integer>
+		<key>pe</key>
+		<integer>-53</integer>
 		<key>public.kern2.s_LC</key>
 		<integer>-75</integer>
 		<key>s</key>
@@ -4518,23 +4771,61 @@
 		<integer>-105</integer>
 		<key>scommaaccent</key>
 		<integer>-105</integer>
+		<key>sha</key>
+		<integer>-53</integer>
+		<key>shcha</key>
+		<integer>-53</integer>
+		<key>soft</key>
+		<integer>-53</integer>
+		<key>te</key>
+		<integer>-51</integer>
+		<key>tse</key>
+		<integer>-45</integer>
+		<key>ucyr</key>
+		<integer>20</integer>
+		<key>ve</key>
+		<integer>-53</integer>
 		<key>w</key>
 		<integer>10</integer>
+		<key>ya</key>
+		<integer>-59</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+		<key>yu</key>
+		<integer>-53</integer>
+		<key>zhe</key>
+		<integer>-13</integer>
 	</dict>
 	<key>quotesingle</key>
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>acyr</key>
+		<integer>-99</integer>
+		<key>be</key>
+		<integer>-12</integer>
+		<key>ef</key>
+		<integer>-55</integer>
+		<key>es</key>
+		<integer>-111</integer>
+		<key>ie</key>
+		<integer>-111</integer>
+		<key>ieukran</key>
+		<integer>-113</integer>
+		<key>ocyr</key>
+		<integer>-111</integer>
 		<key>w</key>
 		<integer>10</integer>
+		<key>ya</key>
+		<integer>-85</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+		<key>ze</key>
+		<integer>-45</integer>
 	</dict>
 	<key>r</key>
 	<dict>
@@ -4638,6 +4929,20 @@
 		<key>w</key>
 		<integer>10</integer>
 	</dict>
+	<key>sha</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
+	</dict>
+	<key>shcha</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-61</integer>
+		<key>quoteright</key>
+		<integer>-16</integer>
+	</dict>
 	<key>slash</key>
 	<dict>
 		<key>Eth</key>
@@ -4688,6 +4993,15 @@
 		<integer>-210</integer>
 		<key>x</key>
 		<integer>-9</integer>
+	</dict>
+	<key>soft</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-136</integer>
+		<key>quoteright</key>
+		<integer>-51</integer>
+		<key>quotesingle</key>
+		<integer>-136</integer>
 	</dict>
 	<key>space</key>
 	<dict>
@@ -4751,10 +5065,38 @@
 		<key>otildemacron</key>
 		<integer>-19</integer>
 	</dict>
+	<key>te</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-30</integer>
+	</dict>
+	<key>tse</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-61</integer>
+		<key>quoteright</key>
+		<integer>-16</integer>
+	</dict>
+	<key>ucyr</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-28</integer>
+		<key>yu</key>
+		<integer>14</integer>
+	</dict>
 	<key>v</key>
 	<dict>
 		<key>f</key>
 		<integer>12</integer>
+	</dict>
+	<key>ve</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-75</integer>
+		<key>quoteright</key>
+		<integer>-11</integer>
+		<key>quotesingle</key>
+		<integer>-22</integer>
 	</dict>
 	<key>w</key>
 	<dict>
@@ -4794,6 +5136,13 @@
 	<dict>
 		<key>f</key>
 		<integer>12</integer>
+	</dict>
+	<key>ya</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-78</integer>
+		<key>quoteright</key>
+		<integer>-33</integer>
 	</dict>
 	<key>yacute</key>
 	<dict>
@@ -5036,6 +5385,31 @@
 	<dict>
 		<key>f</key>
 		<integer>12</integer>
+	</dict>
+	<key>yu</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-143</integer>
+		<key>quoteright</key>
+		<integer>-79</integer>
+		<key>quotesingle</key>
+		<integer>-113</integer>
+	</dict>
+	<key>ze</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-76</integer>
+		<key>quoteright</key>
+		<integer>-12</integer>
+		<key>quotesingle</key>
+		<integer>-25</integer>
+	</dict>
+	<key>zhe</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-90</integer>
+		<key>quoteright</key>
+		<integer>-17</integer>
 	</dict>
 </dict>
 </plist>

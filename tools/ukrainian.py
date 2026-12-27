@@ -31,6 +31,7 @@ UPPER = "Yi Iukran Ishort".split()
 OTHER_LOWER = "acyr be ve ghe gheup de ie ieukran zhe ze icyr ka el em en ocyr pe er es te ucyr ef ha tse che sha shcha soft yu ya".split()
 OTHER_UPPER = "Acyr Be Ve Ghe Gheup De Ie Ieukran Zhe Ze Icyr Ka El Em En Ocyr Pe Er Es Te Ucyr Ef Ha Tse Che Sha Shcha Soft Yu Ya".split()
 OTHER_MARKS = "parenleft parenright exclam question guillemotleft guillemotright".split()
+MARK = 0.6             # an apostrophe or quote may come this much nearer to the dots than another dot
 CLEAR = 0.2            # that distance, as a share of the dot width
 # (master, neighbour) -> extra room. This in-between master also shapes the condensed display styles, which have
 # no master of that weight: "ї!" gets too tight there without it.
@@ -208,7 +209,8 @@ def kerns(m, exists):
             for left, right, L, R, aw in ((yi, o, mine, other, adv), (o, yi, other, mine, w)):
                 # compare rows a little apart too, so round shapes do not touch diagonally
                 gaps = [aw - L[1][p] + R[0][q] for i, p in enumerate(rows) for q in rows[max(0, i - 2):i + 3] if p in L[1] and q in R[0]]
-                need = want if o in MARKS or o[0].isupper() == yi[0].isupper() and o not in loose else max(90 if "opsz144" in m.ufo and "wdth25" in m.ufo else 55 if "opsz144" in m.ufo else 40, CLEAR * dot) + ROOM.get((os.path.basename(m.ufo)[11:-4], o), 0)
+                clear = max(90 if "opsz144" in m.ufo and "wdth25" in m.ufo else 55 if "opsz144" in m.ufo else 40, CLEAR * dot) + ROOM.get((os.path.basename(m.ufo)[11:-4], o), 0)
+                need = max(MARK * want, clear) if o in MARKS else want if o[0].isupper() == yi[0].isupper() and o not in loose else clear
                 # a pair of two ї is measured at the height of both kinds of dots; keep the larger need
                 out[left, right] = max(out.get((left, right), 0), round(need - min(gaps)) if gaps else 0)
     return out

@@ -67,7 +67,7 @@ pattern, and it has saved this project several times:
 - **Mind the in-between masters.** A master in the middle of an axis also shapes styles far from it
   (display Bold shapes condensed display Bold). A change that is fine in every master can still collide
   between them; only the checks on the built font show that.
-- Derived data has an order: `latin_kerning.py`, then `ukrainian.py`, then `cyrillic_kerning.py`, then
+- Derived data has an order: `latin_kerning.py`, then `ukrainian.py`, then `cyrillic_kerning.py`, then `ukrainian_pairs.py`, then
   `round_axis.py`, then fontc. Rerun what comes after the thing you changed.
 
 Git is the backup. Before a risky run make sure the sources are committed or at least known to be clean,

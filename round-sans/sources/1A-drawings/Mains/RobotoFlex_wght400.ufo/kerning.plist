@@ -917,6 +917,11 @@
 		<key>yi_yi</key>
 		<integer>0</integer>
 	</dict>
+	<key>ka</key>
+	<dict>
+		<key>ucyr</key>
+		<integer>0</integer>
+	</dict>
 	<key>lslash</key>
 	<dict>
 		<key>ampersand</key>
@@ -2273,9 +2278,9 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>yi</key>
-		<integer>22</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>22</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quotedblright</key>
 	<dict>
@@ -2291,9 +2296,9 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>yi</key>
-		<integer>22</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>22</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quoteright</key>
 	<dict>
@@ -2429,6 +2434,11 @@
 	<dict>
 		<key>public.kern2.T_UC</key>
 		<integer>-40</integer>
+	</dict>
+	<key>ucyr</key>
+	<dict>
+		<key>yu</key>
+		<integer>13</integer>
 	</dict>
 	<key>x</key>
 	<dict>

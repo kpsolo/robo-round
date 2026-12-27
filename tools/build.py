@@ -20,7 +20,7 @@ SOURCES = "round-sans/sources/RoundSans.designspace"
 FONT = "build/RoundSans-ROND.ttf"
 ORIGINAL = "round-sans/reference/RobotoFlex.ttf"                       # the unchanged Roboto Flex
 BEFORE_LATIN = "round-sans/reference/RoundSans-before-latin-kerning.ttf"  # our build before latin_kerning.py
-GENERATORS = ["latin_kerning.py", "ukrainian.py", "cyrillic_kerning.py"]  # in the order they must run
+GENERATORS = ["latin_kerning.py", "ukrainian.py", "cyrillic_kerning.py", "ukrainian_pairs.py"]  # in the order they must run
 CHECKS = {"round": ["check_round.py", FONT, ORIGINAL], "ukrainian": ["check_ukrainian.py", FONT],
           "cyrillic": ["check_cyrillic.py", FONT], "latin": ["check_latin.py", FONT, BEFORE_LATIN]}
 LOCK = "build/.building"

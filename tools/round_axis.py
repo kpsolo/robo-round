@@ -30,6 +30,7 @@ Rounding alone makes a letter look smaller and its thin strokes weaker, so the r
 - Dots. The original ones are slightly square; they become true ovals of the same size (circles where
   width and height are equal), and the merged middle of "її" gets half ovals as ends.
 """
+import copy
 import argparse, math, os, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, SourceDescriptor
@@ -59,6 +60,10 @@ END_ROUND = 0.75               # their curves take at least this share of the cu
 END_SIDE = 0.6                 # and the stroke runs back at least this many cuts on both sides
 END_GAP = 0.1                  # an end that faces a dot ("i", "!") takes at most this share of the gap,
 END_NEAR = 4                   # when the dot is nearer than this many stroke widths
+QUOTES = "quoteright quoteleft quotedblright quotedblleft apostrophemod".split()
+QUOTE = 0.72             # size of the apostrophe and curly quotes in heavy masters, as a share of the drawn size
+QUOTE_FROM, QUOTE_FULL = 0.091, 0.163     # stem as a share of the em: Regular (full size) and weight 800 (QUOTE)
+UPM = 2048
 BAR_KINDS = ("Lu", "Ll", "Lo", "Nd", "No")   # thicker bars are for letters and digits, not punctuation, symbols or accents
 SLANT = math.tan(math.radians(10))
 
@@ -466,6 +471,12 @@ def stem(gs):
     c = read(gs, STEM_GLYPH)[1][0]
     return abs(c[-1][0][0] - c[0][0][0])
 
+def smaller(g, contours, f):
+    """Scale a mark towards its top; the space on both sides stays, so the advance shrinks with it."""
+    xs = [xy[0] for c in contours for xy, _ in c]; top = max(xy[1] for c in contours for xy, _ in c); x0 = min(xs)
+    g = copy.copy(g); g.width = round(g.width - (max(xs) - x0) * (1 - f))
+    return g, [[((x0 + (x - x0) * f, top + (y - top) * f), typ) for (x, y), typ in c] for c in contours]
+
 def build_master(job):
     src, dst, corners, names, bars = job
     gs = GlyphSet(src + "/glyphs"); width = stem(gs); radius = width * RADIUS; lean = SLANT if "slnt-10" in src else 0.0
@@ -473,7 +484,9 @@ def build_master(job):
     # the masters of the fine-tuning axes only hold a difference to the default master, so they follow it
     k = bars["k0"] if "Parametric Axes" in src or not letter else bar_factor(letter, bars)
     over = OVERSHOOT * max(0.0, -min(xy[1] for c in read(gs, "o")[1] for xy, typ in c if typ))
-    changes = lambda n: n in bars["delta"] or n in bars["waist"] or any(keep or dot for keep, *_, dot in corners.get(n, ()))
+    heavy = min(1.0, max(0.0, (width / UPM - QUOTE_FROM) / (QUOTE_FULL - QUOTE_FROM)))
+    quote = 1 - (1 - QUOTE) * heavy
+    changes = lambda n: n in QUOTES and quote < 0.995 or n in bars["delta"] or n in bars["waist"] or any(keep or dot for keep, *_, dot in corners.get(n, ()))
     r, w = UFOReader(src), UFOWriter(dst, formatVersion=3)
     info = Glyph(); r.readInfo(info); w.writeInfo(info)
     w.writeGroups(r.readGroups()); w.writeKerning(r.readKerning()); w.writeLib(r.readLib())
@@ -487,7 +500,8 @@ def build_master(job):
             base.writeGlyph(n, g, draw(contours, comps)); continue
         a, b = [], []
         thick = thicker_bars(n, contours, bars, k, lean)
-        for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, corners[n])):
+        plan = corners.get(n) or [((), (), (), (), False)] * len(contours)
+        for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, plan)):
             s, q = c, c2
             if keep:
                 s = sharp_points(to_segments(c), keep, parts); segs = to_segments(c2)
@@ -495,7 +509,9 @@ def build_master(job):
                 q = round_contour(thicken(segs, arms, ARM * width) if arms else segs, keep, stop, parts, radius, over, rest)[1]
             if dot: q = round_dot(c2)
             a.append(s); b.append(q)
-        base.writeGlyph(n, g, draw(a, comps)); soft.writeGlyph(n, g, draw(b, comps))
+        g2 = g
+        if n in QUOTES and quote < 0.995 and not comps: g2, b = smaller(g, b, quote)
+        base.writeGlyph(n, g, draw(a, comps)); soft.writeGlyph(n, g2, draw(b, comps))
     base.writeContents(); soft.writeContents()
     w.writeLayerContents(["public.default", LAYER]); w.close()
     return dst

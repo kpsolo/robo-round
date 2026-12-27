@@ -50,8 +50,8 @@ A full build belongs in the background. Never run two builds at once; `build.py`
    `tools/round_axis.py`. A shape problem that shows only when round is fixed in that script.
 3. **Keep what is good.** Regular (the default master) and the sharp design (`ROND` 0) stay equal to the
    original Roboto Flex unless a change is meant for them. `check_round.py` tests this.
-4. **Generated data has an order:** `latin_kerning.py`, `ukrainian.py`, `cyrillic_kerning.py`, then the
-   build. After changing one, run the ones after it. `build.py` stops if any is out of date.
+4. **Generated data has an order:** `latin_kerning.py`, `ukrainian.py`, `cyrillic_kerning.py`,
+   `ukrainian_pairs.py`, then the build. After changing one, run the ones after it. `build.py` stops if any is out of date.
 5. **Measure, then look.** Run all checks, then render the result and look at it in the user's style and
    in the extremes. A passing check only covers what someone thought to measure.
 6. **A failing check is a question.** Find out whether the font or the check is wrong before changing

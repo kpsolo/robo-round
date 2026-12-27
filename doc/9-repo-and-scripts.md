@@ -37,9 +37,10 @@ There are 85 masters; 69 have kerning.
 
 ```
 sources (sharp masters)
-   │   latin_kerning.py      fills Latin and Greek kerning gaps        ┐ these three write
-   │   ukrainian.py          ї dots, joined її, kerning near ї, anchors ├ into the sources;
-   │   cyrillic_kerning.py   Cyrillic kerning from Latin look-alikes    ┘ run them in this order
+   │   latin_kerning.py      fills Latin and Greek kerning gaps        ┐ these four write
+   │   ukrainian.py          ї dots, joined її, kerning near ї, anchors │ into the sources;
+   │   cyrillic_kerning.py   Cyrillic kerning from Latin look-alikes    │ run them in
+   │   ukrainian_pairs.py    apostrophe pairs and ую, by measurement    ┘ this order
    ▼
 round_axis.py   →  build/round/        every master plus its round drawing
 fontc           →  build/RoundSans-ROND.ttf
@@ -77,10 +78,11 @@ reports. Argument: `round-sans\sources\RoundSans.designspace`.
 | `latin_kerning.py` | Missing and miscalculated Latin and Greek kerning outside Regular | a change to Latin kerning or to Latin letter shapes |
 | `ukrainian.py` | Dots of heavy ї and Ї, the joined glyph `yi_yi`, kerning around ї, `top` anchors on vowels | a change to the shape or width of a vowel, of ї, or of a letter that stands next to ї |
 | `cyrillic_kerning.py` | Cyrillic kerning groups (`cyr_...`) and their values, taken from Latin | any change to Latin kerning |
+| `ukrainian_pairs.py` | Pairs set by measuring the drawings: lowercase letters with the apostrophe, and `ую` ([decision D23](7-decisions.md)) | any of the three above |
 | `rename.py "Name" [--version 0.100]` | Family name, version and maker fields in every master | never, unless the name or version changes |
 
 Settings sit at the top of each script as named constants with a comment, for example `RADIUS`, `ARM`, `BAR` (bar thickness) and `OVERSHOOT` (stroke ends)
-in `round_axis.py`, `SET` (kerning chosen by eye) in `latin_kerning.py`, `DOT_GAP` and `MERGED` in `ukrainian.py`, `ROOM` for single pairs that need more space.
+in `round_axis.py`, `QUOTE` (apostrophe size in heavy styles) in `round_axis.py`, `SET` (kerning chosen by eye) in `latin_kerning.py`, `DOT_GAP` and `MERGED` in `ukrainian.py`, `ROOM` for single pairs that need more space.
 
 ### Checks
 

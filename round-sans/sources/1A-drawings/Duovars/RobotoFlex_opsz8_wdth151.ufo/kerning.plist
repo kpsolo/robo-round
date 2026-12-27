@@ -2036,6 +2036,12 @@
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>apostrophemod</key>
+		<integer>-25</integer>
+		<key>quoteright</key>
+		<integer>-20</integer>
+		<key>quotesingle</key>
+		<integer>-34</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -2106,6 +2112,15 @@
 		<integer>-22</integer>
 		<key>Utilde</key>
 		<integer>-22</integer>
+	</dict>
+	<key>de</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-34</integer>
+		<key>quoteright</key>
+		<integer>-39</integer>
+		<key>quotesingle</key>
+		<integer>-38</integer>
 	</dict>
 	<key>e</key>
 	<dict>
@@ -2444,6 +2459,17 @@
 		<integer>-24</integer>
 		<key>q</key>
 		<integer>-24</integer>
+	</dict>
+	<key>ka</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-73</integer>
+		<key>quoteright</key>
+		<integer>-52</integer>
+		<key>quotesingle</key>
+		<integer>-71</integer>
+		<key>ucyr</key>
+		<integer>0</integer>
 	</dict>
 	<key>lslash</key>
 	<dict>
@@ -4399,9 +4425,9 @@
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>20</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>20</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quotedblleft</key>
 	<dict>
@@ -4410,9 +4436,9 @@
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>24</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>24</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quotedblright</key>
 	<dict>
@@ -4421,9 +4447,9 @@
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>10</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>10</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quoteleft</key>
 	<dict>
@@ -4432,9 +4458,9 @@
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>58</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>58</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quoteright</key>
 	<dict>
@@ -4509,20 +4535,24 @@
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>28</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>28</integer>
+		<integer>0</integer>
 	</dict>
 	<key>quotesingle</key>
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
+		<key>de</key>
+		<integer>-70</integer>
 		<key>w</key>
 		<integer>13</integer>
 		<key>yi</key>
-		<integer>20</integer>
+		<integer>0</integer>
 		<key>yi_yi</key>
-		<integer>20</integer>
+		<integer>0</integer>
+		<key>zhe</key>
+		<integer>-28</integer>
 	</dict>
 	<key>r</key>
 	<dict>
@@ -4623,6 +4653,15 @@
 	<dict>
 		<key>w</key>
 		<integer>13</integer>
+	</dict>
+	<key>shcha</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-34</integer>
+		<key>quoteright</key>
+		<integer>-39</integer>
+		<key>quotesingle</key>
+		<integer>-38</integer>
 	</dict>
 	<key>slash</key>
 	<dict>
@@ -4736,6 +4775,20 @@
 		<integer>-24</integer>
 		<key>otildemacron</key>
 		<integer>-24</integer>
+	</dict>
+	<key>tse</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-34</integer>
+		<key>quoteright</key>
+		<integer>-39</integer>
+		<key>quotesingle</key>
+		<integer>-38</integer>
+	</dict>
+	<key>ucyr</key>
+	<dict>
+		<key>yu</key>
+		<integer>16</integer>
 	</dict>
 	<key>v</key>
 	<dict>
@@ -4896,17 +4949,17 @@
 		<key>question</key>
 		<integer>0</integer>
 		<key>quotedbl</key>
-		<integer>21</integer>
+		<integer>0</integer>
 		<key>quotedblleft</key>
 		<integer>0</integer>
 		<key>quotedblright</key>
 		<integer>0</integer>
 		<key>quoteleft</key>
-		<integer>7</integer>
+		<integer>0</integer>
 		<key>quoteright</key>
 		<integer>0</integer>
 		<key>quotesingle</key>
-		<integer>21</integer>
+		<integer>0</integer>
 		<key>yi</key>
 		<integer>96</integer>
 		<key>yi_yi</key>
@@ -4997,17 +5050,17 @@
 		<key>question</key>
 		<integer>0</integer>
 		<key>quotedbl</key>
-		<integer>21</integer>
+		<integer>0</integer>
 		<key>quotedblleft</key>
 		<integer>0</integer>
 		<key>quotedblright</key>
 		<integer>0</integer>
 		<key>quoteleft</key>
-		<integer>7</integer>
+		<integer>0</integer>
 		<key>quoteright</key>
 		<integer>0</integer>
 		<key>quotesingle</key>
-		<integer>21</integer>
+		<integer>0</integer>
 		<key>yi</key>
 		<integer>96</integer>
 		<key>yi_yi</key>
@@ -5022,6 +5075,15 @@
 	<dict>
 		<key>f</key>
 		<integer>16</integer>
+	</dict>
+	<key>zhe</key>
+	<dict>
+		<key>apostrophemod</key>
+		<integer>-74</integer>
+		<key>quoteright</key>
+		<integer>-43</integer>
+		<key>quotesingle</key>
+		<integer>-71</integer>
 	</dict>
 </dict>
 </plist>
