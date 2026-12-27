@@ -23,18 +23,20 @@
 			<point x="66" y="0" type="line"/>
 		</contour>
 		<contour>
-			<point x="509" y="1262" type="qcurve" smooth="yes"/>
-			<point x="515" y="1297"/>
-			<point x="565" y="1344"/>
-			<point x="604" y="1344" type="qcurve" smooth="yes"/>
-			<point x="643" y="1344"/>
-			<point x="676" y="1298"/>
-			<point x="670" y="1262" type="qcurve" smooth="yes"/>
-			<point x="664" y="1228"/>
-			<point x="613" y="1179"/>
-			<point x="574" y="1179" type="qcurve" smooth="yes"/>
-			<point x="535" y="1179"/>
-			<point x="503" y="1228"/>
+			<point x="457" y="1262" type="qcurve" smooth="yes"/>
+			<point x="463" y="1297"/>
+			<point x="513" y="1344"/>
+			<point x="552" y="1344" type="qcurve" smooth="yes"/>
+			<point x="656" y="1344" type="line" smooth="yes"/>
+			<point x="695" y="1344"/>
+			<point x="728" y="1298"/>
+			<point x="722" y="1262" type="qcurve" smooth="yes"/>
+			<point x="716" y="1228"/>
+			<point x="665" y="1179"/>
+			<point x="626" y="1179" type="qcurve" smooth="yes"/>
+			<point x="522" y="1179" type="line" smooth="yes"/>
+			<point x="483" y="1179"/>
+			<point x="451" y="1228"/>
 		</contour>
 		<contour>
 			<point x="722" y="914" type="line"/>

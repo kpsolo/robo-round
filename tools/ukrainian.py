@@ -9,7 +9,8 @@
 2. Dots of ї and Ї. In heavy masters they were squeezed into tall ovals to fit the narrow
    letter. They become nearly round and may hang over the sides, as in Fixel. Masters where
    they are already nearly round are left alone.
-3. The joined "її" (glyph yi_yi): two stems and three dots, built from ї, spaced like ії and
+3. The joined "її" (glyph yi_yi): two stems, two dots and between them the inner dots merged
+   into one wide shape. It is built from ї, spaced like ії and
    kerned like ї. The feature file uses it by default; stylistic set 1 brings back four dots.
 4. "top" anchors on the vowels, so a stress mark (U+0301) sits over its letter.
 
@@ -39,6 +40,7 @@ DOTTED = {"yi", "io", "Yi", "Io"}
 DOT_RATIO = 0.97        # width of a corrected dot, as a share of its height (Fixel Bold and Black)
 OVAL = 0.9              # dots narrower than this share of their height get corrected
 DOT_GAP = 0.05          # smallest gap between corrected dots, as a share of the letter's width
+MERGED = 1.6            # width of the merged middle of the joined "її", as a share of a dot
 OVERHANG = 0.13         # how far a corrected dot may hang over each side, as a share of the letter's width
 SLANT = math.tan(math.radians(10))
 DOT_TUCK = 85           # a stress mark over dots sits this much closer than over a plain letter
@@ -135,20 +137,35 @@ def round_dots(m, n, check):
         with open(path, "w", encoding="utf-8", newline="") as f: f.write("".join(parts))
     return (round(w0), round(h0)), (round(w), round(h)), round(w + gap / 2 - adv / 2)
 
+def widen(dot, extra, where):
+    """A dot pulled apart in the middle: the same round ends, joined by straight lines."""
+    on = [i for i, p in enumerate(dot) if p[2]]
+    if len(on) != 4 or on[0] != 0 or not dot[0][0] < dot[on[2]][0] or not dot[on[1]][1] > dot[on[3]][1]: raise SystemExit(f"{where}: unexpected dot outline")
+    top, right, bottom = on[1:]; out = []
+    for i, (x, y, typ) in enumerate(dot):
+        if i in (top, bottom):                             # one point becomes the two ends of a straight line
+            sides = (-1, 1) if i == top else (1, -1)
+            out += [(x + sides[0] * extra / 2, y, typ), (x + sides[1] * extra / 2, y, "line")]
+        else: out.append((x + (extra / 2 if top < i < bottom else -extra / 2), y, typ))
+    return out
+
 def join(m, check):
-    """Write yi_yi: both stems of "її", with one shared dot in the middle. Returns True if a file changes."""
+    """Write yi_yi: both stems of "її", with the two inner dots merged. Returns True if a file changes."""
     adv, cs, _, _ = m.glyph("yi"); low = lambda c: min(p[1] for p in c); mid = lambda c: (min(p[0] for p in c) + max(p[0] for p in c)) / 2
     order = sorted(range(len(cs)), key=lambda i: low(cs[i])); assert len(order) == 3, m.ufo
     stem = cs[order[0]]; left, right = sorted((cs[i] for i in order[1:]), key=mid)
     half = (adv + mid(right) - mid(left)) / 2
-    parts = [(left, 0), (stem, 0), (left, half), (stem, adv), (right, adv)]
+    wide = lambda c: max(p[0] for p in c) - min(p[0] for p in c); w = wide(left)
+    inner = mid(right) - mid(left) - (w + wide(right)) / 2     # never closer to the outer dots than the dots of ї are
+    extra = max(0, min((MERGED - 1) * w, 2 * (half - w - inner)))
+    parts = [(left, 0), (stem, 0), (widen(left, extra, m.ufo), half), (stem, adv), (right, adv)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<glyph name="yi_yi" format="2">', f'\t<advance width="{2 * adv:g}"/>', "\t<outline>"]
     path = os.path.join(m.dir, m.files["yi"])
-    smooth = {(float(p.get("x")), float(p.get("y"))) for p in ET.parse(path).getroot().iter("point") if p.get("smooth")}
     for c, dx in parts:
+        curved = c is not stem
         out.append("\t\t<contour>")
         for x, y, typ in c:
-            extra = (f' type="{typ}"' if typ else "") + (' smooth="yes"' if (x, y) in smooth else "")
+            extra = (f' type="{typ}"' if typ else "") + (' smooth="yes"' if typ and curved else "")
             out.append(f'\t\t\t<point x="{round(x + dx)}" y="{round(y)}"{extra}/>')
         out.append("\t\t</contour>")
     text = "\n".join(out + ["\t</outline>", "</glyph>", ""]); changed = False

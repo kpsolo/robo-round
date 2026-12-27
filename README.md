@@ -25,7 +25,7 @@ Varela Round is a visual reference only; none of its outlines or data are used.
   `739e06dc46ebb14cddd88b9768a6c1504d4677f6` (the commit Google Fonts builds from):
   the 85 masters named in `sources/RobotoFlex.designspace`, plus `1A-drawings/features`.
   Added so far: kerning around ї, `top` anchors on Cyrillic vowels,
-  a `ccmp` rule for stressed і, a joined `її` with three dots (stylistic set `ss01` gives four), and kerning for Cyrillic letters. One outline change: rounder dots on ї and Ї in heavy masters.
+  a `ccmp` rule for stressed і, a joined `її` with its inner dots merged (stylistic set `ss01` gives four), and kerning for Cyrillic letters. One outline change: rounder dots on ї and Ї in heavy masters.
 - License: SIL Open Font License 1.1, see `round-sans/OFL.txt`.
 - Axes: `wght` 100-1000, `wdth` 25-151, `opsz` 8-144, `slnt` -10-0, `GRAD` -200-150, and
   the fine-tuning axes `XOPQ`, `YOPQ`, `XTRA`, `YTUC`, `YTLC`, `YTAS`, `YTDE`, `YTFI`.

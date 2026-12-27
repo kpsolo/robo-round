@@ -41,7 +41,7 @@ Cyrillic" therefore does not mean "supports Ukrainian": one
   In Fixel Black the dots are 165 × 170 per 1000, the dot of і is 219 × 188, and each side hangs over by 26. [measured]
 - [Fixel](https://github.com/MacPaw/Fixel) (MacPaw, free licence) replaces `її` with one drawing that has **three** dots, the middle one shared.
   Commissioner swaps in two special ї, also with three dots. Both leave `ЇЇ` and `ії` alone. [measured]
-  Our font does this too, with [four dots as an option](5-our-font-todo.md#three-or-four-dots-in-її).
+  Our font joins them too, but merges the inner dots into one wider shape, with [four dots as an option](5-our-font-todo.md#three-or-four-dots-in-її).
 - [Ambulatoria](https://minttype.com/superfamilies/ambulatoria) (Mint Type, a paid font made in Ukraine) also has smaller, overhanging dots in its semibold italic.
   Only its specimen pictures were checked.
 - The Inter font [solved it](https://github.com/rsms/inter/issues/479) with a narrower ї used only when two stand together,

@@ -14,7 +14,7 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | Stress marks landed on the next letter | All Ukrainian vowels, plus ы э ё, now have an accent anchor |
 | Stressed і kept its dot under the accent | The accent replaces the dot |
 | Bold ї had tall, narrow dots: 271 wide and 418 high in Black | They are round, 349 × 360, and hang over the sides as in Fixel. Same for Ї. Regular is unchanged |
-| Heavy `її` needed a wide gap to keep four dots apart | It is now one joined drawing with three dots, as in Fixel. [Four dots are optional](#three-or-four-dots-in-її) |
+| Heavy `її` needed a wide gap to keep four dots apart | It is now one joined drawing. The two inner dots merge into one wider shape. [Four dots are optional](#three-or-four-dots-in-її) |
 | In the heaviest styles ї almost touched К, У, Г and brackets | Every neighbour now keeps clear of the dots |
 | No kerning for other Cyrillic pairs: Latin To −150, Cyrillic То 0 | Cyrillic letters now have the kerning of the Latin letters they resemble: То −150, Та −155, Уд −153, АТ −129, Р. −274 |
 
@@ -31,9 +31,10 @@ That master has no kerning of its own.
 
 | Form | How to get it |
 |---|---|
-| Three dots, joined | Default. It is a standard ligature (`liga`) |
+| Joined, inner dots merged | Default. It is a standard ligature (`liga`) |
 | Four dots | Turn on stylistic set 1. In CSS: `font-feature-settings: "ss01"`. In design apps: Stylistic Sets |
 
+- The merged middle is 1.6 times as wide as a dot, a little less where space is short. In Fixel it is a normal dot.
 - `ЇЇ`, `Її` and `ії` always keep all their dots.
 - Under a stress mark (`її́`) the letters stay separate, so the mark sits over the right one.
 - Turning ligatures off also gives four dots. Browsers do that by themselves when text has letter spacing.

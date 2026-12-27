@@ -2,7 +2,7 @@
 
     python tools/check_ukrainian.py BUILD.ttf [OLDER.ttf]
 
-- "її" is one glyph with three evenly spaced dots; ss01 or liga=0 gives two ї; a stress mark keeps them apart.
+- "її" is one glyph: two dots and a wider merged one between them, evenly spaced; ss01 or liga=0 gives two ї; a stress mark keeps them apart.
 - Four-dot "її": the gap between the two letters must clearly beat the gap inside ї.
 - Stress marks must sit over their own letter, clear of it, and і must lose its dot.
 - With OLDER.ttf: every Ukrainian letter pair without ї must be spaced as before.
@@ -48,6 +48,8 @@ def joined(f):
     if out: return out
     (_, adv, boxes), = f.shape("її"); dots = sorted(sorted(boxes, key=lambda b: -b[1])[:3]); stems = sorted(sorted(boxes, key=lambda b: b[1])[:2])
     one = f.shape("ї")[0]; gaps = [b[0] - a[2] for a, b in zip(dots, dots[1:])]
+    side, middle = dots[0][2] - dots[0][0], dots[1][2] - dots[1][0]
+    if middle < 1.2 * side: out.append(f"joined її middle {middle:.0f} not wider than dot {side:.0f}")
     if len(boxes) != 5: out.append(f"joined її has {len(boxes)} parts")
     if abs(gaps[0] - gaps[1]) > 4 or min(gaps) < 20: out.append(f"joined її dot gaps {gaps[0]:.0f} {gaps[1]:.0f}")
     if abs(adv - 2 * one[1]) > 2 or abs(stems[1][0] - stems[0][0] - one[1]) > 3: out.append("joined її is not spaced like ії")
