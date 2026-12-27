@@ -1,0 +1,5 @@
+*.glif text eol=lf
+*.plist text eol=lf
+*.fea text eol=lf
+*.designspace text eol=lf
+*.ttf binary

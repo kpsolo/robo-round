@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="yi" format="2">
+	<unicode hex="0457"/>
+	<advance width="621"/>
+	<outline>
+		<contour>
+			<point x="-51" y="1327" type="qcurve" smooth="yes"/>
+			<point x="-51" y="1400"/>
+			<point x="37" y="1501"/>
+			<point x="118" y="1501" type="qcurve" smooth="yes"/>
+			<point x="200" y="1501"/>
+			<point x="288" y="1400"/>
+			<point x="288" y="1327" type="qcurve" smooth="yes"/>
+			<point x="288" y="1252"/>
+			<point x="200" y="1151"/>
+			<point x="117" y="1151" type="qcurve" smooth="yes"/>
+			<point x="35" y="1151"/>
+			<point x="-51" y="1252"/>
+		</contour>
+		<contour>
+			<point x="110" y="1058" type="line"/>
+			<point x="512" y="1058" type="line"/>
+			<point x="512" y="0" type="line"/>
+			<point x="110" y="0" type="line"/>
+		</contour>
+		<contour>
+			<point x="333" y="1327" type="qcurve" smooth="yes"/>
+			<point x="333" y="1400"/>
+			<point x="421" y="1501"/>
+			<point x="503" y="1501" type="qcurve" smooth="yes"/>
+			<point x="584" y="1501"/>
+			<point x="672" y="1400"/>
+			<point x="672" y="1327" type="qcurve" smooth="yes"/>
+			<point x="672" y="1252"/>
+			<point x="584" y="1151"/>
+			<point x="501" y="1151" type="qcurve" smooth="yes"/>
+			<point x="420" y="1151"/>
+			<point x="333" y="1252"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>public.markColor</key>
+			<string>1,0.868,0.7015,1</string>
+		</dict>
+	</lib>
+	<anchor name="top" x="310" y="1416"/>
+</glyph>

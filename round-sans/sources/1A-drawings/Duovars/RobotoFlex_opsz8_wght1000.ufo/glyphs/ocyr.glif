@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="ocyr" format="2">
+	<unicode hex="043E"/>
+	<advance width="1403"/>
+	<outline>
+		<component base="o"/>
+	</outline>
+	<anchor name="top" x="702" y="1116"/>
+</glyph>
