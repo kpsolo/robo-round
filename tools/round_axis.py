@@ -75,7 +75,12 @@ TRIM_FROM = float(os.environ.get("ROUND_TRIM_FROM", 0.03))   # stem as a share o
 BOWL = float(os.environ.get("ROUND_BOWL", 1.0))   # the bowl of я follows its leg: it moves in by this share of what rounding took off the leg
 BOWLS = {"ya": -1, "Ya": -1}                      # letter -> side the leg points to (-1 left)
 ARM_OUT = float(os.environ.get("ROUND_ARM_OUT", 0.8))   # in heavy round masters the arm of r is longer by this share of its length; the letter is as much wider
-ARMS_OUT = ("r",)
+ARMS_OUT = {"r": (1.0, None)}                       # letter -> (share of ARM_OUT, the one contour to stretch or None for all)
+K_OUT = float(os.environ.get("ROUND_K_OUT", 0.15))   # in heavy round masters the upper arm of k ends this share of its length further out,
+K_OUTS = ("k", "ka")                                 # at the thickness ARM: its pointed corner is cut off, so it stopped short of the leg
+JOG = 0.25               # a step shorter than this many stems where a stroke meets a tail (y, у) ...
+JOINS = tuple(os.environ.get("ROUND_JOINS", "y").split())
+JOIN = float(os.environ.get("ROUND_JOIN", 0.3))   # ... is blended away when round and heavy: the tail runs into the side this many stems up
 NO_CAPS = tuple(os.environ.get("ROUND_NO_CAPS", "r").split())   # letters whose sideways ends keep the plain corner rounding
 STOPS = "comma period semicolon colon ellipsis".split()
 STOP_TRIM = float(os.environ.get("ROUND_STOP_TRIM", 0.5))   # these marks give back this share of their left side room when round, in every weight
@@ -223,22 +228,48 @@ def meet(a, u, b, v):
     k = ((b[0] - a[0]) * v[1] - (b[1] - a[1]) * v[0]) / cross
     return a[0] + u[0] * k, a[1] + u[1] * k
 
-def thicken(segs, arms, target):
-    """Move both sides of each arm apart until it is target thick. Straight outlines only."""
+def thicken(segs, arms, target, out=0.0):
+    """Move both sides of each arm apart until it is target thick. Straight outlines only.
+    With out, the end of the arm first moves that share of its length away from the stem, and the arm is then
+    made exactly target thick, thinner if need be."""
     p = [s[0] for s in segs]; n = len(p)
     for i in arms:
         a, b, a2, b2, a3, b3 = (p[(i + k) % n] for k in (0, 1, -1, 2, -2, 3))
+        shift = out * (a[0] - a2[0] + b[0] - b2[0]) / 2
+        a, b = (a[0] + shift, a[1]), (b[0] + shift, b[1])
         u, v = sub(a2, a), sub(b2, b); cut = b[0] - a[0]
         thick = abs(cut) * (abs(u[1]) / math.hypot(*u) + abs(v[1]) / math.hypot(*v)) / 2
-        if thick >= target: continue
+        if thick >= target and not out: continue
         move = cut * (target / thick - 1) / 2
         na, nb = (a[0] - move, a[1]), (b[0] + move, b[1])
+        if out:                                            # both sides along the middle line of the moved arm
+            u = v = sub(lerp(a2, b2, 0.5), lerp(a, b, 0.5)); half = math.copysign(target * math.hypot(*u) / abs(u[1]) / 2, cut)
+            na, nb = ((a[0] + b[0]) / 2 - half, a[1]), ((a[0] + b[0]) / 2 + half, b[1]); move = max(abs(na[0] - a[0]), abs(nb[0] - b[0]))
         ends = meet(na, u, a2, sub(a3, a2)), meet(nb, v, b2, sub(b3, b2))
         for k, q, old in ((-1, ends[0], a2), (2, ends[1], b2)):
-            if q is None or dist(q, old) > 6 * abs(move) + 1: raise SystemExit("an arm of K or Zhe has an unexpected outline")
+            if q is None or dist(q, old) > 6 * abs(move) + abs(shift) + 1: raise SystemExit("an arm of K or Zhe has an unexpected outline")
             p[(i + k) % n] = q
         p[i], p[(i + 1) % n] = na, nb
     return [(p[i], p[(i + 1) % n]) for i in range(n)]
+
+def unjog(segs, reach):
+    """Blend away the short step where a straight side meets the curve of a tail: the inner corner it leaves is never
+    rounded, and in heavy round styles it shows as a notch. The last curve of the tail is redrawn to run into the
+    side, reach units up it. The points stay; only their places change."""
+    segs = list(segs); n = len(segs)
+    for i in range(n):
+        before, step, after = segs[i - 1], segs[i], segs[(i + 1) % n]
+        if len(step) != 2 or {len(before), len(after)} != {2, 3} or not 0 < dist(*step) < JOG * reach / JOIN: continue
+        flip = len(before) == 3                       # the curve comes first: work on the outline read backwards
+        line, curve = (after, before[::-1]) if flip else (before[::-1], after)
+        a = lerp(line[0], line[1], min(0.4, reach / dist(*line)))
+        mid = meet(a, sub(line[0], line[1]), curve[2], sub(curve[1], curve[2]))
+        if mid is None or dist(mid, a) < 4 or dist(mid, curve[2]) < 4: continue
+        a2 = lerp(a, mid, 2 / dist(mid, a))
+        if (mid[0] - a[0]) * (line[0][0] - line[1][0]) + (mid[1] - a[1]) * (line[0][1] - line[1][1]) <= 0: continue
+        curve, line = (a2, mid, curve[2]), (a, line[1])
+        segs[i - 1], segs[i], segs[(i + 1) % n] = (curve[::-1], (a2, a), line) if flip else (line[::-1], (a, a2), curve)
+    return segs
 
 def is_dot(contours, ci, stem):
     """A small solid shape made of four quarter curves, perhaps with straight pieces between them."""
@@ -596,11 +627,15 @@ def bowl_in(sharp, soft, side):
         t = min(1.0, (y - y0) / (y1 - y0)); return x + (stem_x - x) * s * t * t * (3 - 2 * t)
     return [[((move(x, y), y), typ) for (x, y), typ in c] for c in soft]
 
-def arm_out(sharp, soft, stem_width, share):
-    """Stretch the arm of r away from its stem by a share of its length. Returns the outline and how much wider it is."""
-    edge = min(xy[0] for c in sharp for xy, _ in c) + stem_width; far = max(q[0] for c in soft for q in flatten(to_segments(c)))
+def arm_out(sharp, soft, stem_width, share, only=None):
+    """Stretch the arm of r or k away from its stem by a share of its length. Returns the outline and how much
+    further right it reaches."""
+    edge = min(xy[0] for c in sharp for xy, _ in c) + stem_width
+    reach = lambda cs: max(q[0] for c in cs for q in flatten(to_segments(c)))
+    part = [c for i, c in enumerate(soft) if only in (None, i)]; far = reach(part)
     if far <= edge or share <= 0: return soft, 0
-    return [[((x + max(0.0, x - edge) * share, y), typ) for (x, y), typ in c] for c in soft], round((far - edge) * share)
+    out = [[((x + max(0.0, x - edge) * share, y), typ) for (x, y), typ in c] if only in (None, i) else c for i, c in enumerate(soft)]
+    return out, max(0, round(reach(out) - reach(soft)))
 
 def kind(gs, n, g):
     """Unicode category of a glyph; an alternate such as ka.bgr takes it from its base glyph."""
@@ -613,9 +648,11 @@ def moved(g, left, right):
     if getattr(g, "anchors", None): g.anchors = [{**a, "x": a["x"] - left} for a in g.anchors]
     return g
 
-def trims(sharp, soft, share):
-    """Side room that rounding opened: how far the round outline stops short of the sharp one, left and right."""
-    xs = [xy[0] for c in sharp for xy, _ in c]; xr = [xy[0] for c in soft for xy, _ in c]
+def trims(sharp, soft, share, lean=0.0):
+    """Side room that rounding opened: how far the round outline stops short of the sharp one, left and right.
+    Measured along the slant: in an italic master the widest point of an upright side is its top corner, and
+    rounding that corner opens no room for the foot below it (Д, Ц, Щ ran into the next letter)."""
+    xs = [xy[0] - lean * xy[1] for c in sharp for xy, _ in c]; xr = [xy[0] - lean * xy[1] for c in soft for xy, _ in c]
     return round(share * max(0, min(xr) - min(xs))), round(share * max(0, max(xs) - max(xr)))
 
 def build_master(job):
@@ -648,8 +685,9 @@ def build_master(job):
             s, q = c, c2
             if keep:
                 s = sharp_points(to_segments(c), keep, parts); segs = to_segments(c2)
+                if n in JOINS and JOIN * heavy: segs = unjog(segs, JOIN * heavy * width)
                 rest = [xy for o, c3 in enumerate(thick) if o != ci for xy, _ in c3]
-                q = round_contour(thicken(segs, arms, ARM * width) if arms else segs, keep, stop, parts, radius, over, rest, caps)[1]
+                q = round_contour(thicken(segs, arms, ARM * width, K_OUT * heavy if n in K_OUTS else 0.0) if arms else segs, keep, stop, parts, radius, over, rest, caps)[1]
             if dot: q = round_dot(c2)
             inner = bars["holes"].get(n, {}).get(ci)
             if inner and not keep:                         # a small counter loses its corners
@@ -666,7 +704,7 @@ def build_master(job):
                 odd.append(n); spot = [[(b[0][0][0], t) for t in ("line", None, "qcurve", "line")] for _ in range(sum(bars["fillets"][n]))]; patches = (spot, spot)
             a = a + patches[0]; b = b + patches[1]
         wider = 0
-        if n in ARMS_OUT and ARM_OUT and not comps: b, wider = arm_out(thick, b, width, ARM_OUT * heavy)
+        if n in ARMS_OUT and ARM_OUT and not comps: b, wider = arm_out(thick, b, width, ARM_OUT * ARMS_OUT[n][0] * heavy, ARMS_OUT[n][1])
         if n in BOWLS and BOWL and len(a) > 1 and not comps: b = bowl_in(thick, b, BOWLS[n])
         g2 = g
         if n in QUOTES and quote < 0.995 and not comps: g2, b = smaller(g, b, quote, n in LOW_QUOTES)
@@ -674,7 +712,7 @@ def build_master(job):
             left = round(STOP_TRIM * max(0, min(xy[0] for c in b for xy, _ in c)))
             if left: cut[n] = [left, 0]
         elif closer > 0.005 and a and not comps and kind(gs, n, g) in TRIM_KINDS:
-            left, right = trims(a, b, TRIM * closer)
+            left, right = trims(a, b, TRIM * closer, lean)
             if left or right: cut[n] = [left, right]
         if wider: cut[n] = [cut.get(n, [0, 0])[0], cut.get(n, [0, 0])[1] - wider]     # as much wider as its arm is longer; ŕ and ř follow
         if n in QUOTES and n not in LOW_QUOTES and QUOTE_DROP and not comps: b = [[((x, y - QUOTE_DROP), typ) for (x, y), typ in c] for c in b]

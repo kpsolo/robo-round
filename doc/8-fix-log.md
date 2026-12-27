@@ -35,6 +35,9 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 23 | 2026-12-27 | Bowl of round `я` overhung its shortened leg in heavy styles | `round_axis.py`: the bowl moves in as far as the leg lost (`BOWL`) | All four checks; picture in Black and Black display | 751ea47a |
 | 24 | 2026-12-27 | Hook ends like beaks in heavy round styles; tip of `4` uneven | `round_axis.py`: sideways ends are round caps (`END_SPLIT`, `END_BEND`); corners from 30° are rounded | All four checks; pictures in Black, Bold, Regular and Black display | 751ea47a |
 | 25 | 2026-12-27 | Arm of round `r` a short pointed wedge in heavy styles | `round_axis.py`: arm 80% longer in heavy masters (`ARM_OUT`), letter as much wider, plain corner rounding for `r` (`NO_CAPS`) | All four checks; picture in Black and Bold | 751ea47a |
+| 26 | 2026-12-27 | Notch where arm meets tail in heavy round `y`, `у` | `round_axis.py`: `unjog` redraws the last tail curve into the arm (`JOIN` 0.3, owner's choice A of three) | All four checks; picture in Black, Bold, Black display | (this commit) |
+| 27 | 2026-12-27 | Feet of `Д`, `Ц`, `Щ` ran into the next letter in slanted bold round styles (found by the landing-page session; in commit 751ea47a) | `round_axis.py`: `trims` measures along the slant | All four checks; picture of `віддати піддашшя` slanted | (this commit) |
+| 28 | 2026-12-27 | Upper arm of round `k`, `к` shorter than the leg in heavy styles | `round_axis.py`: `thicken` moves the arm end out 15% (`K_OUT`) and keeps both sides parallel at the thickness `ARM` | All four checks; picture in Black, Bold, Black display | (this commit) |
 
 When you commit, replace "8b94bae9" with the commit.
 
@@ -78,6 +81,10 @@ Mistakes made on this project, so they are not made twice.
 - A guard that works at every master can still fail between masters, where kerning is extrapolated.
 - A fix that "gives back what rounding took" did nothing for `r`: the sharp arm was just as short. Measure the
   sharp design first to see whether the round design lost anything.
+- Anything measured from the leftmost or rightmost point must be measured along the slant in italic masters. The
+  checks passed while slanted `дд` collided: render slanted bold text after every spacing change.
+- Stretching a diagonal arm sideways makes it thicker, and moving only its end makes it taper. Move the end,
+  then rebuild both sides parallel to the new middle line.
 - The counter of `д` is not a contour. Look at how a letter is drawn before planning a change to its shape.
 - `build/previous.ttf` is the build before the last one, also when that one failed a check. After two
   builds it already holds the change. Compare against a named file in `build/versions/`.

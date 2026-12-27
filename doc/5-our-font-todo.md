@@ -34,6 +34,9 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | Hook ends in heavy round styles looked like beaks (`л`, `у`, `f`, `j`, `t`, `r`): one corner of the end got a large radius and the other a small one | An end that points sideways is now a round cap: its two corners share the cut half way between the same radius and the same length (`END_SPLIT`), and a cut may follow the hook round a bend of 110° (`END_BEND`) |
 | The left tip of `4` had one round and one sharp corner | Corners from 30° are rounded, not 35° (`CORNER`). This adds 6 corners in 5 glyphs: `4`, `Z`, `δ`, `ŋ` and the tabular `4` |
 | The arm of round `r` was a short pointed wedge in heavy styles | The arm is 80% longer from weight 800 up (`ARM_OUT`; nothing at Regular) and the letter is as much wider; its end keeps the plain corner rounding (`NO_CAPS`), which gives a level top and a blunt round end. `ŕ`, `ř`, `ŗ` follow |
+| Round `y` and `у` had a notch where the arm meets the tail in heavy styles: the drawing has a step of 21 units there and its inner corner is never rounded | In heavy round masters the last curve of the tail is redrawn to run into the arm 0.3 stems up it (`JOIN`, `JOINS`; nothing at Regular) |
+| The upper arm of round `k` and `к` stopped short of the leg in heavy styles: its pointed corner is cut off (211 units in Black) | In heavy round masters the end of the arm moves 15% of its length further out (`K_OUT`, `K_OUTS`) and the arm keeps the thickness of the leg (`ARM`). The owner chose this length and asked for the same thickness as the leg |
+| In slanted bold round styles the feet of `Д`, `Ц`, `Щ` ran into the next letter (`віддати`) | Side room that rounding opened is measured along the slant, so a rounded top corner no longer counts as room for the foot |
 | The counter of `д` (and `Д`, `я`, `A`, `R`) stayed a sharp box in heavy round styles | A counter smaller than 1.2 stems gets round corners, fully below 0.6 stems (`HOLE`). Regular is unchanged |
 | In `кую` the gap after у looked smaller than the gap before it | `ую` is pushed apart by 0.045 of the gap in "nn": 13 units in Regular, 12 at weight 700 |
 
@@ -81,6 +84,7 @@ That master has no kerning of its own.
   display master (`TIGHT_IN`), because kerning between masters is tighter than at them.
 - A glyph made of two letters (a ligature drawn from parts) keeps its width, while its letters move.
 - A counter that is one self-crossing outline (`4`, `e`) is not rounded.
+- The Cyrillic check measures a fixed list of pairs. `дд` and `Цд` are not on it, so it did not see the slanted feet collide.
 - With the longer arm of `r`, a comma or full stop after it stands further from the stem than before.
 - The bowl rule covers `я` and `Я` only. Latin `R`, their mirror image, is unchanged; nobody has asked for it.
 - `ку` is not pulled together, although it looks loose in bold round styles (198 units at weight 700, `нн` 260).
