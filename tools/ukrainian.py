@@ -7,8 +7,9 @@
    of a dot (SHARE_HEAVY in heavy masters), measured in every master. Letters without dots
    only have to stay clear (CLEAR).
 2. Dots of ї and Ї. In heavy masters they were squeezed into tall ovals to fit the narrow
-   letter. They become nearly round and may hang over the sides, as in Fixel. Masters where
-   they are already nearly round are left alone.
+   letter. They become nearly round and may hang over the sides, as in Fixel, and keep a gap
+   between them (DOT_GAP). Masters where they are already good are left alone, and so are
+   masters without kerning: nothing could keep their wider dots clear of the next letter.
 3. The joined "її" (glyph yi_yi): two stems, two dots and between them the inner dots merged
    into one wide shape. It is built from ї, spaced like ії and
    kerned like ї. The feature file uses it by default; stylistic set 1 brings back four dots.
@@ -31,6 +32,9 @@ OTHER_LOWER = "acyr be ve ghe gheup de ie ieukran zhe ze icyr ka el em en ocyr p
 OTHER_UPPER = "Acyr Be Ve Ghe Gheup De Ie Ieukran Zhe Ze Icyr Ka El Em En Ocyr Pe Er Es Te Ucyr Ef Ha Tse Che Sha Shcha Soft Yu Ya".split()
 OTHER_MARKS = "parenleft parenright exclam question guillemotleft guillemotright".split()
 CLEAR = 0.2            # that distance, as a share of the dot width
+# (master, neighbour) -> extra room. This in-between master also shapes the condensed display styles, which have
+# no master of that weight: "ї!" gets too tight there without it.
+ROOM = {("opsz144_wght700", "exclam"): 45}
 # vowel -> Latin glyph whose anchor it copies (None: centre of the outline)
 VOWELS = {"acyr": "a", "ie": "e", "ieukran": None, "icyr": None, "ocyr": "o", "ucyr": "y", "yu": None, "ya": None,
           "yeru": None, "ecyr": None, "yi": None, "io": None,
@@ -39,7 +43,8 @@ VOWELS = {"acyr": "a", "ie": "e", "ieukran": None, "icyr": None, "ocyr": "o", "u
 DOTTED = {"yi", "io", "Yi", "Io"}
 DOT_RATIO = 0.97        # width of a corrected dot, as a share of its height (Fixel Bold and Black)
 OVAL = 0.9              # dots narrower than this share of their height get corrected
-DOT_GAP = 0.05          # smallest gap between corrected dots, as a share of the letter's width
+DOT_GAP = 0.13          # smallest gap between the dots, as a share of the letter's width (Fixel ExtraBold has more)
+CROWDED = 0.5           # dots wider than this share of the letter need that gap checked
 MERGED = 1.6            # width of the merged middle of the joined "її", as a share of a dot
 OVERHANG = 0.13         # how far a corrected dot may hang over each side, as a share of the letter's width
 SLANT = math.tan(math.radians(10))
@@ -112,8 +117,9 @@ def round_dots(m, n, check):
     top = sorted(sorted(range(len(cs)), key=lambda i: -box(cs[i])[1])[:2], key=lambda i: box(cs[i])[0])
     up = [box([(x - lean * y, y) for x, y, _ in cs[i]]) for i in top]
     w0, h0 = up[0][2] - up[0][0], up[0][3] - up[0][1]
-    if w0 / h0 >= OVAL: return None
-    if n == "yi":                       # smaller than the dot of і, more so the wider that dot is (measured in Fixel)
+    if w0 / h0 >= OVAL and (n != "yi" or w0 < CROWDED * adv or not os.path.exists(os.path.join(m.ufo, "kerning.plist")) or up[1][0] - up[0][2] >= DOT_GAP * adv - 2): return None
+    if w0 / h0 >= OVAL: w, h = w0, h0   # the shape is fine, only the gap is too small
+    elif n == "yi":                       # smaller than the dot of і, more so the wider that dot is (measured in Fixel)
         i = max(m.contours("iukran"), key=lambda c: box(c)[1]); i = box([(x - lean * y, y) for x, y, _ in i]); wi = i[2] - i[0]
         w = wi * min(0.93, max(0.6, 0.92 - 0.5 * (wi / adv - 0.4))); h = w / DOT_RATIO
     else: h = h0; w = h * DOT_RATIO
@@ -202,7 +208,7 @@ def kerns(m, exists):
             for left, right, L, R, aw in ((yi, o, mine, other, adv), (o, yi, other, mine, w)):
                 # compare rows a little apart too, so round shapes do not touch diagonally
                 gaps = [aw - L[1][p] + R[0][q] for i, p in enumerate(rows) for q in rows[max(0, i - 2):i + 3] if p in L[1] and q in R[0]]
-                need = want if o in MARKS or o[0].isupper() == yi[0].isupper() and o not in loose else max(90 if "opsz144" in m.ufo and "wdth25" in m.ufo else 40, CLEAR * dot)
+                need = want if o in MARKS or o[0].isupper() == yi[0].isupper() and o not in loose else max(90 if "opsz144" in m.ufo and "wdth25" in m.ufo else 55 if "opsz144" in m.ufo else 40, CLEAR * dot) + ROOM.get((os.path.basename(m.ufo)[11:-4], o), 0)
                 # a pair of two ї is measured at the height of both kinds of dots; keep the larger need
                 out[left, right] = max(out.get((left, right), 0), round(need - min(gaps)) if gaps else 0)
     return out

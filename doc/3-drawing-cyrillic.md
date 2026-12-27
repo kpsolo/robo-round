@@ -65,6 +65,7 @@ middle, while the Latin breve is the opposite. [practice] In a low-contrast font
 - [ParaType](https://info.paratype.ru/?p=6874) advises not giving every letter the same side spaces. [opinion]
 - т does not need tighter sides. Ours are 29 per 1000 of letter height; Commissioner, Nunito Sans, Geologica and TikTok Sans have 10-49.
   Its gaps are handled by a little kerning, and mostly by none in ст, ти, ть. [measured]
+- In a rounded font the thin upper arms of К and Ж show up as small round ends. Make them nearly as thick as the legs. [practice]
 - Do not copy the kerning of Latin AY to АУ. У has a tail at the bottom left that runs into А. [measured]
 - г followed by д leaves a white hole unless kerned (same source).
 - In кл and дл the hole is at the top, and kerning does not fix it. Adjust the shapes instead (same source).

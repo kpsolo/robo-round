@@ -5,6 +5,8 @@
 Roboto Flex has kerning for Latin but none for Cyrillic. Each Cyrillic group below takes the values
 of the Latin group whose side has the same shape. Latin kerning is not touched.
 
+Run latin_kerning.py first: it repairs most of the faults below. This script still guards against them.
+
 Latin kerning outside Regular has faults that Cyrillic must not inherit:
 - Many masters lack some pairs, and the compiler reads a missing pair as 0: "P." is not kerned in Black.
 - A few corner masters push apart pairs that Regular pulls together ("P." is +274 in thin condensed).

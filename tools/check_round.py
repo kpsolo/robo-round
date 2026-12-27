@@ -1,10 +1,17 @@
-"""Check a ROND build: ROND=0 must equal the reference font, ROND=100 must stay inside ROND=0.
+"""Check a ROND build: ROND=0 must equal the reference font, ROND=100 must stay close to ROND=0.
+
+The round drawing may pass the sharp one only as far as round_axis.py lets a stroke end pass a line
+(OVERSHOOT of the overshoot of "o"), and may gain ink only from thicker bars (INK).
 
     python tools/check_round.py BUILD.ttf REFERENCE.ttf
 """
-import sys
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from round_axis import OVERSHOOT
 import uharfbuzz as hb
 from fontTools.pens.areaPen import AreaPen
+
+INK = 1.12                     # thicker bars and longer stroke ends add at most this much ink
 
 def face(p): return hb.Face(hb.Blob.from_file_path(p))
 new, ref = face(sys.argv[1]), face(sys.argv[2])
@@ -22,6 +29,7 @@ failed = bool(missing); print("characters", len(chars), "missing", len(missing))
 for loc in LOCS:
     r, s, q = font(ref, loc), font(new, {**loc, "ROND": 0}), font(new, {**loc, "ROND": 100})
     drift, bulge, changed = [], [], 0
+    reach = OVERSHOOT * max(0, -box(q, q.get_nominal_glyph(ord("o")))[1]) + 3      # how far a stroke end may pass a line
     for c in chars:
         if c in missing: continue
         g, h = new.get_nominal_glyph(c) if hasattr(new, "get_nominal_glyph") else s.get_nominal_glyph(c), r.get_nominal_glyph(c)
@@ -29,7 +37,7 @@ for loc in LOCS:
         if max(abs(s.get_glyph_h_advance(g) - r.get_glyph_h_advance(h)), *(abs(x - y) for x, y in zip(a, b))) > 2 or abs(ink(s, g) - ink(r, h)) > 0.01 * ink(r, h) + 500: drift.append(chr(c))
         out = max(a[0] - d[0], a[1] - d[1], d[2] - a[2], d[3] - a[3]); i0, i1 = ink(s, g), ink(q, g)
         changed += abs(i1 - i0) > 100
-        if out > 6 or i1 > i0 * 1.001 + 100 or i1 < i0 * 0.6: bulge.append((chr(c), round(out), round(i1 / i0, 2) if i0 else 0))
+        if out > max(6, reach) or i1 > i0 * INK + 100 or i1 < i0 * 0.6: bulge.append((chr(c), round(out), round(i1 / i0, 2) if i0 else 0))
     drift = [c for c in drift if c not in "їЇ"]      # their dots were redrawn on purpose, see tools/ukrainian.py
     failed |= bool(drift)
     print(loc or "default", "| ROND 0 differs:", len(drift), "".join(drift[:20]), "| rounded glyphs:", changed, "| suspicious:", len(bulge), bulge[:8], flush=True)

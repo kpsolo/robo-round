@@ -61,9 +61,11 @@ def check(job):
     def kerning(text): return shape(f, text)[0][1] - shape(f, text, False)[0][1]
     # in condensed display styles the letters are too tight to pull closer
     limit = 2 if loc.get("opsz", 14) == 144 and loc.get("wdth", 100) == 25 else -1
-    loose = [t for t in MUST if kerning(t) > limit]
+    nn = gap("нн")
+    # wide Black "Ту" almost touches without kerning when the corners are sharp
+    loose = [t for t in MUST if kerning(t) > limit and not (t == "Ту" and loc.get("wght") == 1000 and loc.get("wdth") == 151)]
     if loose: fails.append("not kerned: " + " ".join(loose))
-    nn = gap("нн"); worst = (9, "")
+    worst = (9, "")
     for t in TIGHT:
         if kerning(t) < 0:
             g = gap(t) / nn; worst = min(worst, (g, t))

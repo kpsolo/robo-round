@@ -5,156 +5,156 @@
 	<key>A</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Aacute</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abreve</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abreveacute</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abrevedotbelow</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abrevegrave</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abrevehookabove</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Abrevetilde</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflex</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflexacute</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflexdotbelow</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflexgrave</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflexhookabove</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acircumflextilde</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Acyr</key>
 	<dict>
@@ -166,134 +166,134 @@
 	<key>Adblgrave</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Adieresis</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Adotbelow</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Agrave</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ahookabove</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ainvertedbreve</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Amacron</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Aogonek</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Aring</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Aringacute</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Atilde</key>
 	<dict>
 		<key>Uhorn</key>
-		<real>-10.0714285714</real>
+		<integer>-21</integer>
 		<key>question</key>
-		<real>-27.7857142857</real>
+		<integer>-71</integer>
 		<key>t</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>w</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>B</key>
 	<dict>
 		<key>V</key>
-		<real>39.4285714286</real>
+		<integer>-22</integer>
 		<key>public.kern2.T_UC</key>
-		<real>44.3571428571</real>
+		<integer>-25</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>90.3571428571</real>
+		<integer>-51</integer>
 		<key>public.kern2.emdash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 	</dict>
 	<key>Be</key>
 	<dict>
@@ -307,7 +307,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -316,7 +316,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -325,7 +325,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -334,7 +334,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -343,7 +343,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -352,7 +352,7 @@
 		<key>braceright</key>
 		<real>-16.2857142857</real>
 		<key>bracketright</key>
-		<real>-5.2857142857</real>
+		<integer>-2</integer>
 		<key>parenright</key>
 		<real>-34.2857142857</real>
 	</dict>
@@ -366,22 +366,22 @@
 	<key>D</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>DZcaron</key>
 	<dict>
 		<key>w</key>
-		<real>-11.6428571429</real>
+		<integer>-11</integer>
 	</dict>
 	<key>Dcaron</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Dcroat</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>De</key>
 	<dict>
@@ -393,100 +393,100 @@
 	<key>E</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Eacute</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ebreve</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecaron</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflex</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflexacute</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflexdotbelow</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflexgrave</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflexhookabove</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ecircumflextilde</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Edblgrave</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Edieresis</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Edotaccent</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Edotbelow</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ef</key>
 	<dict>
@@ -498,23 +498,23 @@
 	<key>Egrave</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Ehookabove</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Einvertedbreve</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>El</key>
 	<dict>
@@ -533,9 +533,9 @@
 	<key>Emacron</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>En</key>
 	<dict>
@@ -547,9 +547,9 @@
 	<key>Eogonek</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>Er</key>
 	<dict>
@@ -568,361 +568,361 @@
 	<key>Eth</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Etilde</key>
 	<dict>
 		<key>f</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>w</key>
-		<real>-9.8571428571</real>
+		<integer>-13</integer>
 	</dict>
 	<key>F</key>
 	<dict>
 		<key>A</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Aacute</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abreve</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abreveacute</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abrevedotbelow</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abrevegrave</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abrevehookabove</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Abrevetilde</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflex</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflexacute</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflexdotbelow</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflexgrave</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflexhookabove</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Acircumflextilde</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Adblgrave</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Adieresis</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Adotbelow</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Agrave</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Ahookabove</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Ainvertedbreve</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Amacron</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Aogonek</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Aring</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Aringacute</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>Atilde</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>J</key>
 		<real>-249.7142857143</real>
 		<key>Jcircumflex</key>
 		<real>-249.7142857143</real>
 		<key>T</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>Tcaron</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>Tcedilla</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>Tcommaaccent</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>a</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>aacute</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abreve</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abreveacute</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abrevedotbelow</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abrevegrave</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abrevehookabove</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>abrevetilde</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflex</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflexacute</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflexdotbelow</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflexgrave</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflexhookabove</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>acircumflextilde</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>adblgrave</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>adieresis</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>adotbelow</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>agrave</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>ahookabove</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>ainvertedbreve</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>amacron</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>aogonek</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>aring</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>aringacute</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>asterisk</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>at</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>atilde</key>
-		<real>-16.1428571429</real>
+		<integer>-40</integer>
 		<key>backslash</key>
-		<real>-180.7142857143</real>
+		<integer>103</integer>
 		<key>c</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>cacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ccaron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ccedilla</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ccircumflex</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>cdotaccent</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>comma</key>
 		<real>-186.7142857143</real>
 		<key>d</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>dcaron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>dzcaron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>e</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>eacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ebreve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecaron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflex</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflexacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflexdotbelow</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflexgrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflexhookabove</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ecircumflextilde</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>edblgrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>edieresis</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>edotaccent</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>edotbelow</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>egrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ehookabove</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>einvertedbreve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ellipsis</key>
 		<real>-186.7142857143</real>
 		<key>emacron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>eogonek</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>etilde</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>g</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>gbreve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>gcaron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>gcircumflex</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>gcommaaccent</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>gdotaccent</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>o</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>oacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>obreve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflex</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflexacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflexdotbelow</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflexgrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflexhookabove</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ocircumflextilde</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>odblgrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>odieresis</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>odieresismacron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>odotaccentmacron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>odotbelow</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>oe</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ograve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohookabove</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohorn</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohornacute</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohorndotbelow</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohorngrave</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohornhookabove</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohorntilde</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>ohungarumlaut</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>oinvertedbreve</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>omacron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>oogonek</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>otilde</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>otildemacron</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>period</key>
 		<real>-186.7142857143</real>
 		<key>public.kern2.A_UC</key>
-		<real>279.2857142857</real>
+		<integer>-157</integer>
 		<key>public.kern2.J_UC</key>
-		<real>302.2857142857</real>
+		<integer>-170</integer>
 		<key>public.kern2.T_UC</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.alpha</key>
-		<real>34.5</real>
+		<integer>-20</integer>
 		<key>public.kern2.colon</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.comma</key>
-		<real>302.2857142857</real>
+		<integer>-172</integer>
 		<key>public.kern2.gamma</key>
-		<real>39.4285714286</real>
+		<integer>-23</integer>
 		<key>public.kern2.minute</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>42.7142857143</real>
+		<integer>-24</integer>
 		<key>public.kern2.u_LC</key>
-		<real>36.1428571429</real>
+		<integer>-21</integer>
 		<key>q</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>quotedblbase</key>
 		<real>-186.7142857143</real>
 		<key>quotesinglbase</key>
 		<real>-186.7142857143</real>
 		<key>r</key>
-		<real>-11.2857142857</real>
+		<integer>-30</integer>
 		<key>slash</key>
-		<real>82.1428571429</real>
+		<integer>-47</integer>
 		<key>u</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uacute</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>ubreve</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>ucircumflex</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>udblgrave</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>udieresis</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>udotbelow</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>ugrave</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhookabove</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhorn</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhornacute</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhorndotbelow</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhorngrave</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhornhookabove</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhorntilde</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uhungarumlaut</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uinvertedbreve</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>umacron</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uogonek</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>uring</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>utilde</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>v</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>y</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>yacute</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ycircumflex</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ydieresis</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ydotbelow</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ygrave</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>yhookabove</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ymacron</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 		<key>ytilde</key>
-		<real>-10.5714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Ghe</key>
 	<dict>
@@ -993,7 +993,7 @@
 	<key>K</key>
 	<dict>
 		<key>w</key>
-		<real>-27.5</real>
+		<integer>-71</integer>
 	</dict>
 	<key>Ka</key>
 	<dict>
@@ -1005,90 +1005,90 @@
 	<key>Kcommaaccent</key>
 	<dict>
 		<key>w</key>
-		<real>-27.5</real>
+		<integer>-71</integer>
 	</dict>
 	<key>L</key>
 	<dict>
 		<key>w</key>
-		<real>-40.8571428571</real>
+		<integer>-105</integer>
 	</dict>
 	<key>Lacute</key>
 	<dict>
 		<key>w</key>
-		<real>-40.8571428571</real>
+		<integer>-105</integer>
 	</dict>
 	<key>Lcaron</key>
 	<dict>
 		<key>w</key>
-		<real>-40.8571428571</real>
+		<integer>-61</integer>
 	</dict>
 	<key>Lcommaaccent</key>
 	<dict>
 		<key>w</key>
-		<real>-40.8571428571</real>
+		<integer>-105</integer>
 	</dict>
 	<key>Ldot</key>
 	<dict>
 		<key>w</key>
-		<real>-40.8571428571</real>
+		<integer>-61</integer>
 	</dict>
 	<key>Lslash</key>
 	<dict>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>asterisk</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>backslash</key>
-		<real>180.7142857143</real>
+		<integer>-103</integer>
 		<key>public.kern2.minute</key>
-		<real>131.4285714286</real>
+		<integer>-75</integer>
 		<key>slash</key>
-		<real>-147.8571428571</real>
+		<integer>84</integer>
 	</dict>
 	<key>O</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Oacute</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Obreve</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflex</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflexacute</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflexdotbelow</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflexgrave</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflexhookabove</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocircumflextilde</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ocyr</key>
 	<dict>
@@ -1100,110 +1100,110 @@
 	<key>Odblgrave</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Odieresis</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Odieresismacron</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Odotaccentmacron</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Odotbelow</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ograve</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ohookabove</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Ohungarumlaut</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Oinvertedbreve</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Omacron</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Oogonek</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Otilde</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Otildemacron</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>P</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.6428571429</real>
+		<integer>-111</integer>
 		<key>X</key>
-		<real>50.9285714286</real>
+		<integer>-29</integer>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>asterisk</key>
-		<real>-82.1428571429</real>
+		<integer>47</integer>
 		<key>at</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>backslash</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.AE_UC</key>
-		<real>159.3571428571</real>
+		<integer>-90</integer>
 		<key>public.kern2.A_UC</key>
-		<real>185.6428571429</real>
+		<integer>-104</integer>
 		<key>public.kern2.J_UC</key>
-		<real>279.2857142857</real>
+		<integer>-153</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>42.7142857143</real>
+		<integer>-24</integer>
 		<key>public.kern2.a_LC</key>
-		<real>18.0714285714</real>
+		<integer>-10</integer>
 		<key>public.kern2.alpha</key>
-		<real>21.3571428571</real>
+		<integer>-12</integer>
 		<key>public.kern2.comma</key>
-		<real>450.1428571429</real>
+		<integer>-256</integer>
 		<key>public.kern2.emdash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.gamma</key>
-		<real>-24.6428571429</real>
+		<integer>14</integer>
 		<key>public.kern2.minute</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.o_LC</key>
-		<real>21.3571428571</real>
+		<integer>-12</integer>
 		<key>public.kern2.t_LC</key>
-		<integer>-23</integer>
+		<integer>13</integer>
 		<key>slash</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>t</key>
-		<integer>6</integer>
+		<integer>16</integer>
 	</dict>
 	<key>Pe</key>
 	<dict>
@@ -1215,83 +1215,83 @@
 	<key>Q</key>
 	<dict>
 		<key>T</key>
-		<real>-19.3571428571</real>
+		<integer>-50</integer>
 		<key>Tcaron</key>
-		<real>-19.3571428571</real>
+		<integer>-50</integer>
 		<key>Tcedilla</key>
-		<real>-19.3571428571</real>
+		<integer>-50</integer>
 		<key>Tcommaaccent</key>
-		<real>-19.3571428571</real>
+		<integer>-50</integer>
 		<key>V</key>
-		<integer>-13</integer>
+		<integer>-33</integer>
 		<key>W</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Wacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Wcircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Wdieresis</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Wgrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Y</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Yacute</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Ycircumflex</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Ydieresis</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Ydotbelow</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Ygrave</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Yhookabove</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>Ytilde</key>
-		<real>-15.5</real>
+		<integer>-40</integer>
 		<key>public.kern2.T_UC</key>
-		<real>70.6428571429</real>
+		<integer>-39</integer>
 		<key>public.kern2.W_UC</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.comma</key>
-		<real>82.1428571429</real>
+		<integer>-47</integer>
 		<key>public.kern2.emdash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 	</dict>
 	<key>R</key>
 	<dict>
 		<key>T</key>
-		<real>-35.5714285714</real>
+		<integer>-79</integer>
 		<key>Tcaron</key>
-		<real>-35.5714285714</real>
+		<integer>-79</integer>
 		<key>Tcedilla</key>
-		<real>-35.5714285714</real>
+		<integer>-79</integer>
 		<key>Tcommaaccent</key>
-		<real>-35.5714285714</real>
+		<integer>-79</integer>
 		<key>V</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>Y</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Yacute</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Ycircumflex</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Ydieresis</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Ydotbelow</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Ygrave</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Yhookabove</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 		<key>Ytilde</key>
-		<real>-22.1428571429</real>
+		<integer>-56</integer>
 	</dict>
 	<key>Schwa</key>
 	<dict>
 		<key>AE</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 	</dict>
 	<key>Sha</key>
 	<dict>
@@ -1310,97 +1310,97 @@
 	<key>T</key>
 	<dict>
 		<key>AE</key>
-		<real>-79.9285714286</real>
+		<integer>-205</integer>
 		<key>ae</key>
-		<real>16.6428571429</real>
+		<integer>-106</integer>
 		<key>guillemotleft</key>
-		<real>-147.1428571429</real>
+		<integer>-368</integer>
 		<key>guillemotright</key>
-		<real>-97.1428571429</real>
+		<integer>-248</integer>
 		<key>oslash</key>
-		<real>48.4285714286</real>
+		<integer>-88</integer>
 		<key>r</key>
-		<real>89.4285714286</real>
+		<integer>-70</integer>
 		<key>space</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>w</key>
-		<real>106.0714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Tbar</key>
 	<dict>
 		<key>AE</key>
-		<real>-79.9285714286</real>
+		<integer>-205</integer>
 		<key>ae</key>
-		<real>16.6428571429</real>
+		<integer>-106</integer>
 		<key>guillemotleft</key>
-		<real>-147.1428571429</real>
+		<integer>-256</integer>
 		<key>guillemotright</key>
-		<real>-97.1428571429</real>
+		<integer>-248</integer>
 		<key>oslash</key>
-		<real>48.4285714286</real>
+		<integer>-88</integer>
 		<key>r</key>
-		<real>89.4285714286</real>
+		<integer>-70</integer>
 		<key>space</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>w</key>
-		<real>106.0714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Tcaron</key>
 	<dict>
 		<key>AE</key>
-		<real>-79.9285714286</real>
+		<integer>-205</integer>
 		<key>ae</key>
-		<real>16.6428571429</real>
+		<integer>-106</integer>
 		<key>guillemotleft</key>
-		<real>-147.1428571429</real>
+		<integer>-368</integer>
 		<key>guillemotright</key>
-		<real>-97.1428571429</real>
+		<integer>-248</integer>
 		<key>oslash</key>
-		<real>48.4285714286</real>
+		<integer>-88</integer>
 		<key>r</key>
-		<real>89.4285714286</real>
+		<integer>-70</integer>
 		<key>space</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>w</key>
-		<real>106.0714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Tcedilla</key>
 	<dict>
 		<key>AE</key>
-		<real>-79.9285714286</real>
+		<integer>-205</integer>
 		<key>ae</key>
-		<real>16.6428571429</real>
+		<integer>-106</integer>
 		<key>guillemotleft</key>
-		<real>-147.1428571429</real>
+		<integer>-368</integer>
 		<key>guillemotright</key>
-		<real>-97.1428571429</real>
+		<integer>-248</integer>
 		<key>oslash</key>
-		<real>48.4285714286</real>
+		<integer>-88</integer>
 		<key>r</key>
-		<real>89.4285714286</real>
+		<integer>-70</integer>
 		<key>space</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>w</key>
-		<real>106.0714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Tcommaaccent</key>
 	<dict>
 		<key>AE</key>
-		<real>-79.9285714286</real>
+		<integer>-205</integer>
 		<key>ae</key>
-		<real>16.6428571429</real>
+		<integer>-106</integer>
 		<key>guillemotleft</key>
-		<real>-147.1428571429</real>
+		<integer>-368</integer>
 		<key>guillemotright</key>
-		<real>-97.1428571429</real>
+		<integer>-248</integer>
 		<key>oslash</key>
-		<real>48.4285714286</real>
+		<integer>-88</integer>
 		<key>r</key>
-		<real>89.4285714286</real>
+		<integer>-70</integer>
 		<key>space</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>w</key>
-		<real>106.0714285714</real>
+		<integer>0</integer>
 	</dict>
 	<key>Te</key>
 	<dict>
@@ -1414,13 +1414,13 @@
 	<key>Thorn</key>
 	<dict>
 		<key>asterisk</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>at</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.comma</key>
-		<real>180.7142857143</real>
+		<integer>-103</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 	</dict>
 	<key>Tse</key>
 	<dict>
@@ -1441,53 +1441,53 @@
 	<key>V</key>
 	<dict>
 		<key>ampersand</key>
-		<real>82.1428571429</real>
+		<integer>-47</integer>
 		<key>asterisk</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>at</key>
-		<real>147.8571428571</real>
+		<integer>-84</integer>
 		<key>backslash</key>
-		<real>-246.4285714286</real>
+		<integer>140</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>3.1428571429</real>
+		<integer>16</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>public.kern2.A_UC</key>
-		<real>123.2142857143</real>
+		<integer>-69</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>21.3571428571</real>
+		<integer>-12</integer>
 		<key>public.kern2.J_UC</key>
-		<real>123.2142857143</real>
+		<integer>-69</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.a_LC</key>
-		<real>75.5714285714</real>
+		<integer>-42</integer>
 		<key>public.kern2.alpha</key>
-		<real>72.2857142857</real>
+		<integer>-41</integer>
 		<key>public.kern2.colon</key>
-		<real>82.1428571429</real>
+		<integer>-47</integer>
 		<key>public.kern2.comma</key>
-		<real>328.5714285714</real>
+		<integer>-187</integer>
 		<key>public.kern2.emdash</key>
-		<real>60.7857142857</real>
+		<integer>-35</integer>
 		<key>public.kern2.gamma</key>
-		<real>18.0714285714</real>
+		<integer>0</integer>
 		<key>public.kern2.minute</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.o_LC</key>
-		<real>75.5714285714</real>
+		<integer>-42</integer>
 		<key>public.kern2.parens</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.u_LC</key>
-		<integer>46</integer>
+		<integer>-26</integer>
 		<key>r</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>slash</key>
-		<real>147.8571428571</real>
+		<integer>-84</integer>
 	</dict>
 	<key>Ve</key>
 	<dict>
@@ -1501,111 +1501,111 @@
 		<key>braceright</key>
 		<real>9.2857142857</real>
 		<key>bracketright</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>parenright</key>
 		<real>11.2857142857</real>
 		<key>r</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 	</dict>
 	<key>Wacute</key>
 	<dict>
 		<key>braceright</key>
 		<real>9.2857142857</real>
 		<key>bracketright</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>parenright</key>
 		<real>11.2857142857</real>
 		<key>r</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 	</dict>
 	<key>Wcircumflex</key>
 	<dict>
 		<key>braceright</key>
 		<real>9.2857142857</real>
 		<key>bracketright</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>parenright</key>
 		<real>11.2857142857</real>
 		<key>r</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 	</dict>
 	<key>Wdieresis</key>
 	<dict>
 		<key>braceright</key>
 		<real>9.2857142857</real>
 		<key>bracketright</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>parenright</key>
 		<real>11.2857142857</real>
 		<key>r</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 	</dict>
 	<key>Wgrave</key>
 	<dict>
 		<key>braceright</key>
 		<real>9.2857142857</real>
 		<key>bracketright</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>parenright</key>
 		<real>11.2857142857</real>
 		<key>r</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 	</dict>
 	<key>X</key>
 	<dict>
 		<key>V</key>
-		<integer>-23</integer>
+		<integer>13</integer>
 		<key>ampersand</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>asterisk</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>backslash</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>41.0714285714</real>
+		<integer>-23</integer>
 		<key>public.kern2.alpha</key>
-		<real>42.7142857143</real>
+		<integer>-24</integer>
 		<key>public.kern2.emdash</key>
-		<real>82.1428571429</real>
+		<integer>-47</integer>
 		<key>public.kern2.gamma</key>
-		<real>50.9285714286</real>
+		<integer>-29</integer>
 		<key>public.kern2.o_LC</key>
-		<real>34.5</real>
+		<integer>-19</integer>
 		<key>public.kern2.u_LC</key>
-		<real>34.5</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<real>-147.8571428571</real>
+		<integer>84</integer>
 	</dict>
 	<key>Y</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>101.2857142857</real>
+		<integer>-28</integer>
 		<key>asterisk</key>
 		<real>-69.1428571429</real>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Ya</key>
 	<dict>
@@ -1617,188 +1617,188 @@
 	<key>Yacute</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Ycircumflex</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Ydieresis</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Ydotbelow</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Ygrave</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Yhookabove</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Yi</key>
 	<dict>
@@ -1834,33 +1834,33 @@
 	<key>Ytilde</key>
 	<dict>
 		<key>AE</key>
-		<real>-43.2857142857</real>
+		<integer>-110</integer>
 		<key>ae</key>
-		<real>120.3571428571</real>
+		<integer>-58</integer>
 		<key>ampersand</key>
-		<real>-13.7142857143</real>
+		<integer>-35</integer>
 		<key>asterisk</key>
-		<real>-21.5</real>
+		<integer>-56</integer>
 		<key>braceright</key>
-		<real>7.1428571429</real>
+		<integer>20</integer>
 		<key>bracketright</key>
-		<real>5.1428571429</real>
+		<integer>17</integer>
 		<key>bullet</key>
-		<real>-20.0714285714</real>
+		<integer>-52</integer>
 		<key>f</key>
-		<real>-9.8571428571</real>
+		<integer>-25</integer>
 		<key>guillemotleft</key>
-		<real>-36.2857142857</real>
+		<integer>-93</integer>
 		<key>guillemotright</key>
-		<real>-22.2142857143</real>
+		<integer>-58</integer>
 		<key>oslash</key>
-		<real>105.2142857143</real>
+		<integer>-59</integer>
 		<key>parenright</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>r</key>
-		<real>97.7142857143</real>
+		<integer>-37</integer>
 		<key>t</key>
-		<real>-9.8571428571</real>
+		<integer>-21</integer>
 	</dict>
 	<key>Yu</key>
 	<dict>
@@ -1872,22 +1872,22 @@
 	<key>Z</key>
 	<dict>
 		<key>w</key>
-		<real>-11.6428571429</real>
+		<integer>-11</integer>
 	</dict>
 	<key>Zacute</key>
 	<dict>
 		<key>w</key>
-		<real>-11.6428571429</real>
+		<integer>-11</integer>
 	</dict>
 	<key>Zcaron</key>
 	<dict>
 		<key>w</key>
-		<real>-11.6428571429</real>
+		<integer>-11</integer>
 	</dict>
 	<key>Zdotaccent</key>
 	<dict>
 		<key>w</key>
-		<real>-11.6428571429</real>
+		<integer>-11</integer>
 	</dict>
 	<key>Ze</key>
 	<dict>
@@ -1906,40 +1906,40 @@
 	<key>ampersand</key>
 	<dict>
 		<key>Eth</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>Lslash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>V</key>
-		<real>147.8571428571</real>
+		<integer>-83</integer>
 		<key>X</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>lslash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.T_UC</key>
-		<real>213.5714285714</real>
+		<integer>-120</integer>
 		<key>public.kern2.U_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.W_UC</key>
-		<real>131.4285714286</real>
+		<integer>-74</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>246.4285714286</real>
+		<integer>-139</integer>
 		<key>public.kern2.f_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.gamma</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.w_LC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 	</dict>
 	<key>apostrophemod</key>
 	<dict>
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>42</integer>
 		<key>yi_yi</key>
@@ -1948,89 +1948,89 @@
 	<key>asterisk</key>
 	<dict>
 		<key>V</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>X</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>eth</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.A_UC</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>public.kern2.J_UC</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.a_LC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.alpha</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.gamma</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.s_LC</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>public.kern2.t_LC</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 		<key>public.kern2.w_LC</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>x</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 	</dict>
 	<key>at</key>
 	<dict>
 		<key>Eth</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>Lslash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>V</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>X</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>lslash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>public.kern2.W_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>180.7142857143</real>
+		<integer>-102</integer>
 	</dict>
 	<key>backslash</key>
 	<dict>
 		<key>V</key>
-		<real>147.8571428571</real>
+		<integer>-83</integer>
 		<key>X</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-197.1428571429</real>
+		<integer>111</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.J_UC</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 		<key>public.kern2.T_UC</key>
-		<real>213.5714285714</real>
+		<integer>-120</integer>
 		<key>public.kern2.U_UC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.W_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>180.7142857143</real>
+		<integer>-102</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-147.8571428571</real>
+		<integer>84</integer>
 		<key>thorn</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>x</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 	</dict>
 	<key>be</key>
 	<dict>
@@ -2044,9 +2044,9 @@
 	<key>braceleft</key>
 	<dict>
 		<key>J</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>Jcircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>U</key>
 		<real>-12.4285714286</real>
 		<key>Uacute</key>
@@ -2077,110 +2077,110 @@
 	<key>bracketleft</key>
 	<dict>
 		<key>J</key>
-		<real>-5.1428571429</real>
+		<integer>-17</integer>
 		<key>Jcircumflex</key>
-		<real>-5.1428571429</real>
+		<integer>-17</integer>
 		<key>U</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Uacute</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Ubreve</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Ucircumflex</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Udieresis</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Udotbelow</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Ugrave</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Uhookabove</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Uhungarumlaut</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Umacron</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Uogonek</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Uring</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 		<key>Utilde</key>
-		<real>-8.4285714286</real>
+		<integer>-21</integer>
 	</dict>
 	<key>e</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>eacute</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ebreve</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecaron</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflex</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflexacute</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflexdotbelow</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflexgrave</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflexhookabove</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ecircumflextilde</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>edieresis</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>edotaccent</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>edotbelow</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>egrave</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ehookabove</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ellipsis</key>
 	<dict>
@@ -2190,24 +2190,24 @@
 	<key>emacron</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>eogonek</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>eth</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.emdash</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 	</dict>
 	<key>etilde</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>exclam</key>
 	<dict>
@@ -2219,118 +2219,118 @@
 	<key>f</key>
 	<dict>
 		<key>apostrophemod</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>braceright</key>
-		<real>-222.8571428571</real>
+		<integer>18</integer>
 		<key>bracketright</key>
-		<real>-224.8571428571</real>
+		<integer>17</integer>
 		<key>c</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>cacute</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ccaron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ccedilla</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ccircumflex</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>cdotaccent</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>d</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>dcaron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>dzcaron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>e</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>eacute</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ebreve</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecaron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflex</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflexacute</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflexdotbelow</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflexgrave</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflexhookabove</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ecircumflextilde</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>edblgrave</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>edieresis</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>edotaccent</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>edotbelow</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>egrave</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ehookabove</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>einvertedbreve</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>emacron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>eogonek</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>etilde</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>g</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>gbreve</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>gcaron</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>gcircumflex</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>gcommaaccent</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>gdotaccent</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>minute</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>oe</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ohorn</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ohornacute</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ohorndotbelow</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ohorngrave</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>ohornhookabove</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>parenright</key>
-		<real>-220.8571428571</real>
+		<integer>19</integer>
 		<key>q</key>
-		<real>-10.5714285714</real>
+		<integer>-27</integer>
 		<key>quotedbl</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>quotedblleft</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>quotedblright</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>quoteleft</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>quoteright</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>quotesingle</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 		<key>second</key>
-		<real>-238.7142857143</real>
+		<integer>15</integer>
 	</dict>
 	<key>g</key>
 	<dict>
 		<key>backslash</key>
-		<real>147.8571428571</real>
+		<integer>-63</integer>
 	</dict>
 	<key>gheup</key>
 	<dict>
@@ -2342,12 +2342,12 @@
 	<key>h</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>hcircumflex</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ishort</key>
 	<dict>
@@ -2366,140 +2366,140 @@
 	<key>k</key>
 	<dict>
 		<key>c</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>cacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ccaron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ccedilla</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ccircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>cdotaccent</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>d</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>dcaron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>dzcaron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>e</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>eacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ebreve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecaron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflexacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflexdotbelow</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflexgrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflexhookabove</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ecircumflextilde</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>edblgrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>edieresis</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>edotaccent</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>edotbelow</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>egrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ehookabove</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>einvertedbreve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>emacron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>eogonek</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>etilde</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>g</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>gbreve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>gcaron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>gcircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>gcommaaccent</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>gdotaccent</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>oe</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohorn</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohornacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohorndotbelow</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohorngrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohornhookabove</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>q</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 	</dict>
 	<key>lslash</key>
 	<dict>
 		<key>ampersand</key>
-		<real>49.2857142857</real>
+		<integer>-8</integer>
 		<key>asterisk</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 		<key>at</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.minute</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 	</dict>
 	<key>m</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>minute</key>
 	<dict>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 	</dict>
 	<key>n</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>nacute</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>napostrophe</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ncaron</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ncommaaccent</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>ntilde</key>
 	<dict>
 		<key>quoteright</key>
-		<real>-35.5714285714</real>
+		<integer>-91</integer>
 	</dict>
 	<key>o</key>
 	<dict>
@@ -2584,7 +2584,7 @@
 	<key>ohorntilde</key>
 	<dict>
 		<key>quoteright</key>
-		<integer>-167</integer>
+		<integer>-85</integer>
 	</dict>
 	<key>ohungarumlaut</key>
 	<dict>
@@ -2619,35 +2619,35 @@
 	<key>parenleft</key>
 	<dict>
 		<key>V</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>W</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>Wacute</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>Wcircumflex</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>Wdieresis</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>Wgrave</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>Y</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Yacute</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Ycircumflex</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Ydieresis</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Ydotbelow</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Ygrave</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Yhookabove</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>Ytilde</key>
-		<real>9.8571428571</real>
+		<integer>25</integer>
 		<key>yi</key>
 		<integer>66</integer>
 		<key>yi_yi</key>
@@ -2668,253 +2668,253 @@
 	<key>public.kern1.A.smcp</key>
 	<dict>
 		<key>public.kern2.C.smcp</key>
-		<integer>-29</integer>
+		<integer>-15</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-133</integer>
+		<integer>-68</integer>
 		<key>public.kern2.U.smcp</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-136</integer>
+		<integer>-69</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-83</integer>
+		<integer>-42</integer>
 	</dict>
 	<key>public.kern1.A_UC</key>
 	<dict>
 		<key>V</key>
-		<real>142.9285714286</real>
+		<integer>-80</integer>
 		<key>asterisk</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>at</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>backslash</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>18.0714285714</real>
+		<integer>-10</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-119</integer>
+		<integer>-61</integer>
 		<key>public.kern2.T_UC</key>
-		<real>-58.0714285714</real>
+		<integer>-148</integer>
 		<key>public.kern2.U.smcp</key>
-		<integer>-31</integer>
+		<integer>-16</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-196</integer>
+		<integer>-100</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-126</integer>
+		<integer>-64</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>-182</integer>
+		<integer>-92</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-73</integer>
+		<integer>-37</integer>
 		<key>public.kern2.W_UC</key>
-		<real>-30.6428571429</real>
+		<integer>-79</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>154.4285714286</real>
+		<integer>-87</integer>
 		<key>public.kern2.colon</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.comma</key>
-		<real>-82.1428571429</real>
+		<integer>47</integer>
 		<key>public.kern2.gamma</key>
-		<real>-21.8571428571</real>
+		<integer>-57</integer>
 		<key>public.kern2.minute</key>
 		<real>-85.7142857143</real>
 		<key>public.kern2.o_LC</key>
-		<real>-5.2857142857</real>
+		<integer>-14</integer>
 		<key>public.kern2.t_LC</key>
-		<real>27.9285714286</real>
+		<integer>-16</integer>
 		<key>public.kern2.u_LC</key>
-		<real>-4.9285714286</real>
+		<integer>-13</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.uni0427</key>
-		<integer>-115</integer>
+		<integer>-58</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-236</integer>
+		<integer>-120</integer>
 		<key>public.kern2.w_LC</key>
-		<real>54.2142857143</real>
+		<integer>-30</integer>
 		<key>public.kern2.z_LC</key>
-		<real>5.2857142857</real>
+		<integer>14</integer>
 		<key>question</key>
-		<real>100.2142857143</real>
+		<integer>-57</integer>
 		<key>slash</key>
-		<real>-197.1428571429</real>
+		<integer>112</integer>
 	</dict>
 	<key>public.kern1.B_UC</key>
 	<dict>
 		<key>public.kern2.T_UC</key>
-		<integer>-56</integer>
+		<integer>-29</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-115</integer>
+		<integer>-58</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>-50</integer>
+		<integer>-25</integer>
 		<key>public.kern2.uni040E</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 	</dict>
 	<key>public.kern1.C_UC</key>
 	<dict>
 		<key>V</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>asterisk</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>backslash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.T_UC</key>
-		<real>-77.4285714286</real>
+		<integer>-27</integer>
 		<key>public.kern2.W_UC</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>public.kern2.emdash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.minute</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.parens</key>
-		<real>19.7142857143</real>
+		<integer>-11</integer>
 	</dict>
 	<key>public.kern1.Chi</key>
 	<dict>
 		<key>public.kern2.C.smcp</key>
-		<integer>-52</integer>
+		<integer>-27</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-52</integer>
+		<integer>-27</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>29</integer>
+		<integer>15</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-54</integer>
+		<integer>-28</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-96</integer>
+		<integer>-49</integer>
 		<key>public.kern2.gamma</key>
-		<integer>-65</integer>
+		<integer>-33</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 		<key>public.kern2.u_LC</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-99</integer>
+		<integer>-50</integer>
 	</dict>
 	<key>public.kern1.D.smcp</key>
 	<dict>
 		<key>public.kern2.Chi.smcp</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-38</integer>
+		<integer>-19</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-46</integer>
+		<integer>-23</integer>
 	</dict>
 	<key>public.kern1.D_UC</key>
 	<dict>
 		<key>V</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>X</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>public.kern2.A.smcp</key>
-		<integer>-40</integer>
+		<integer>-20</integer>
 		<key>public.kern2.AE_UC</key>
-		<real>54.2142857143</real>
+		<integer>-30</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-8.5</real>
-		<key>public.kern2.Chi</key>
-		<integer>-46</integer>
-		<key>public.kern2.Chi.smcp</key>
 		<integer>-23</integer>
+		<key>public.kern2.Chi</key>
+		<integer>-23</integer>
+		<key>public.kern2.Chi.smcp</key>
+		<integer>-12</integer>
 		<key>public.kern2.T_UC</key>
-		<real>-11.6428571429</real>
+		<integer>-31</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-90</integer>
-		<key>public.kern2.V_UC</key>
 		<integer>-46</integer>
+		<key>public.kern2.V_UC</key>
+		<integer>-23</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>123.2142857143</real>
+		<integer>-68</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>-10.2142857143</real>
+		<integer>-26</integer>
 		<key>public.kern2.colon</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.comma</key>
 		<real>-82.5714285714</real>
 		<key>public.kern2.emdash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>-65</integer>
+		<integer>-33</integer>
 		<key>slash</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 	</dict>
 	<key>public.kern1.Dtopbar</key>
 	<dict>
 		<key>public.kern2.A_UC</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.Chi</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>-61</integer>
+		<integer>-31</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-59</integer>
+		<integer>-30</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.uni0427</key>
-		<integer>-59</integer>
+		<integer>-30</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-56</integer>
+		<integer>-29</integer>
 	</dict>
 	<key>public.kern1.E_UC</key>
 	<dict>
 		<key>at</key>
-		<real>-82.1428571429</real>
+		<integer>47</integer>
 		<key>backslash</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 		<key>public.kern2.T_UC</key>
-		<real>9.1428571429</real>
+		<integer>23</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-34</integer>
+		<integer>-17</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-40</integer>
+		<integer>-20</integer>
 		<key>public.kern2.alpha</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>public.kern2.emdash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.f_LC</key>
-		<real>29.5714285714</real>
+		<integer>-17</integer>
 		<key>public.kern2.gamma</key>
-		<real>-11.2857142857</real>
+		<integer>0</integer>
 		<key>public.kern2.minute</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>public.kern2.u_LC</key>
-		<real>-8.0714285714</real>
+		<integer>-20</integer>
 		<key>public.kern2.w_LC</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>slash</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 	</dict>
 	<key>public.kern1.G_UC</key>
 	<dict>
 		<key>public.kern2.emdash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>slash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 	</dict>
 	<key>public.kern1.Gamma</key>
 	<dict>
 		<key>public.kern2.A_UC</key>
-		<integer>-405</integer>
+		<integer>-206</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-140</integer>
+		<integer>-71</integer>
 		<key>public.kern2.S_UC</key>
-		<integer>-99</integer>
+		<integer>-50</integer>
 		<key>public.kern2.T_UC</key>
 		<integer>14</integer>
 		<key>public.kern2.Upsilon</key>
@@ -2924,678 +2924,678 @@
 		<key>public.kern2.W_UC</key>
 		<integer>11</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>-443</integer>
+		<integer>-225</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-393</integer>
+		<integer>-200</integer>
 		<key>public.kern2.comma</key>
-		<integer>-815</integer>
+		<integer>-414</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-865</integer>
+		<integer>-440</integer>
 		<key>public.kern2.eta</key>
-		<integer>-428</integer>
+		<integer>-218</integer>
 		<key>public.kern2.gamma</key>
-		<integer>-297</integer>
+		<integer>-151</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-393</integer>
+		<integer>-200</integer>
 		<key>public.kern2.s_LC</key>
-		<integer>-453</integer>
-		<key>public.kern2.u_LC</key>
-		<integer>-378</integer>
-		<key>public.kern2.uni0409</key>
 		<integer>-230</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-192</integer>
+		<key>public.kern2.uni0409</key>
+		<integer>-117</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-504</integer>
+		<integer>-256</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-511</integer>
+		<integer>-259</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-313</integer>
+		<integer>-159</integer>
 		<key>public.kern2.z_LC</key>
-		<integer>-255</integer>
+		<integer>-130</integer>
 	</dict>
 	<key>public.kern1.JU_UC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>at</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>backslash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.A_UC</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>public.kern2.colon</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.comma</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.emdash</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 		<key>slash</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 	</dict>
 	<key>public.kern1.J_UC</key>
 	<dict>
 		<key>public.kern2.A.smcp</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 		<key>public.kern2.A_UC</key>
-		<integer>-46</integer>
+		<integer>-23</integer>
 	</dict>
 	<key>public.kern1.K.smcp</key>
 	<dict>
 		<key>public.kern2.C.smcp</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 	</dict>
 	<key>public.kern1.K_UC</key>
 	<dict>
 		<key>backslash</key>
-		<real>-197.1428571429</real>
+		<integer>112</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-52</integer>
+		<integer>-27</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>50.9285714286</real>
+		<integer>-29</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-65</integer>
+		<integer>-33</integer>
 		<key>public.kern2.alpha</key>
-		<real>-11.2857142857</real>
+		<integer>-30</integer>
 		<key>public.kern2.comma</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 		<key>public.kern2.emdash</key>
-		<real>-27.8571428571</real>
+		<integer>-72</integer>
 		<key>public.kern2.eta</key>
-		<integer>-48</integer>
+		<integer>-24</integer>
 		<key>public.kern2.gamma</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>public.kern2.minute</key>
-		<real>-82.1428571429</real>
+		<integer>47</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>37.7857142857</real>
+		<integer>0</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-11.6428571429</real>
+		<integer>-31</integer>
 		<key>public.kern2.u_LC</key>
-		<real>-10.2142857143</real>
+		<integer>-26</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-194</integer>
+		<integer>-99</integer>
 		<key>public.kern2.w_LC</key>
-		<real>103.5</real>
+		<integer>-58</integer>
 		<key>slash</key>
-		<integer>-230</integer>
+		<integer>131</integer>
 	</dict>
 	<key>public.kern1.L.smcp</key>
 	<dict>
 		<key>public.kern2.C.smcp</key>
-		<integer>-36</integer>
+		<integer>-18</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-144</integer>
+		<integer>-73</integer>
 		<key>public.kern2.U.smcp</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-159</integer>
+		<integer>-81</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-90</integer>
+		<integer>-46</integer>
 	</dict>
 	<key>public.kern1.L_UC</key>
 	<dict>
 		<key>V</key>
-		<real>221.7857142857</real>
+		<integer>-135</integer>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>asterisk</key>
-		<real>197.1428571429</real>
+		<integer>-112</integer>
 		<key>at</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>backslash</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>public.kern2.A.smcp</key>
-		<integer>40</integer>
+		<integer>20</integer>
 		<key>public.kern2.A_UC</key>
-		<real>8.7857142857</real>
+		<integer>22</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-29</integer>
+		<integer>-15</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>106.7857142857</real>
+		<integer>-65</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-136</integer>
+		<integer>-69</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-412</integer>
+		<integer>-209</integer>
 		<key>public.kern2.T_UC</key>
 		<real>-336.7857142857</real>
 		<key>public.kern2.U.smcp</key>
-		<integer>-79</integer>
+		<integer>-40</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-24.2857142857</real>
+		<integer>-62</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-500</integer>
+		<integer>-254</integer>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>-403</integer>
+		<integer>-205</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>-365</integer>
+		<integer>-186</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-232</integer>
+		<integer>-118</integer>
 		<key>public.kern2.W_UC</key>
 		<real>-113.3571428571</real>
 		<key>public.kern2.Y_UC</key>
-		<real>310.5</real>
+		<integer>-189</integer>
 		<key>public.kern2.comma</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.gamma</key>
-		<real>-59.5</real>
+		<integer>-152</integer>
 		<key>public.kern2.minute</key>
 		<real>-363.5714285714</real>
 		<key>public.kern2.u_LC</key>
-		<real>-19.7142857143</real>
+		<integer>-51</integer>
 		<key>public.kern2.w_LC</key>
-		<real>151.1428571429</real>
+		<integer>-85</integer>
 		<key>slash</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 	</dict>
 	<key>public.kern1.LeftStraight_UC</key>
 	<dict>
 		<key>X</key>
-		<real>-27.9285714286</real>
+		<integer>16</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-29.5714285714</real>
+		<integer>17</integer>
 		<key>public.kern2.T_UC</key>
-		<real>47.6428571429</real>
+		<integer>-27</integer>
 		<key>public.kern2.Y_UC</key>
-		<integer>46</integer>
+		<integer>-26</integer>
 	</dict>
 	<key>public.kern1.P_UC</key>
 	<dict>
 		<key>public.kern2.A.smcp</key>
-		<integer>-121</integer>
+		<integer>-62</integer>
 		<key>public.kern2.A_UC</key>
-		<integer>-288</integer>
+		<integer>-147</integer>
 		<key>public.kern2.Chi</key>
-		<integer>-65</integer>
+		<integer>-33</integer>
 		<key>public.kern2.J_UC</key>
-		<integer>-418</integer>
+		<integer>-212</integer>
 		<key>public.kern2.Z_UC</key>
-		<integer>-54</integer>
+		<integer>-28</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.comma</key>
-		<integer>-677</integer>
+		<integer>-344</integer>
 		<key>public.kern2.gamma</key>
-		<integer>31</integer>
+		<integer>16</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>-115</integer>
+		<integer>-58</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-81</integer>
+		<integer>-41</integer>
 	</dict>
 	<key>public.kern1.R_UC</key>
 	<dict>
 		<key>V</key>
-		<real>31.2142857143</real>
+		<integer>-18</integer>
 		<key>public.kern2.T_UC</key>
-		<real>131.4285714286</real>
+		<integer>-74</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>78.8571428571</real>
+		<integer>-44</integer>
 		<key>public.kern2.comma</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.emdash</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>slash</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 	</dict>
 	<key>public.kern1.S_UC</key>
 	<dict>
 		<key>backslash</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.emdash</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 	</dict>
 	<key>public.kern1.T.smcp</key>
 	<dict>
 		<key>public.kern2.Upsilon.smcp</key>
-		<integer>27</integer>
+		<integer>14</integer>
 	</dict>
 	<key>public.kern1.T_UC</key>
 	<dict>
 		<key>V</key>
-		<real>-26.2857142857</real>
+		<integer>15</integer>
 		<key>ampersand</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>at</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>backslash</key>
-		<real>-262.8571428571</real>
+		<integer>149</integer>
 		<key>public.kern2.A.smcp</key>
-		<integer>-169</integer>
+		<integer>-86</integer>
 		<key>public.kern2.AE_UC</key>
-		<real>294.0714285714</real>
+		<integer>-165</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-35.2142857143</real>
+		<integer>-90</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-149</integer>
+		<integer>-75</integer>
 		<key>public.kern2.CG_UC</key>
-		<integer>46</integer>
+		<integer>-26</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-59</integer>
+		<integer>-30</integer>
 		<key>public.kern2.Chi.smcp</key>
-		<integer>-40</integer>
+		<integer>-20</integer>
 		<key>public.kern2.J_UC</key>
 		<real>-239.1428571429</real>
 		<key>public.kern2.S.smcp</key>
-		<integer>-142</integer>
+		<integer>-72</integer>
 		<key>public.kern2.S_UC</key>
-		<real>-7.7142857143</real>
+		<integer>-19</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-31</integer>
+		<integer>-16</integer>
 		<key>public.kern2.T_UC</key>
-		<real>7.7142857143</real>
+		<integer>19</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>34</integer>
+		<integer>17</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>34</integer>
+		<integer>17</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-31</integer>
+		<integer>-16</integer>
 		<key>public.kern2.W_UC</key>
-		<real>6.3571428571</real>
+		<integer>17</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-26.2857142857</real>
+		<integer>15</integer>
 		<key>public.kern2.a_LC</key>
-		<real>18.6428571429</real>
+		<integer>-105</integer>
 		<key>public.kern2.alpha</key>
-		<real>39.4285714286</real>
+		<integer>-92</integer>
 		<key>public.kern2.colon</key>
-		<real>180.7142857143</real>
+		<integer>-103</integer>
 		<key>public.kern2.comma</key>
 		<real>-159.2857142857</real>
 		<key>public.kern2.emdash</key>
 		<real>-172.8571428571</real>
 		<key>public.kern2.eta</key>
-		<integer>-228</integer>
+		<integer>-116</integer>
 		<key>public.kern2.gamma</key>
-		<real>49.4285714286</real>
+		<integer>0</integer>
 		<key>public.kern2.guillemotleft</key>
-		<real>538.8571428571</real>
+		<integer>-306</integer>
 		<key>public.kern2.guillemotright</key>
-		<real>354.8571428571</real>
+		<integer>-202</integer>
 		<key>public.kern2.minute</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>246.4285714286</real>
+		<integer>-49</integer>
 		<key>public.kern2.o_LC</key>
-		<real>39.4285714286</real>
+		<integer>-92</integer>
 		<key>public.kern2.s_LC</key>
-		<real>46.1428571429</real>
+		<integer>-108</integer>
 		<key>public.kern2.u_LC</key>
-		<real>23.7857142857</real>
+		<integer>-88</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>-111</integer>
+		<integer>-56</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-272</integer>
+		<integer>-138</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-276</integer>
+		<integer>-140</integer>
 		<key>public.kern2.w_LC</key>
-		<real>225.0714285714</real>
+		<integer>-45</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-160</integer>
+		<integer>-82</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-27.4285714286</real>
+		<integer>-54</integer>
 		<key>slash</key>
-		<real>213.5714285714</real>
+		<integer>-121</integer>
 		<key>space</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>x</key>
-		<real>126.5</real>
+		<integer>0</integer>
 	</dict>
 	<key>public.kern1.Upsilon</key>
 	<dict>
 		<key>public.kern2.A.smcp</key>
-		<integer>-178</integer>
+		<integer>-90</integer>
 		<key>public.kern2.A_UC</key>
-		<integer>-196</integer>
+		<integer>-100</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-111</integer>
+		<integer>-56</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-61</integer>
+		<integer>-31</integer>
 		<key>public.kern2.Chi</key>
-		<integer>27</integer>
+		<integer>14</integer>
 		<key>public.kern2.Chi.smcp</key>
-		<integer>-36</integer>
+		<integer>-18</integer>
 		<key>public.kern2.J_UC</key>
-		<integer>-201</integer>
+		<integer>-102</integer>
 		<key>public.kern2.S_UC</key>
-		<integer>-34</integer>
+		<integer>-17</integer>
 		<key>public.kern2.T.smcp</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.U_UC</key>
-		<integer>-201</integer>
+		<integer>-102</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.W.smcp</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.W_UC</key>
-		<integer>36</integer>
+		<integer>18</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>-153</integer>
+		<integer>-78</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-136</integer>
+		<integer>-69</integer>
 		<key>public.kern2.comma</key>
-		<integer>-441</integer>
+		<integer>-224</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-108</integer>
+		<integer>-55</integer>
 		<key>public.kern2.eta</key>
-		<integer>-83</integer>
-		<key>public.kern2.gamma</key>
 		<integer>-42</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-21</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-136</integer>
+		<integer>-69</integer>
 		<key>public.kern2.s_LC</key>
-		<integer>-121</integer>
+		<integer>-62</integer>
 		<key>public.kern2.u_LC</key>
-		<integer>-81</integer>
+		<integer>-41</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-48</integer>
+		<integer>-24</integer>
 		<key>public.kern2.z_LC</key>
-		<integer>-63</integer>
+		<integer>-32</integer>
 	</dict>
 	<key>public.kern1.V_UC</key>
 	<dict>
 		<key>public.kern2.A.smcp</key>
-		<integer>-159</integer>
-		<key>public.kern2.A_UC</key>
-		<integer>-157</integer>
-		<key>public.kern2.C.smcp</key>
 		<integer>-81</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-80</integer>
+		<key>public.kern2.C.smcp</key>
+		<integer>-41</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>-96</integer>
+		<integer>-49</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-92</integer>
+		<integer>-47</integer>
 		<key>public.kern2.comma</key>
-		<integer>-470</integer>
+		<integer>-239</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-77</integer>
+		<integer>-39</integer>
 		<key>public.kern2.gamma</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-96</integer>
+		<integer>-49</integer>
 		<key>public.kern2.u_LC</key>
-		<integer>-59</integer>
+		<integer>-30</integer>
 	</dict>
 	<key>public.kern1.W_UC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>at</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>backslash</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 		<key>public.kern2.A.smcp</key>
-		<integer>-111</integer>
+		<integer>-56</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-19.3571428571</real>
+		<integer>-64</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-52</integer>
+		<integer>-27</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>6</integer>
+		<integer>16</integer>
 		<key>public.kern2.a_LC</key>
-		<real>-14.7857142857</real>
+		<integer>-38</integer>
 		<key>public.kern2.alpha</key>
-		<real>-14.0714285714</real>
+		<integer>-36</integer>
 		<key>public.kern2.colon</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.comma</key>
-		<real>-54.9285714286</real>
+		<integer>-141</integer>
 		<key>public.kern2.emdash</key>
 		<real>-43.8571428571</real>
 		<key>public.kern2.minute</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>34.5</real>
+		<integer>-20</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-14.0714285714</real>
+		<integer>-36</integer>
 		<key>public.kern2.parens</key>
-		<real>-19.7142857143</real>
+		<integer>11</integer>
 		<key>public.kern2.u_LC</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>slash</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 	</dict>
 	<key>public.kern1.Y_UC</key>
 	<dict>
 		<key>V</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>X</key>
-		<real>-21.3571428571</real>
+		<integer>12</integer>
 		<key>ampersand</key>
-		<real>164.2857142857</real>
+		<integer>-93</integer>
 		<key>asterisk</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>at</key>
-		<integer>230</integer>
+		<integer>-131</integer>
 		<key>backslash</key>
-		<real>-246.4285714286</real>
+		<integer>140</integer>
 		<key>eth</key>
-		<real>147.8571428571</real>
+		<integer>-43</integer>
 		<key>germandbls</key>
-		<real>98.5714285714</real>
+		<integer>-55</integer>
 		<key>lslash</key>
-		<real>65.7142857143</real>
+		<integer>0</integer>
 		<key>public.kern2.AE_UC</key>
-		<real>157.7142857143</real>
+		<integer>-89</integer>
 		<key>public.kern2.A_UC</key>
-		<real>154.4285714286</real>
+		<integer>-87</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>123.2142857143</real>
+		<integer>-69</integer>
 		<key>public.kern2.J_UC</key>
-		<real>256.2857142857</real>
+		<integer>-144</integer>
 		<key>public.kern2.S_UC</key>
-		<real>26.2857142857</real>
+		<integer>-15</integer>
 		<key>public.kern2.T_UC</key>
-		<real>-27.9285714286</real>
+		<integer>16</integer>
 		<key>public.kern2.W_UC</key>
-		<real>-27.9285714286</real>
+		<integer>16</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-29.5714285714</real>
+		<integer>17</integer>
 		<key>public.kern2.a_LC</key>
-		<real>251.3571428571</real>
+		<integer>-141</integer>
 		<key>public.kern2.alpha</key>
-		<real>238.2142857143</real>
+		<integer>-134</integer>
 		<key>public.kern2.colon</key>
-		<real>131.4285714286</real>
+		<integer>-75</integer>
 		<key>public.kern2.comma</key>
-		<real>346.6428571429</real>
+		<integer>-197</integer>
 		<key>public.kern2.emdash</key>
-		<real>147.8571428571</real>
+		<integer>-84</integer>
 		<key>public.kern2.f_LC</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>public.kern2.gamma</key>
-		<real>98.5714285714</real>
+		<integer>0</integer>
 		<key>public.kern2.guillemotleft</key>
-		<real>134.7142857143</real>
+		<integer>-77</integer>
 		<key>public.kern2.guillemotright</key>
-		<real>83.7857142857</real>
+		<integer>-48</integer>
 		<key>public.kern2.minute</key>
-		<real>-82.1428571429</real>
+		<integer>47</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>180.7142857143</real>
+		<integer>-101</integer>
 		<key>public.kern2.o_LC</key>
-		<real>238.2142857143</real>
+		<integer>-134</integer>
 		<key>public.kern2.parens</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.s_LC</key>
-		<real>210.2857142857</real>
+		<integer>-118</integer>
 		<key>public.kern2.t_LC</key>
-		<real>36.1428571429</real>
+		<integer>-20</integer>
 		<key>public.kern2.u_LC</key>
-		<real>162.6428571429</real>
+		<integer>-91</integer>
 		<key>public.kern2.w_LC</key>
-		<integer>115</integer>
+		<integer>-5</integer>
 		<key>public.kern2.z_LC</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>slash</key>
-		<real>180.7142857143</real>
+		<integer>-103</integer>
 		<key>x</key>
-		<real>136.3571428571</real>
+		<integer>0</integer>
 	</dict>
 	<key>public.kern1.Z_UC</key>
 	<dict>
 		<key>backslash</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 		<key>public.kern2.A.smcp</key>
-		<integer>27</integer>
+		<integer>14</integer>
 		<key>public.kern2.A_UC</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 		<key>public.kern2.C.smcp</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>42.7142857143</real>
+		<integer>-24</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-54</integer>
+		<integer>-28</integer>
 		<key>public.kern2.alpha</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>public.kern2.comma</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 		<key>public.kern2.gamma</key>
-		<real>-11.6428571429</real>
+		<integer>0</integer>
 		<key>public.kern2.minute</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-8.5</real>
+		<integer>-23</integer>
 		<key>public.kern2.u_LC</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>public.kern2.w_LC</key>
-		<real>44.3571428571</real>
+		<integer>-24</integer>
 		<key>slash</key>
-		<real>-131.4285714286</real>
+		<integer>75</integer>
 	</dict>
 	<key>public.kern1.a_LC</key>
 	<dict>
 		<key>backslash</key>
-		<integer>230</integer>
+		<integer>-130</integer>
 		<key>public.kern2.gamma</key>
-		<real>-6.3571428571</real>
+		<integer>-17</integer>
 		<key>public.kern2.minute</key>
 		<real>-51.2857142857</real>
 	</dict>
 	<key>public.kern1.aemacron</key>
 	<dict>
 		<key>public.kern2.gamma</key>
-		<integer>-27</integer>
+		<integer>-14</integer>
 		<key>public.kern2.minute</key>
-		<integer>-29</integer>
+		<integer>-15</integer>
 	</dict>
 	<key>public.kern1.b_LC</key>
 	<dict>
 		<key>asterisk</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>backslash</key>
-		<real>147.8571428571</real>
+		<integer>-83</integer>
 		<key>public.kern2.colon</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.comma</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.emdash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.gamma</key>
-		<real>-4.9285714286</real>
+		<integer>-13</integer>
 		<key>public.kern2.minute</key>
-		<real>-13.3571428571</real>
+		<integer>-34</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-29</integer>
+		<integer>-15</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-31</integer>
+		<integer>-16</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-6.3571428571</real>
+		<integer>-17</integer>
 		<key>x</key>
-		<real>24.6428571429</real>
+		<integer>-14</integer>
 	</dict>
 	<key>public.kern1.c_LC</key>
 	<dict>
 		<key>V</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>at</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>backslash</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.T_UC</key>
-		<real>295.7142857143</real>
+		<integer>-167</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.W_UC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.emdash</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-90.3571428571</real>
+		<integer>51</integer>
 		<key>public.kern2.minute</key>
-		<real>-4.9285714286</real>
+		<integer>-13</integer>
 		<key>slash</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 	</dict>
 	<key>public.kern1.colon</key>
 	<dict>
 		<key>V</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.T_UC</key>
-		<real>180.7142857143</real>
+		<integer>-102</integer>
 		<key>public.kern2.U_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.W_UC</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>131.4285714286</real>
+		<integer>-74</integer>
 		<key>public.kern2.alpha</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 	</dict>
 	<key>public.kern1.comma</key>
 	<dict>
 		<key>V</key>
-		<real>328.5714285714</real>
+		<integer>-185</integer>
 		<key>eth</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>j</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>131.4285714286</real>
+		<integer>-74</integer>
 		<key>public.kern2.J_UC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.T_UC</key>
-		<real>295.7142857143</real>
+		<integer>-167</integer>
 		<key>public.kern2.U_UC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.W_UC</key>
-		<real>202.0714285714</real>
+		<integer>-114</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>346.6428571429</real>
+		<integer>-196</integer>
 		<key>public.kern2.Z_UC</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 		<key>public.kern2.alpha</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.cyr_A_UC</key>
 		<integer>46</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-74</integer>
 		<key>public.kern2.cyr_T_UC</key>
-		<integer>-166</integer>
+		<integer>-167</integer>
 		<key>public.kern2.cyr_Y_UC</key>
-		<integer>-195</integer>
+		<integer>-196</integer>
 		<key>public.kern2.cyr_alpha</key>
 		<integer>-19</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-103</integer>
+		<integer>-102</integer>
 		<key>public.kern2.cyr_o_LC</key>
 		<integer>-19</integer>
 		<key>public.kern2.cyr_u_LC</key>
@@ -3603,89 +3603,89 @@
 		<key>public.kern2.cyr_x</key>
 		<integer>28</integer>
 		<key>public.kern2.f_LC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.gamma</key>
-		<real>180.7142857143</real>
+		<integer>-102</integer>
 		<key>public.kern2.minute</key>
-		<real>-76.7142857143</real>
+		<integer>-196</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.t_LC</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>public.kern2.u_LC</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.w_LC</key>
-		<real>203.7142857143</real>
+		<integer>-115</integer>
 		<key>x</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 	</dict>
 	<key>public.kern1.cyr_A_UC</key>
 	<dict>
 		<key>public.kern2.colon</key>
-		<integer>20</integer>
+		<integer>19</integer>
 		<key>public.kern2.comma</key>
-		<integer>50</integer>
+		<integer>47</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-10</integer>
 		<key>public.kern2.cyr_T_UC</key>
-		<integer>-119</integer>
+		<integer>-148</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-24</integer>
+		<integer>-57</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-6</integer>
+		<integer>-14</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-5</integer>
+		<integer>-13</integer>
 		<key>public.kern2.minute</key>
-		<integer>-100</integer>
+		<integer>-86</integer>
 	</dict>
 	<key>public.kern1.cyr_C_UC</key>
 	<dict>
 		<key>public.kern2.cyr_T_UC</key>
 		<integer>9</integer>
 		<key>public.kern2.emdash</key>
-		<integer>30</integer>
+		<integer>28</integer>
 		<key>public.kern2.minute</key>
-		<integer>40</integer>
+		<integer>37</integer>
 		<key>public.kern2.parens</key>
-		<integer>-12</integer>
+		<integer>-11</integer>
 	</dict>
 	<key>public.kern1.cyr_D_UC</key>
 	<dict>
 		<key>public.kern2.colon</key>
-		<integer>-20</integer>
-		<key>public.kern2.comma</key>
-		<integer>-80</integer>
-		<key>public.kern2.cyr_A_UC</key>
 		<integer>-19</integer>
+		<key>public.kern2.comma</key>
+		<integer>-83</integer>
+		<key>public.kern2.cyr_A_UC</key>
+		<integer>-23</integer>
 		<key>public.kern2.cyr_T_UC</key>
-		<integer>-25</integer>
+		<integer>-31</integer>
 		<key>public.kern2.cyr_X</key>
 		<integer>-20</integer>
 		<key>public.kern2.cyr_Y_UC</key>
-		<integer>-69</integer>
+		<integer>-68</integer>
 		<key>public.kern2.emdash</key>
-		<integer>30</integer>
+		<integer>28</integer>
 	</dict>
 	<key>public.kern1.cyr_K_UC</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>80</integer>
+		<integer>75</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-29</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-24</integer>
+		<integer>-30</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-37</integer>
+		<integer>-45</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
-		<integer>-21</integer>
+		<integer>0</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-25</integer>
+		<integer>-31</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-21</integer>
+		<integer>-26</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-64</integer>
+		<integer>-72</integer>
 		<key>public.kern2.minute</key>
-		<integer>50</integer>
+		<integer>47</integer>
 	</dict>
 	<key>public.kern1.cyr_LeftStraight_UC</key>
 	<dict>
@@ -3701,84 +3701,84 @@
 	<key>public.kern1.cyr_P</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>-274</integer>
+		<integer>-256</integer>
 		<key>public.kern2.cyr_A_UC</key>
-		<integer>-105</integer>
+		<integer>-104</integer>
 		<key>public.kern2.cyr_X</key>
 		<integer>-29</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-5</integer>
+		<integer>-10</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-6</integer>
+		<integer>-12</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>7</integer>
+		<integer>14</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-6</integer>
+		<integer>-12</integer>
 		<key>public.kern2.emdash</key>
-		<integer>20</integer>
+		<integer>19</integer>
 		<key>public.kern2.minute</key>
-		<integer>60</integer>
+		<integer>56</integer>
 	</dict>
 	<key>public.kern1.cyr_T_UC</key>
 	<dict>
 		<key>public.kern2.colon</key>
-		<integer>-110</integer>
+		<integer>-103</integer>
 		<key>public.kern2.comma</key>
-		<integer>-180</integer>
+		<integer>-159</integer>
 		<key>public.kern2.cyr_A_UC</key>
-		<integer>-73</integer>
+		<integer>-90</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-26</integer>
 		<key>public.kern2.cyr_T_UC</key>
-		<integer>15</integer>
+		<integer>19</integer>
 		<key>public.kern2.cyr_Y_UC</key>
 		<integer>15</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-51</integer>
+		<integer>-105</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-49</integer>
+		<integer>-92</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-40</integer>
+		<integer>0</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
 		<integer>-49</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-49</integer>
+		<integer>-92</integer>
 		<key>public.kern2.cyr_s_LC</key>
-		<integer>-58</integer>
-		<key>public.kern2.cyr_u_LC</key>
-		<integer>-44</integer>
-		<key>public.kern2.cyr_x</key>
-		<integer>-25</integer>
-		<key>public.kern2.emdash</key>
-		<integer>-190</integer>
-		<key>public.kern2.guillemotleft</key>
-		<integer>-164</integer>
-		<key>public.kern2.guillemotright</key>
 		<integer>-108</integer>
+		<key>public.kern2.cyr_u_LC</key>
+		<integer>-88</integer>
+		<key>public.kern2.cyr_x</key>
+		<integer>0</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-173</integer>
+		<key>public.kern2.guillemotleft</key>
+		<integer>-153</integer>
+		<key>public.kern2.guillemotright</key>
+		<integer>-101</integer>
 		<key>public.kern2.minute</key>
-		<integer>60</integer>
+		<integer>56</integer>
 	</dict>
 	<key>public.kern1.cyr_X</key>
 	<dict>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-23</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-12</integer>
+		<integer>-24</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-15</integer>
+		<integer>-29</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-10</integer>
+		<integer>-19</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-10</integer>
+		<integer>-19</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-50</integer>
+		<integer>-47</integer>
 	</dict>
 	<key>public.kern1.cyr_Y_UC</key>
 	<dict>
 		<key>public.kern2.colon</key>
-		<integer>-80</integer>
+		<integer>-75</integer>
 		<key>public.kern2.comma</key>
-		<integer>-211</integer>
+		<integer>-197</integer>
 		<key>public.kern2.cyr_A_UC</key>
 		<integer>-87</integer>
 		<key>public.kern2.cyr_CG_UC</key>
@@ -3790,38 +3790,38 @@
 		<key>public.kern2.cyr_Y_UC</key>
 		<integer>17</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-72</integer>
+		<integer>-141</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-68</integer>
+		<integer>-134</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-28</integer>
+		<integer>0</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
-		<integer>-52</integer>
+		<integer>-101</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-68</integer>
+		<integer>-134</integer>
 		<key>public.kern2.cyr_s_LC</key>
-		<integer>-60</integer>
+		<integer>-118</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-47</integer>
+		<integer>-91</integer>
 		<key>public.kern2.cyr_x</key>
-		<integer>-39</integer>
+		<integer>0</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-90</integer>
+		<integer>-84</integer>
 		<key>public.kern2.guillemotleft</key>
-		<integer>-82</integer>
+		<integer>-77</integer>
 		<key>public.kern2.guillemotright</key>
-		<integer>-51</integer>
+		<integer>-48</integer>
 		<key>public.kern2.minute</key>
-		<integer>50</integer>
+		<integer>47</integer>
 		<key>public.kern2.parens</key>
-		<integer>20</integer>
+		<integer>19</integer>
 	</dict>
 	<key>public.kern1.cyr_a_LC</key>
 	<dict>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-14</integer>
+		<integer>-17</integer>
 		<key>public.kern2.minute</key>
-		<integer>-49</integer>
+		<integer>-51</integer>
 	</dict>
 	<key>public.kern1.cyr_b_LC</key>
 	<dict>
@@ -3830,61 +3830,61 @@
 		<key>public.kern2.comma</key>
 		<integer>-18</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-10</integer>
+		<integer>-13</integer>
 		<key>public.kern2.cyr_te</key>
-		<integer>-18</integer>
+		<integer>-23</integer>
 		<key>public.kern2.cyr_x</key>
 		<integer>-14</integer>
 		<key>public.kern2.emdash</key>
 		<integer>37</integer>
 		<key>public.kern2.minute</key>
-		<integer>-26</integer>
+		<integer>-34</integer>
 	</dict>
 	<key>public.kern1.cyr_c_LC</key>
 	<dict>
 		<key>public.kern2.emdash</key>
 		<integer>46</integer>
 		<key>public.kern2.minute</key>
-		<integer>-10</integer>
+		<integer>-13</integer>
 	</dict>
 	<key>public.kern1.cyr_e_LC</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>27</integer>
+		<integer>28</integer>
 		<key>public.kern2.cyr_gamma</key>
 		<integer>-12</integer>
 		<key>public.kern2.emdash</key>
-		<integer>73</integer>
+		<integer>74</integer>
 		<key>public.kern2.minute</key>
 		<integer>-13</integer>
 	</dict>
 	<key>public.kern1.cyr_gamma</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>-100</integer>
+		<integer>-116</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-14</integer>
+		<integer>-17</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-12</integer>
+		<integer>-15</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-14</integer>
+		<integer>-17</integer>
 		<key>public.kern2.emdash</key>
 		<integer>18</integer>
 		<key>public.kern2.minute</key>
-		<integer>55</integer>
+		<integer>14</integer>
 	</dict>
 	<key>public.kern1.cyr_k_LC</key>
 	<dict>
 		<key>public.kern2.colon</key>
 		<integer>46</integer>
 		<key>public.kern2.comma</key>
-		<integer>73</integer>
+		<integer>74</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-18</integer>
+		<integer>-19</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-18</integer>
+		<integer>-19</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-55</integer>
+		<integer>-56</integer>
 	</dict>
 	<key>public.kern1.cyr_o_LC</key>
 	<dict>
@@ -3893,109 +3893,109 @@
 		<key>public.kern2.comma</key>
 		<integer>-18</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-14</integer>
+		<integer>-17</integer>
 		<key>public.kern2.cyr_te</key>
-		<integer>-18</integer>
+		<integer>-23</integer>
 		<key>public.kern2.cyr_x</key>
 		<integer>-19</integer>
 		<key>public.kern2.emdash</key>
 		<integer>37</integer>
 		<key>public.kern2.minute</key>
-		<integer>-51</integer>
+		<integer>-50</integer>
 	</dict>
 	<key>public.kern1.cyr_r_LC</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>-112</integer>
+		<integer>-141</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-37</integer>
+		<integer>-45</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-18</integer>
+		<integer>-22</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>17</integer>
+		<integer>21</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-18</integer>
+		<integer>-23</integer>
 		<key>public.kern2.minute</key>
-		<integer>60</integer>
+		<integer>15</integer>
 	</dict>
 	<key>public.kern1.cyr_x</key>
 	<dict>
 		<key>public.kern2.comma</key>
-		<integer>27</integer>
+		<integer>28</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-18</integer>
+		<integer>-19</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-18</integer>
+		<integer>-19</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-27</integer>
+		<integer>-28</integer>
 		<key>public.kern2.minute</key>
-		<integer>27</integer>
+		<integer>28</integer>
 	</dict>
 	<key>public.kern1.e_LC</key>
 	<dict>
 		<key>V</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>ampersand</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>at</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>backslash</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>public.kern2.A_UC</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.J_UC</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 		<key>public.kern2.T_UC</key>
-		<real>246.4285714286</real>
+		<integer>-139</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.W_UC</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>205.3571428571</real>
+		<integer>-116</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.comma</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.emdash</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>public.kern2.gamma</key>
-		<real>21.3571428571</real>
+		<integer>-12</integer>
 		<key>public.kern2.minute</key>
-		<integer>23</integer>
+		<integer>-13</integer>
 		<key>slash</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 	</dict>
 	<key>public.kern1.emdash</key>
 	<dict>
 		<key>Eth</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>Lslash</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>V</key>
-		<real>60.7857142857</real>
+		<integer>-34</integer>
 		<key>X</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>eth</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>lslash</key>
-		<integer>-115</integer>
+		<integer>65</integer>
 		<key>public.kern2.CG_UC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.T_UC</key>
-		<real>312.1428571429</real>
+		<integer>-176</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 		<key>public.kern2.W_UC</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>147.8571428571</real>
+		<integer>-83</integer>
 		<key>public.kern2.a_LC</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>public.kern2.alpha</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>28</integer>
 		<key>public.kern2.cyr_T_UC</key>
@@ -4015,385 +4015,385 @@
 		<key>public.kern2.cyr_x</key>
 		<integer>-28</integer>
 		<key>public.kern2.gamma</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.t_LC</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.w_LC</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>x</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 	</dict>
 	<key>public.kern1.eta</key>
 	<dict>
 		<key>public.kern2.minute</key>
-		<integer>-218</integer>
+		<integer>-110</integer>
 	</dict>
 	<key>public.kern1.f_LC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>asterisk</key>
-		<real>-164.2857142857</real>
+		<integer>92</integer>
 		<key>backslash</key>
-		<real>-394.2857142857</real>
+		<integer>222</integer>
 		<key>j</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>public.kern2.alpha</key>
-		<real>39.4285714286</real>
+		<integer>-22</integer>
 		<key>public.kern2.bhk_LC</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>public.kern2.comma</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-90.3571428571</real>
+		<integer>51</integer>
 		<key>public.kern2.gamma</key>
-		<real>-197.1428571429</real>
+		<integer>111</integer>
 		<key>public.kern2.i_LC</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>public.kern2.minute</key>
-		<real>-272.7142857143</real>
+		<integer>154</integer>
 		<key>public.kern2.parens</key>
-		<real>-262.8571428571</real>
+		<integer>148</integer>
 		<key>public.kern2.t_LC</key>
-		<real>-106.7857142857</real>
+		<integer>60</integer>
 		<key>public.kern2.w_LC</key>
-		<real>-156.0714285714</real>
+		<integer>88</integer>
 	</dict>
 	<key>public.kern1.gamma</key>
 	<dict>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>asterisk</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>at</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>backslash</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.a_LC</key>
-		<real>-6.3571428571</real>
+		<integer>-17</integer>
 		<key>public.kern2.alpha</key>
-		<real>-5.6428571429</real>
+		<integer>-15</integer>
 		<key>public.kern2.comma</key>
-		<real>-42.2857142857</real>
+		<integer>-116</integer>
 		<key>public.kern2.emdash</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-21.3571428571</real>
+		<integer>12</integer>
 		<key>public.kern2.minute</key>
-		<real>-67.5714285714</real>
+		<integer>14</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-6.3571428571</real>
+		<integer>-17</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-86</integer>
+		<integer>-44</integer>
 	</dict>
 	<key>public.kern1.hmn_LC</key>
 	<dict>
 		<key>asterisk</key>
-		<real>16.4285714286</real>
+		<integer>-9</integer>
 		<key>backslash</key>
-		<integer>230</integer>
+		<integer>-130</integer>
 		<key>public.kern2.minute</key>
-		<real>88.7142857143</real>
+		<integer>-50</integer>
 	</dict>
 	<key>public.kern1.k_LC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>asterisk</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.alpha</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.colon</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.comma</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 		<key>public.kern2.emdash</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>slash</key>
-		<real>-197.1428571429</real>
+		<integer>111</integer>
 	</dict>
 	<key>public.kern1.minute</key>
 	<dict>
 		<key>Eth</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>V</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>eth</key>
-		<real>65.7142857143</real>
+		<integer>-39</integer>
 		<key>lslash</key>
-		<real>49.2857142857</real>
+		<integer>0</integer>
 		<key>public.kern2.A_UC</key>
 		<real>-85.7142857143</real>
 		<key>public.kern2.T_UC</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.W_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.a_LC</key>
-		<real>-21.8571428571</real>
+		<integer>-57</integer>
 		<key>public.kern2.alpha</key>
-		<real>-27.0714285714</real>
+		<integer>-69</integer>
 		<key>public.kern2.cyr_A_UC</key>
-		<integer>-92</integer>
+		<integer>-86</integer>
 		<key>public.kern2.cyr_T_UC</key>
-		<integer>55</integer>
+		<integer>56</integer>
 		<key>public.kern2.cyr_Y_UC</key>
 		<integer>46</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-47</integer>
+		<integer>-57</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-55</integer>
+		<integer>-69</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>56</integer>
+		<integer>59</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
-		<integer>-19</integer>
+		<integer>-20</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-52</integer>
+		<integer>-36</integer>
 		<key>public.kern2.cyr_s_LC</key>
-		<integer>-28</integer>
+		<integer>-30</integer>
 		<key>public.kern2.cyr_x</key>
-		<integer>28</integer>
+		<integer>29</integer>
 		<key>public.kern2.eta</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-82.1428571429</real>
+		<integer>49</integer>
 		<key>public.kern2.gamma</key>
-		<real>-98.5714285714</real>
+		<integer>59</integer>
 		<key>public.kern2.minute</key>
-		<real>-47.2142857143</real>
+		<integer>-46</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>32.8571428571</real>
+		<integer>-20</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-36</integer>
 		<key>public.kern2.s_LC</key>
 		<real>-117.7142857143</real>
 		<key>public.kern2.t_LC</key>
-		<real>-82.1428571429</real>
+		<integer>49</integer>
 		<key>public.kern2.w_LC</key>
-		<real>-98.5714285714</real>
+		<integer>59</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-49.2857142857</real>
+		<integer>29</integer>
 		<key>x</key>
-		<real>-49.2857142857</real>
+		<integer>29</integer>
 	</dict>
 	<key>public.kern1.o_LC</key>
 	<dict>
 		<key>asterisk</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>backslash</key>
-		<real>197.1428571429</real>
+		<integer>-111</integer>
 		<key>public.kern2.colon</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.comma</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.emdash</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.gamma</key>
-		<real>-6.3571428571</real>
+		<integer>-17</integer>
 		<key>public.kern2.minute</key>
 		<integer>-192</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-34</integer>
+		<integer>-17</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 		<key>public.kern2.z_LC</key>
-		<real>-7.7142857143</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>x</key>
-		<real>34.5</real>
+		<integer>-19</integer>
 	</dict>
 	<key>public.kern1.parens</key>
 	<dict>
 		<key>V</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>j</key>
-		<real>-295.7142857143</real>
+		<integer>167</integer>
 		<key>public.kern2.J_UC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.U_UC</key>
-		<real>29.5714285714</real>
+		<integer>-17</integer>
 		<key>public.kern2.W_UC</key>
-		<real>-29.5714285714</real>
+		<integer>17</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-36.1428571429</real>
+		<integer>20</integer>
 		<key>public.kern2.gamma</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 	</dict>
 	<key>public.kern1.r_LC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>82.1428571429</real>
+		<integer>-46</integer>
 		<key>asterisk</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>at</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>public.kern2.a_LC</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>public.kern2.alpha</key>
-		<real>-8.7857142857</real>
+		<integer>-22</integer>
 		<key>public.kern2.comma</key>
-		<real>-54.9285714286</real>
+		<integer>-141</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.gamma</key>
-		<real>8.4285714286</real>
+		<integer>21</integer>
 		<key>public.kern2.minute</key>
-		<real>-74.4285714286</real>
+		<integer>15</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>public.kern2.t_LC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.w_LC</key>
-		<real>-27.9285714286</real>
+		<integer>16</integer>
 		<key>slash</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 	</dict>
 	<key>public.kern1.s_LC</key>
 	<dict>
 		<key>asterisk</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>backslash</key>
-		<real>213.5714285714</real>
+		<integer>-120</integer>
 		<key>public.kern2.minute</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 	</dict>
 	<key>public.kern1.t_LC</key>
 	<dict>
 		<key>asterisk</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 		<key>public.kern2.comma</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.minute</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 	</dict>
 	<key>public.kern1.u_LC</key>
 	<dict>
 		<key>backslash</key>
-		<real>164.2857142857</real>
+		<integer>-64</integer>
 		<key>public.kern2.T_UC</key>
-		<real>221.7857142857</real>
+		<integer>-105</integer>
 	</dict>
 	<key>public.kern1.uni0409</key>
 	<dict>
 		<key>public.kern2.Chi</key>
-		<integer>-34</integer>
+		<integer>-17</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>-558</integer>
+		<integer>-284</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>-173</integer>
+		<integer>-88</integer>
 		<key>public.kern2.V_UC</key>
-		<integer>-117</integer>
+		<integer>-59</integer>
 		<key>public.kern2.minute</key>
-		<integer>-133</integer>
+		<integer>-68</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 		<key>public.kern2.uni040E</key>
-		<integer>-43</integer>
+		<integer>-22</integer>
 		<key>public.kern2.uni0427</key>
-		<integer>-52</integer>
+		<integer>-27</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-115</integer>
+		<integer>-58</integer>
 	</dict>
 	<key>public.kern1.uni040E</key>
 	<dict>
 		<key>public.kern2.A_UC</key>
-		<integer>-190</integer>
+		<integer>-97</integer>
 		<key>public.kern2.C_UC</key>
-		<integer>-48</integer>
+		<integer>-24</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.Upsilon</key>
-		<integer>38</integer>
+		<integer>19</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>-232</integer>
+		<integer>-118</integer>
 		<key>public.kern2.alpha</key>
-		<integer>-140</integer>
+		<integer>-71</integer>
 		<key>public.kern2.comma</key>
-		<integer>-842</integer>
+		<integer>-428</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-248</integer>
+		<integer>-126</integer>
 		<key>public.kern2.eta</key>
-		<integer>-214</integer>
+		<integer>-108</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-140</integer>
+		<integer>-71</integer>
 		<key>public.kern2.s_LC</key>
-		<integer>-96</integer>
+		<integer>-49</integer>
 		<key>public.kern2.uni0409</key>
-		<integer>-113</integer>
+		<integer>-57</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-144</integer>
+		<integer>-73</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-48</integer>
+		<integer>-24</integer>
 	</dict>
 	<key>public.kern1.uni0433</key>
 	<dict>
 		<key>public.kern2.alpha</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.uni043B</key>
-		<integer>-83</integer>
+		<integer>-42</integer>
 	</dict>
 	<key>public.kern1.uni044A</key>
 	<dict>
 		<key>public.kern2.gamma</key>
-		<integer>-73</integer>
+		<integer>-37</integer>
 		<key>public.kern2.minute</key>
-		<integer>-282</integer>
+		<integer>-143</integer>
 		<key>public.kern2.uni0447</key>
-		<integer>-81</integer>
+		<integer>-41</integer>
 		<key>public.kern2.x_LC</key>
-		<integer>-23</integer>
+		<integer>-12</integer>
 	</dict>
 	<key>public.kern1.w_LC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>asterisk</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 		<key>public.kern2.comma</key>
-		<real>203.7142857143</real>
+		<integer>-115</integer>
 		<key>public.kern2.emdash</key>
-		<real>-32.8571428571</real>
+		<integer>18</integer>
 		<key>public.kern2.minute</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 	</dict>
 	<key>public.kern1.x_LC</key>
 	<dict>
 		<key>public.kern2.alpha</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 		<key>public.kern2.o_LC</key>
-		<integer>-42</integer>
+		<integer>-21</integer>
 	</dict>
 	<key>public.kern1.z_LC</key>
 	<dict>
 		<key>ampersand</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>backslash</key>
-		<real>65.7142857143</real>
+		<integer>-25</integer>
 		<key>public.kern2.alpha</key>
-		<real>-7.7142857143</real>
+		<integer>-19</integer>
 		<key>public.kern2.o_LC</key>
-		<real>-7.7142857143</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<real>-98.5714285714</real>
+		<integer>56</integer>
 	</dict>
 	<key>q</key>
 	<dict>
 		<key>backslash</key>
-		<real>164.2857142857</real>
+		<integer>-64</integer>
 		<key>j</key>
-		<real>-131.4285714286</real>
+		<integer>74</integer>
 	</dict>
 	<key>question</key>
 	<dict>
@@ -4407,7 +4407,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>68</integer>
 		<key>yi_yi</key>
@@ -4418,7 +4418,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>77</integer>
 		<key>yi_yi</key>
@@ -4429,7 +4429,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -4440,7 +4440,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>77</integer>
 		<key>yi_yi</key>
@@ -4451,75 +4451,75 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>h</key>
-		<real>14.4285714286</real>
+		<integer>37</integer>
 		<key>k</key>
-		<real>14.4285714286</real>
+		<integer>37</integer>
 		<key>l</key>
-		<real>14.4285714286</real>
+		<integer>37</integer>
 		<key>lj</key>
-		<real>14.4285714286</real>
+		<integer>37</integer>
 		<key>o</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>oacute</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>obreve</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflex</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflexacute</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflexdotbelow</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflexgrave</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflexhookabove</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ocircumflextilde</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>odblgrave</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>odieresis</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>odieresismacron</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>odotaccentmacron</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>odotbelow</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ograve</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ohookabove</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ohorntilde</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>ohungarumlaut</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>oinvertedbreve</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>omacron</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>oogonek</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>otilde</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>otildemacron</key>
-		<real>-57.7142857143</real>
+		<integer>-147</integer>
 		<key>public.kern2.s_LC</key>
-		<integer>17</integer>
+		<integer>-104</integer>
 		<key>s</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>sacute</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>scaron</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>scedilla</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>scircumflex</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>scommaaccent</key>
-		<integer>-50</integer>
+		<integer>-128</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>0</integer>
 		<key>yi_yi</key>
@@ -4530,7 +4530,7 @@
 		<key>Yi</key>
 		<integer>0</integer>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 		<key>yi</key>
 		<integer>58</integer>
 		<key>yi_yi</key>
@@ -4539,291 +4539,291 @@
 	<key>r</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>racute</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>rcaron</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>rcommaaccent</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>rdblgrave</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>rinvertedbreve</key>
 	<dict>
 		<key>f</key>
-		<real>-18.2857142857</real>
+		<integer>14</integer>
 		<key>t</key>
-		<real>21.8571428571</real>
+		<integer>57</integer>
 		<key>w</key>
-		<real>8.0714285714</real>
+		<integer>20</integer>
 	</dict>
 	<key>schwa</key>
 	<dict>
 		<key>apostrophemod</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>minute</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>public.kern2.minute</key>
-		<integer>-261</integer>
+		<integer>-13</integer>
 		<key>quotedbl</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>quotedblleft</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>quotedblright</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>quoteleft</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>quoteright</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>quotesingle</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>second</key>
-		<integer>-6</integer>
+		<integer>-16</integer>
 		<key>v</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>y</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>yacute</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ycircumflex</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ydieresis</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ydotbelow</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ygrave</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>yhookabove</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ymacron</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 		<key>ytilde</key>
-		<real>-2.3571428571</real>
+		<integer>-12</integer>
 	</dict>
 	<key>second</key>
 	<dict>
 		<key>w</key>
-		<real>-75.5714285714</real>
+		<integer>10</integer>
 	</dict>
 	<key>slash</key>
 	<dict>
 		<key>Eth</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>V</key>
-		<real>-246.4285714286</real>
+		<integer>139</integer>
 		<key>X</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 		<key>eth</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.A_UC</key>
-		<real>98.5714285714</real>
+		<integer>-56</integer>
 		<key>public.kern2.J_UC</key>
-		<integer>115</integer>
+		<integer>-65</integer>
 		<key>public.kern2.S_UC</key>
-		<real>-16.4285714286</real>
+		<integer>9</integer>
 		<key>public.kern2.T_UC</key>
-		<integer>-230</integer>
+		<integer>130</integer>
 		<key>public.kern2.U_UC</key>
-		<real>-65.7142857143</real>
+		<integer>37</integer>
 		<key>public.kern2.W_UC</key>
-		<real>-164.2857142857</real>
+		<integer>93</integer>
 		<key>public.kern2.Y_UC</key>
-		<real>-246.4285714286</real>
+		<integer>139</integer>
 		<key>public.kern2.Z_UC</key>
-		<real>-147.8571428571</real>
+		<integer>83</integer>
 		<key>public.kern2.a_LC</key>
-		<integer>230</integer>
+		<integer>-130</integer>
 		<key>public.kern2.alpha</key>
-		<real>213.5714285714</real>
+		<integer>-121</integer>
 		<key>public.kern2.f_LC</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.gamma</key>
-		<real>-32.8571428571</real>
+		<integer>19</integer>
 		<key>public.kern2.mnpr_LC</key>
-		<real>180.7142857143</real>
+		<integer>-82</integer>
 		<key>public.kern2.o_LC</key>
-		<real>213.5714285714</real>
+		<integer>-121</integer>
 		<key>public.kern2.s_LC</key>
-		<real>197.1428571429</real>
+		<integer>-112</integer>
 		<key>public.kern2.t_LC</key>
-		<real>-82.1428571429</real>
+		<integer>46</integer>
 		<key>public.kern2.u_LC</key>
-		<real>180.7142857143</real>
+		<integer>-86</integer>
 		<key>public.kern2.z_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<integer>-100</integer>
+		<integer>-257</integer>
 		<key>x</key>
-		<real>16.4285714286</real>
+		<integer>0</integer>
 	</dict>
 	<key>space</key>
 	<dict>
 		<key>T</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>Tcaron</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>Tcedilla</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>Tcommaaccent</key>
-		<real>-17.2857142857</real>
+		<integer>-45</integer>
 		<key>public.kern2.T_UC</key>
-		<real>65.7142857143</real>
+		<integer>-37</integer>
 	</dict>
 	<key>t</key>
 	<dict>
 		<key>o</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>oacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>obreve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflex</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflexacute</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflexdotbelow</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflexgrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflexhookabove</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ocircumflextilde</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>odblgrave</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>odieresis</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>odieresismacron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>odotaccentmacron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>odotbelow</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ograve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohookabove</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohorntilde</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>ohungarumlaut</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>oinvertedbreve</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>omacron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>oogonek</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>otilde</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 		<key>otildemacron</key>
-		<real>-9.1428571429</real>
+		<integer>-23</integer>
 	</dict>
 	<key>v</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>w</key>
 	<dict>
 		<key>comma</key>
-		<real>-55.2857142857</real>
+		<integer>-142</integer>
 		<key>ellipsis</key>
-		<real>-55.2857142857</real>
+		<integer>-142</integer>
 		<key>period</key>
-		<real>-55.2857142857</real>
+		<integer>-142</integer>
 		<key>quotedblbase</key>
-		<real>-55.2857142857</real>
+		<integer>-142</integer>
 		<key>quotesinglbase</key>
-		<real>-55.2857142857</real>
+		<integer>-142</integer>
 	</dict>
 	<key>x</key>
 	<dict>
 		<key>ampersand</key>
-		<real>32.8571428571</real>
+		<integer>-18</integer>
 		<key>asterisk</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>backslash</key>
-		<real>16.4285714286</real>
+		<integer>0</integer>
 		<key>public.kern2.alpha</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>public.kern2.comma</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.emdash</key>
-		<real>49.2857142857</real>
+		<integer>-28</integer>
 		<key>public.kern2.minute</key>
-		<real>-49.2857142857</real>
+		<integer>28</integer>
 		<key>public.kern2.o_LC</key>
-		<real>32.8571428571</real>
+		<integer>-19</integer>
 		<key>slash</key>
-		<real>-164.2857142857</real>
+		<integer>92</integer>
 	</dict>
 	<key>y</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>yacute</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>ycircumflex</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>ydieresis</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>ydotbelow</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>ygrave</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>yhookabove</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>yi</key>
 	<dict>
@@ -5030,12 +5030,12 @@
 	<key>ymacron</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 	<key>ytilde</key>
 	<dict>
 		<key>f</key>
-		<real>5.6428571429</real>
+		<integer>15</integer>
 	</dict>
 </dict>
 </plist>

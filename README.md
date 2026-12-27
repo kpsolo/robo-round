@@ -2,7 +2,9 @@
 
 Font sources, edited with [Runebender](https://runebender.org/) and built with [fontc](https://github.com/googlefonts/fontc).
 
-Notes on Ukrainian, regional Cyrillic forms and font building are in [doc](doc/README.md).
+Rules and a map for anyone working here, people and AI agents: [AGENTS.md](AGENTS.md).
+Notes on Ukrainian, regional Cyrillic forms and font building, plus the decision log and fix log, are in [doc](doc/README.md).
+What each script does: [doc/9-repo-and-scripts.md](doc/9-repo-and-scripts.md).
 
 ## Setup
 
@@ -25,7 +27,8 @@ Varela Round is a visual reference only; none of its outlines or data are used.
   `739e06dc46ebb14cddd88b9768a6c1504d4677f6` (the commit Google Fonts builds from):
   the 85 masters named in `sources/RobotoFlex.designspace`, plus `1A-drawings/features`.
   Added so far: kerning around ї, `top` anchors on Cyrillic vowels,
-  a `ccmp` rule for stressed і, a joined `її` with its inner dots merged (stylistic set `ss01` gives four), and kerning for Cyrillic letters. One outline change: rounder dots on ї and Ї in heavy masters.
+  a `ccmp` rule for stressed і, a joined `її` with its inner dots merged (stylistic set `ss01` gives four), kerning for Cyrillic letters, and repaired Latin and Greek kerning outside Regular. One outline change: rounder dots on ї and Ї in heavy masters.
+  The full list is in the [fix log](doc/8-fix-log.md).
 - License: SIL Open Font License 1.1, see `round-sans/OFL.txt`.
 - Axes: `wght` 100-1000, `wdth` 25-151, `opsz` 8-144, `slnt` -10-0, `GRAD` -200-150, and
   the fine-tuning axes `XOPQ`, `YOPQ`, `XTRA`, `YTUC`, `YTLC`, `YTAS`, `YTDE`, `YTFI`.
@@ -38,12 +41,20 @@ Varela Round is a visual reference only; none of its outlines or data are used.
 
 The masters in `sources` stay sharp; edit those. `tools/round_axis.py` writes a build copy
 in `build/round` with a rounded drawing for every master, so never edit files in `build`.
-Outer corners are rounded and stroke ends become semicircles; inner corners stay sharp.
+Outer corners are rounded and stroke ends become semicircles; inner corners stay sharp. In the round version dots become
+true ovals of the same size, and the upper arms of К, Ж and Latin K get about the thickness of the lower legs (`ARM`).
 The largest corner radius is set by `RADIUS` at the top of the script.
 
 ### Build
 
-Quick test with a few characters (well under a minute):
+One command builds the font and runs every check (2 to 4 minutes). `--quick` is for kerning or feature
+changes, `--preview "TEXT"` builds a few characters, `--check` only runs the checks:
+
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\build.py
+```
+
+The single steps, if you need them. Quick test with a few characters (well under a minute):
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 tools\round_axis.py round-sans\sources\RoundSans.designspace build\proto --text "Hnae"
@@ -61,10 +72,10 @@ Whole font (about nine minutes the first time, about two after that):
 .venv\Scripts\fontc.exe build\round\Round.designspace -o build\RoundSans-ROND.ttf -b build\roundwork
 ```
 
-Check: `ROND` 0 must equal the official Roboto Flex (except ї and Ї), and rounding must never add ink.
+Check: `ROND` 0 must equal the official Roboto Flex (except ї and Ї), and rounding should not add ink, apart from the dots and the arms of К and Ж.
 
 ```powershell
-.venv\Scripts\python.exe -X utf8 tools\check_round.py build\RoundSans-ROND.ttf PATH\TO\RobotoFlex.ttf
+.venv\Scripts\python.exe -X utf8 tools\check_round.py build\RoundSans-ROND.ttf round-sans\reference\RobotoFlex.ttf
 ```
 
 Rename the font or change its version, then rebuild:
@@ -84,6 +95,16 @@ of a vowel, then rebuild. The check needs only the built font:
 .venv\Scripts\python.exe -X utf8 tools\check_ukrainian.py build\RoundSans-ROND.ttf
 ```
 
+Latin and Greek kerning: `tools/latin_kerning.py` fills the gaps that Roboto Flex has outside Regular. Run it before the
+Cyrillic script. The check compares with an older build:
+
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\latin_kerning.py round-sans\sources\RoundSans.designspace
+```
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\check_latin.py build\RoundSans-ROND.ttf round-sans\reference\RoundSans-before-latin-kerning.ttf
+```
+
 Cyrillic kerning: `tools/cyrillic_kerning.py` copies it from the matching Latin letters in the sharp
 masters. Run it again after changing Latin kerning, then rebuild. The check needs only the built font:
 
@@ -93,6 +114,9 @@ masters. Run it again after changing Latin kerning, then rebuild. The check need
 ```powershell
 .venv\Scripts\python.exe -X utf8 tools\check_cyrillic.py build\RoundSans-ROND.ttf
 ```
+
+For Claude Code there is a skill with the working method for letter fixes: `.claude/skills/fix-font-letters/`.
+Its script `scripts/compare.py` draws before-and-after pictures of any text at any axis settings.
 
 fontc prints thousands of `not a valid group name` kerning warnings. They come from the
 upstream data; the result was compared with the official Roboto Flex and matched.

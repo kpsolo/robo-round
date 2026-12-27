@@ -2,3 +2,4 @@
 build/
 exports/
 __pycache__/
+.claude/worktrees/

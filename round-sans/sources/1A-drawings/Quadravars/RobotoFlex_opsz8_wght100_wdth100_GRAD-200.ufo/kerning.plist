@@ -284,6 +284,17 @@
 		<key>w</key>
 		<integer>-33</integer>
 	</dict>
+	<key>B</key>
+	<dict>
+		<key>V</key>
+		<integer>-24</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-27</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-55</integer>
+		<key>public.kern2.emdash</key>
+		<integer>20</integer>
+	</dict>
 	<key>Be</key>
 	<dict>
 		<key>yi</key>
@@ -678,8 +689,14 @@
 		<integer>-34</integer>
 		<key>aringacute</key>
 		<integer>-34</integer>
+		<key>asterisk</key>
+		<integer>20</integer>
+		<key>at</key>
+		<integer>-20</integer>
 		<key>atilde</key>
 		<integer>-34</integer>
+		<key>backslash</key>
+		<integer>110</integer>
 		<key>c</key>
 		<integer>-21</integer>
 		<key>cacute</key>
@@ -814,6 +831,26 @@
 		<integer>-21</integer>
 		<key>period</key>
 		<integer>-234</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-170</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-264</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>20</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-21</integer>
+		<key>public.kern2.colon</key>
+		<integer>-40</integer>
+		<key>public.kern2.comma</key>
+		<integer>-234</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-24</integer>
+		<key>public.kern2.minute</key>
+		<integer>60</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-26</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-22</integer>
 		<key>q</key>
 		<integer>-21</integer>
 		<key>quotedblbase</key>
@@ -822,6 +859,8 @@
 		<integer>-234</integer>
 		<key>r</key>
 		<integer>-26</integer>
+		<key>slash</key>
+		<integer>-50</integer>
 		<key>u</key>
 		<integer>-22</integer>
 		<key>uacute</key>
@@ -993,6 +1032,19 @@
 		<key>w</key>
 		<integer>-92</integer>
 	</dict>
+	<key>Lslash</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>-100</integer>
+		<key>backslash</key>
+		<integer>-110</integer>
+		<key>public.kern2.minute</key>
+		<integer>-80</integer>
+		<key>slash</key>
+		<integer>90</integer>
+	</dict>
 	<key>O</key>
 	<dict>
 		<key>AE</key>
@@ -1114,6 +1166,42 @@
 	<dict>
 		<key>AE</key>
 		<integer>-97</integer>
+		<key>X</key>
+		<integer>-31</integer>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>50</integer>
+		<key>at</key>
+		<integer>-20</integer>
+		<key>backslash</key>
+		<integer>60</integer>
+		<key>public.kern2.AE_UC</key>
+		<integer>-97</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-113</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-170</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>-26</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-11</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-13</integer>
+		<key>public.kern2.comma</key>
+		<integer>-274</integer>
+		<key>public.kern2.emdash</key>
+		<integer>20</integer>
+		<key>public.kern2.gamma</key>
+		<integer>15</integer>
+		<key>public.kern2.minute</key>
+		<integer>60</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-13</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>14</integer>
+		<key>slash</key>
+		<integer>-70</integer>
 		<key>t</key>
 		<integer>14</integer>
 	</dict>
@@ -1162,6 +1250,14 @@
 		<integer>-35</integer>
 		<key>Ytilde</key>
 		<integer>-35</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-43</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.comma</key>
+		<integer>-50</integer>
+		<key>public.kern2.emdash</key>
+		<integer>30</integer>
 	</dict>
 	<key>R</key>
 	<dict>
@@ -1315,6 +1411,17 @@
 		<key>yi_yi</key>
 		<integer>0</integer>
 	</dict>
+	<key>Thorn</key>
+	<dict>
+		<key>asterisk</key>
+		<integer>40</integer>
+		<key>at</key>
+		<integer>30</integer>
+		<key>public.kern2.comma</key>
+		<integer>-110</integer>
+		<key>public.kern2.emdash</key>
+		<integer>70</integer>
+	</dict>
 	<key>Tse</key>
 	<dict>
 		<key>yi</key>
@@ -1333,14 +1440,54 @@
 	</dict>
 	<key>V</key>
 	<dict>
+		<key>ampersand</key>
+		<integer>-50</integer>
+		<key>asterisk</key>
+		<integer>20</integer>
+		<key>at</key>
+		<integer>-90</integer>
+		<key>backslash</key>
+		<integer>150</integer>
 		<key>braceright</key>
 		<integer>19</integer>
 		<key>bracketright</key>
 		<integer>17</integer>
 		<key>parenright</key>
 		<integer>20</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-75</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-13</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-75</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-46</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-44</integer>
+		<key>public.kern2.colon</key>
+		<integer>-50</integer>
+		<key>public.kern2.comma</key>
+		<integer>-200</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-37</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-11</integer>
+		<key>public.kern2.minute</key>
+		<integer>60</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-30</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-46</integer>
+		<key>public.kern2.parens</key>
+		<integer>19</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-28</integer>
 		<key>r</key>
 		<integer>-30</integer>
+		<key>slash</key>
+		<integer>-90</integer>
 	</dict>
 	<key>Ve</key>
 	<dict>
@@ -1403,6 +1550,31 @@
 		<integer>15</integer>
 		<key>r</key>
 		<integer>-21</integer>
+	</dict>
+	<key>X</key>
+	<dict>
+		<key>V</key>
+		<integer>14</integer>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>asterisk</key>
+		<integer>-30</integer>
+		<key>backslash</key>
+		<integer>100</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-25</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-26</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-50</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-31</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-21</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-21</integer>
+		<key>slash</key>
+		<integer>90</integer>
 	</dict>
 	<key>Y</key>
 	<dict>
@@ -1731,6 +1903,37 @@
 		<key>yi_yi</key>
 		<integer>0</integer>
 	</dict>
+	<key>ampersand</key>
+	<dict>
+		<key>Eth</key>
+		<integer>40</integer>
+		<key>Lslash</key>
+		<integer>40</integer>
+		<key>V</key>
+		<integer>-90</integer>
+		<key>X</key>
+		<integer>20</integer>
+		<key>lslash</key>
+		<integer>40</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>50</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>50</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-130</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-80</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-150</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>-20</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-30</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-30</integer>
+	</dict>
 	<key>apostrophemod</key>
 	<dict>
 		<key>Yi</key>
@@ -1741,6 +1944,93 @@
 		<integer>0</integer>
 		<key>yi_yi</key>
 		<integer>0</integer>
+	</dict>
+	<key>asterisk</key>
+	<dict>
+		<key>V</key>
+		<integer>20</integer>
+		<key>X</key>
+		<integer>-30</integer>
+		<key>eth</key>
+		<integer>-30</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-100</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-100</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-30</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-20</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>60</integer>
+		<key>public.kern2.gamma</key>
+		<integer>80</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
+		<key>public.kern2.s_LC</key>
+		<integer>-10</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>70</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>60</integer>
+		<key>public.kern2.z_LC</key>
+		<integer>30</integer>
+		<key>x</key>
+		<integer>30</integer>
+	</dict>
+	<key>at</key>
+	<dict>
+		<key>Eth</key>
+		<integer>30</integer>
+		<key>Lslash</key>
+		<integer>20</integer>
+		<key>V</key>
+		<integer>-50</integer>
+		<key>X</key>
+		<integer>-50</integer>
+		<key>lslash</key>
+		<integer>20</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-70</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-110</integer>
+	</dict>
+	<key>backslash</key>
+	<dict>
+		<key>V</key>
+		<integer>-90</integer>
+		<key>X</key>
+		<integer>90</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>120</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-40</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>70</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-130</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>-30</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-110</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>80</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
+		<key>public.kern2.z_LC</key>
+		<integer>90</integer>
+		<key>thorn</key>
+		<integer>60</integer>
+		<key>x</key>
+		<integer>100</integer>
 	</dict>
 	<key>be</key>
 	<dict>
@@ -1907,6 +2197,13 @@
 		<key>quoteright</key>
 		<integer>-80</integer>
 	</dict>
+	<key>eth</key>
+	<dict>
+		<key>public.kern2.comma</key>
+		<integer>-30</integer>
+		<key>public.kern2.emdash</key>
+		<integer>50</integer>
+	</dict>
 	<key>etilde</key>
 	<dict>
 		<key>quoteright</key>
@@ -2030,6 +2327,11 @@
 		<key>second</key>
 		<integer>16</integer>
 	</dict>
+	<key>g</key>
+	<dict>
+		<key>backslash</key>
+		<integer>-90</integer>
+	</dict>
 	<key>gheup</key>
 	<dict>
 		<key>yi</key>
@@ -2147,6 +2449,17 @@
 		<integer>-20</integer>
 		<key>q</key>
 		<integer>-20</integer>
+	</dict>
+	<key>lslash</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>asterisk</key>
+		<integer>10</integer>
+		<key>at</key>
+		<integer>-20</integer>
+		<key>public.kern2.minute</key>
+		<integer>40</integer>
 	</dict>
 	<key>m</key>
 	<dict>
@@ -2367,10 +2680,22 @@
 	</dict>
 	<key>public.kern1.A_UC</key>
 	<dict>
+		<key>V</key>
+		<integer>-87</integer>
+		<key>asterisk</key>
+		<integer>-100</integer>
+		<key>at</key>
+		<integer>60</integer>
+		<key>backslash</key>
+		<integer>-60</integer>
 		<key>public.kern2.C.smcp</key>
+		<integer>-11</integer>
+		<key>public.kern2.CG_UC</key>
 		<integer>-11</integer>
 		<key>public.kern2.C_UC</key>
 		<integer>-11</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>90</integer>
 		<key>public.kern2.T.smcp</key>
 		<integer>-57</integer>
 		<key>public.kern2.T_UC</key>
@@ -2389,12 +2714,20 @@
 		<integer>-35</integer>
 		<key>public.kern2.W_UC</key>
 		<integer>-69</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-94</integer>
+		<key>public.kern2.colon</key>
+		<integer>20</integer>
+		<key>public.kern2.comma</key>
+		<integer>50</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-50</integer>
 		<key>public.kern2.minute</key>
 		<integer>-120</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-12</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>-17</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-11</integer>
 		<key>public.kern2.uni0409</key>
@@ -2405,8 +2738,14 @@
 		<integer>18</integer>
 		<key>public.kern2.uni0447</key>
 		<integer>-113</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-33</integer>
 		<key>public.kern2.z_LC</key>
 		<integer>12</integer>
+		<key>question</key>
+		<integer>-61</integer>
+		<key>slash</key>
+		<integer>120</integer>
 	</dict>
 	<key>public.kern1.B_UC</key>
 	<dict>
@@ -2421,8 +2760,24 @@
 	</dict>
 	<key>public.kern1.C_UC</key>
 	<dict>
+		<key>V</key>
+		<integer>-10</integer>
+		<key>asterisk</key>
+		<integer>20</integer>
+		<key>backslash</key>
+		<integer>40</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>20</integer>
 		<key>public.kern2.T_UC</key>
 		<integer>-29</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-10</integer>
+		<key>public.kern2.emdash</key>
+		<integer>30</integer>
+		<key>public.kern2.minute</key>
+		<integer>40</integer>
+		<key>public.kern2.parens</key>
+		<integer>-17</integer>
 	</dict>
 	<key>public.kern1.Chi</key>
 	<dict>
@@ -2460,8 +2815,14 @@
 	</dict>
 	<key>public.kern1.D_UC</key>
 	<dict>
+		<key>V</key>
+		<integer>-22</integer>
+		<key>X</key>
+		<integer>-22</integer>
 		<key>public.kern2.A.smcp</key>
 		<integer>-19</integer>
+		<key>public.kern2.AE_UC</key>
+		<integer>-33</integer>
 		<key>public.kern2.A_UC</key>
 		<integer>-21</integer>
 		<key>public.kern2.Chi</key>
@@ -2474,12 +2835,20 @@
 		<integer>-43</integer>
 		<key>public.kern2.V_UC</key>
 		<integer>-22</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-75</integer>
 		<key>public.kern2.Z_UC</key>
 		<integer>-23</integer>
+		<key>public.kern2.colon</key>
+		<integer>-20</integer>
 		<key>public.kern2.comma</key>
 		<integer>-102</integer>
+		<key>public.kern2.emdash</key>
+		<integer>30</integer>
 		<key>public.kern2.uni0409</key>
 		<integer>-31</integer>
+		<key>slash</key>
+		<integer>-40</integer>
 	</dict>
 	<key>public.kern1.Dtopbar</key>
 	<dict>
@@ -2502,6 +2871,10 @@
 	</dict>
 	<key>public.kern1.E_UC</key>
 	<dict>
+		<key>at</key>
+		<integer>50</integer>
+		<key>backslash</key>
+		<integer>100</integer>
 		<key>public.kern2.T_UC</key>
 		<integer>20</integer>
 		<key>public.kern2.Upsilon.smcp</key>
@@ -2510,12 +2883,29 @@
 		<integer>-19</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-19</integer>
+		<key>public.kern2.emdash</key>
+		<integer>30</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>-18</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-26</integer>
+		<key>public.kern2.minute</key>
+		<integer>40</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-19</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-17</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-22</integer>
+		<key>slash</key>
+		<integer>80</integer>
+	</dict>
+	<key>public.kern1.G_UC</key>
+	<dict>
+		<key>public.kern2.emdash</key>
+		<integer>30</integer>
+		<key>slash</key>
+		<integer>20</integer>
 	</dict>
 	<key>public.kern1.Gamma</key>
 	<dict>
@@ -2562,6 +2952,25 @@
 		<key>public.kern2.z_LC</key>
 		<integer>-122</integer>
 	</dict>
+	<key>public.kern1.JU_UC</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>at</key>
+		<integer>-10</integer>
+		<key>backslash</key>
+		<integer>40</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-22</integer>
+		<key>public.kern2.colon</key>
+		<integer>-20</integer>
+		<key>public.kern2.comma</key>
+		<integer>-30</integer>
+		<key>public.kern2.emdash</key>
+		<integer>10</integer>
+		<key>slash</key>
+		<integer>-30</integer>
+	</dict>
 	<key>public.kern1.J_UC</key>
 	<dict>
 		<key>public.kern2.A.smcp</key>
@@ -2576,24 +2985,38 @@
 	</dict>
 	<key>public.kern1.K_UC</key>
 	<dict>
+		<key>backslash</key>
+		<integer>120</integer>
 		<key>public.kern2.C.smcp</key>
 		<integer>-25</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-31</integer>
 		<key>public.kern2.C_UC</key>
 		<integer>-31</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-26</integer>
+		<key>public.kern2.comma</key>
+		<integer>80</integer>
 		<key>public.kern2.emdash</key>
 		<integer>-64</integer>
 		<key>public.kern2.eta</key>
 		<integer>-23</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-40</integer>
+		<key>public.kern2.minute</key>
+		<integer>50</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-23</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-27</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-23</integer>
 		<key>public.kern2.uni0447</key>
 		<integer>-93</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-63</integer>
+		<key>slash</key>
+		<integer>140</integer>
 	</dict>
 	<key>public.kern1.L.smcp</key>
 	<dict>
@@ -2610,12 +3033,24 @@
 	</dict>
 	<key>public.kern1.L_UC</key>
 	<dict>
+		<key>V</key>
+		<integer>-135</integer>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>-120</integer>
+		<key>at</key>
+		<integer>30</integer>
+		<key>backslash</key>
+		<integer>-100</integer>
 		<key>public.kern2.A.smcp</key>
 		<integer>19</integer>
 		<key>public.kern2.A_UC</key>
 		<integer>19</integer>
 		<key>public.kern2.C.smcp</key>
 		<integer>-14</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-65</integer>
 		<key>public.kern2.C_UC</key>
 		<integer>-65</integer>
 		<key>public.kern2.T.smcp</key>
@@ -2636,12 +3071,31 @@
 		<integer>-111</integer>
 		<key>public.kern2.W_UC</key>
 		<integer>-143</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-189</integer>
+		<key>public.kern2.comma</key>
+		<integer>40</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-133</integer>
 		<key>public.kern2.minute</key>
 		<integer>-336</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-44</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-92</integer>
+		<key>slash</key>
+		<integer>70</integer>
+	</dict>
+	<key>public.kern1.LeftStraight_UC</key>
+	<dict>
+		<key>X</key>
+		<integer>17</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>18</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-29</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-28</integer>
 	</dict>
 	<key>public.kern1.P_UC</key>
 	<dict>
@@ -2670,6 +3124,28 @@
 		<key>public.kern2.uni043B</key>
 		<integer>-39</integer>
 	</dict>
+	<key>public.kern1.R_UC</key>
+	<dict>
+		<key>V</key>
+		<integer>-19</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-80</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-48</integer>
+		<key>public.kern2.comma</key>
+		<integer>60</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-30</integer>
+		<key>slash</key>
+		<integer>80</integer>
+	</dict>
+	<key>public.kern1.S_UC</key>
+	<dict>
+		<key>backslash</key>
+		<integer>20</integer>
+		<key>public.kern2.emdash</key>
+		<integer>10</integer>
+	</dict>
 	<key>public.kern1.T.smcp</key>
 	<dict>
 		<key>public.kern2.Upsilon.smcp</key>
@@ -2677,12 +3153,24 @@
 	</dict>
 	<key>public.kern1.T_UC</key>
 	<dict>
+		<key>V</key>
+		<integer>16</integer>
+		<key>ampersand</key>
+		<integer>-60</integer>
+		<key>at</key>
+		<integer>-70</integer>
+		<key>backslash</key>
+		<integer>160</integer>
 		<key>public.kern2.A.smcp</key>
 		<integer>-81</integer>
+		<key>public.kern2.AE_UC</key>
+		<integer>-179</integer>
 		<key>public.kern2.A_UC</key>
 		<integer>-79</integer>
 		<key>public.kern2.C.smcp</key>
 		<integer>-71</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-28</integer>
 		<key>public.kern2.C_UC</key>
 		<integer>-28</integer>
 		<key>public.kern2.Chi.smcp</key>
@@ -2705,10 +3193,14 @@
 		<integer>-15</integer>
 		<key>public.kern2.W_UC</key>
 		<integer>15</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>16</integer>
 		<key>public.kern2.a_LC</key>
 		<integer>-113</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-99</integer>
+		<key>public.kern2.colon</key>
+		<integer>-110</integer>
 		<key>public.kern2.comma</key>
 		<integer>-218</integer>
 		<key>public.kern2.emdash</key>
@@ -2717,6 +3209,14 @@
 		<integer>-109</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-72</integer>
+		<key>public.kern2.guillemotleft</key>
+		<integer>-328</integer>
+		<key>public.kern2.guillemotright</key>
+		<integer>-216</integer>
+		<key>public.kern2.minute</key>
+		<integer>60</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-75</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-99</integer>
 		<key>public.kern2.s_LC</key>
@@ -2729,10 +3229,18 @@
 		<integer>-130</integer>
 		<key>public.kern2.uni0447</key>
 		<integer>-132</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-57</integer>
 		<key>public.kern2.x_LC</key>
 		<integer>-77</integer>
 		<key>public.kern2.z_LC</key>
 		<integer>-60</integer>
+		<key>slash</key>
+		<integer>-130</integer>
+		<key>space</key>
+		<integer>-40</integer>
+		<key>x</key>
+		<integer>-51</integer>
 	</dict>
 	<key>public.kern1.Upsilon</key>
 	<dict>
@@ -2816,6 +3324,12 @@
 	</dict>
 	<key>public.kern1.W_UC</key>
 	<dict>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>at</key>
+		<integer>-60</integer>
+		<key>backslash</key>
+		<integer>100</integer>
 		<key>public.kern2.A.smcp</key>
 		<integer>-53</integer>
 		<key>public.kern2.A_UC</key>
@@ -2828,36 +3342,137 @@
 		<integer>-33</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-31</integer>
+		<key>public.kern2.colon</key>
+		<integer>-40</integer>
 		<key>public.kern2.comma</key>
 		<integer>-123</integer>
 		<key>public.kern2.emdash</key>
 		<integer>-60</integer>
+		<key>public.kern2.minute</key>
+		<integer>40</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-21</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-31</integer>
+		<key>public.kern2.parens</key>
+		<integer>14</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-19</integer>
+		<key>slash</key>
+		<integer>-20</integer>
+	</dict>
+	<key>public.kern1.Y_UC</key>
+	<dict>
+		<key>V</key>
+		<integer>40</integer>
+		<key>X</key>
+		<integer>13</integer>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>asterisk</key>
+		<integer>-49</integer>
+		<key>at</key>
+		<integer>-140</integer>
+		<key>backslash</key>
+		<integer>150</integer>
+		<key>eth</key>
+		<integer>-90</integer>
+		<key>germandbls</key>
+		<integer>-60</integer>
+		<key>lslash</key>
+		<integer>-40</integer>
+		<key>public.kern2.AE_UC</key>
+		<integer>-96</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-94</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-75</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-156</integer>
+		<key>public.kern2.S_UC</key>
+		<integer>-16</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>17</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>17</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>18</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-63</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-145</integer>
+		<key>public.kern2.colon</key>
+		<integer>-80</integer>
+		<key>public.kern2.comma</key>
+		<integer>-211</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-90</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>-22</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-60</integer>
+		<key>public.kern2.guillemotleft</key>
+		<integer>-82</integer>
+		<key>public.kern2.guillemotright</key>
+		<integer>-51</integer>
+		<key>public.kern2.minute</key>
+		<integer>50</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-40</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-64</integer>
+		<key>public.kern2.parens</key>
+		<integer>19</integer>
+		<key>public.kern2.s_LC</key>
+		<integer>-128</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>-22</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-99</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-70</integer>
+		<key>public.kern2.z_LC</key>
+		<integer>-70</integer>
+		<key>slash</key>
+		<integer>-110</integer>
+		<key>x</key>
+		<integer>-83</integer>
 	</dict>
 	<key>public.kern1.Z_UC</key>
 	<dict>
+		<key>backslash</key>
+		<integer>80</integer>
 		<key>public.kern2.A.smcp</key>
 		<integer>13</integer>
 		<key>public.kern2.A_UC</key>
 		<integer>13</integer>
 		<key>public.kern2.C.smcp</key>
 		<integer>-20</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-26</integer>
 		<key>public.kern2.C_UC</key>
 		<integer>-26</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-21</integer>
+		<key>public.kern2.comma</key>
+		<integer>80</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-27</integer>
+		<key>public.kern2.minute</key>
+		<integer>30</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-21</integer>
 		<key>public.kern2.u_LC</key>
 		<integer>-19</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-27</integer>
+		<key>slash</key>
+		<integer>80</integer>
 	</dict>
 	<key>public.kern1.a_LC</key>
 	<dict>
+		<key>backslash</key>
+		<integer>-140</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-15</integer>
 		<key>public.kern2.minute</key>
@@ -2872,6 +3487,16 @@
 	</dict>
 	<key>public.kern1.b_LC</key>
 	<dict>
+		<key>asterisk</key>
+		<integer>-20</integer>
+		<key>backslash</key>
+		<integer>-90</integer>
+		<key>public.kern2.colon</key>
+		<integer>-20</integer>
+		<key>public.kern2.comma</key>
+		<integer>-20</integer>
+		<key>public.kern2.emdash</key>
+		<integer>40</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-11</integer>
 		<key>public.kern2.minute</key>
@@ -2882,14 +3507,83 @@
 		<integer>-15</integer>
 		<key>public.kern2.z_LC</key>
 		<integer>-15</integer>
+		<key>x</key>
+		<integer>-15</integer>
 	</dict>
 	<key>public.kern1.c_LC</key>
 	<dict>
+		<key>V</key>
+		<integer>-60</integer>
+		<key>at</key>
+		<integer>30</integer>
+		<key>backslash</key>
+		<integer>-60</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>60</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-180</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>30</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-30</integer>
+		<key>public.kern2.emdash</key>
+		<integer>50</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>55</integer>
 		<key>public.kern2.minute</key>
 		<integer>-11</integer>
+		<key>slash</key>
+		<integer>30</integer>
+	</dict>
+	<key>public.kern1.colon</key>
+	<dict>
+		<key>V</key>
+		<integer>-50</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>20</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-110</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-40</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-80</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-20</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
 	</dict>
 	<key>public.kern1.comma</key>
 	<dict>
+		<key>V</key>
+		<integer>-200</integer>
+		<key>eth</key>
+		<integer>-20</integer>
+		<key>j</key>
+		<integer>0</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>50</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>-80</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>30</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-180</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>-30</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-123</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-211</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>70</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-20</integer>
 		<key>public.kern2.cyr_A_UC</key>
 		<integer>50</integer>
 		<key>public.kern2.cyr_CG_UC</key>
@@ -2908,8 +3602,22 @@
 		<integer>-30</integer>
 		<key>public.kern2.cyr_x</key>
 		<integer>30</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>-30</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-110</integer>
 		<key>public.kern2.minute</key>
 		<integer>-170</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>-50</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-30</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>-124</integer>
+		<key>x</key>
+		<integer>30</integer>
 	</dict>
 	<key>public.kern1.cyr_A_UC</key>
 	<dict>
@@ -2939,7 +3647,7 @@
 		<key>public.kern2.minute</key>
 		<integer>40</integer>
 		<key>public.kern2.parens</key>
-		<integer>-12</integer>
+		<integer>-17</integer>
 	</dict>
 	<key>public.kern1.cyr_D_UC</key>
 	<dict>
@@ -2999,13 +3707,13 @@
 		<key>public.kern2.cyr_X</key>
 		<integer>-31</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-8</integer>
+		<integer>-11</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-9</integer>
+		<integer>-13</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>11</integer>
+		<integer>15</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-9</integer>
+		<integer>-13</integer>
 		<key>public.kern2.emdash</key>
 		<integer>20</integer>
 		<key>public.kern2.minute</key>
@@ -3032,7 +3740,7 @@
 		<key>public.kern2.cyr_gamma</key>
 		<integer>-72</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
-		<integer>-99</integer>
+		<integer>-75</integer>
 		<key>public.kern2.cyr_o_LC</key>
 		<integer>-99</integer>
 		<key>public.kern2.cyr_s_LC</key>
@@ -3055,13 +3763,13 @@
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>-25</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-19</integer>
+		<integer>-26</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-23</integer>
+		<integer>-31</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-15</integer>
+		<integer>-21</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-15</integer>
+		<integer>-21</integer>
 		<key>public.kern2.emdash</key>
 		<integer>-50</integer>
 	</dict>
@@ -3082,21 +3790,21 @@
 		<key>public.kern2.cyr_Y_UC</key>
 		<integer>18</integer>
 		<key>public.kern2.cyr_a_LC</key>
-		<integer>-112</integer>
+		<integer>-63</integer>
 		<key>public.kern2.cyr_alpha</key>
-		<integer>-106</integer>
+		<integer>-145</integer>
 		<key>public.kern2.cyr_gamma</key>
-		<integer>-44</integer>
+		<integer>-60</integer>
 		<key>public.kern2.cyr_mnpr_LC</key>
-		<integer>-80</integer>
+		<integer>-40</integer>
 		<key>public.kern2.cyr_o_LC</key>
-		<integer>-106</integer>
+		<integer>-64</integer>
 		<key>public.kern2.cyr_s_LC</key>
-		<integer>-93</integer>
+		<integer>-128</integer>
 		<key>public.kern2.cyr_u_LC</key>
-		<integer>-72</integer>
+		<integer>-99</integer>
 		<key>public.kern2.cyr_x</key>
-		<integer>-61</integer>
+		<integer>-83</integer>
 		<key>public.kern2.emdash</key>
 		<integer>-90</integer>
 		<key>public.kern2.guillemotleft</key>
@@ -3106,7 +3814,7 @@
 		<key>public.kern2.minute</key>
 		<integer>50</integer>
 		<key>public.kern2.parens</key>
-		<integer>20</integer>
+		<integer>19</integer>
 	</dict>
 	<key>public.kern1.cyr_a_LC</key>
 	<dict>
@@ -3128,14 +3836,14 @@
 		<key>public.kern2.cyr_x</key>
 		<integer>-15</integer>
 		<key>public.kern2.emdash</key>
-		<integer>39</integer>
+		<integer>40</integer>
 		<key>public.kern2.minute</key>
 		<integer>-29</integer>
 	</dict>
 	<key>public.kern1.cyr_c_LC</key>
 	<dict>
 		<key>public.kern2.emdash</key>
-		<integer>49</integer>
+		<integer>50</integer>
 		<key>public.kern2.minute</key>
 		<integer>-11</integer>
 	</dict>
@@ -3146,7 +3854,7 @@
 		<key>public.kern2.cyr_gamma</key>
 		<integer>-13</integer>
 		<key>public.kern2.emdash</key>
-		<integer>79</integer>
+		<integer>80</integer>
 		<key>public.kern2.minute</key>
 		<integer>-14</integer>
 	</dict>
@@ -3168,15 +3876,15 @@
 	<key>public.kern1.cyr_k_LC</key>
 	<dict>
 		<key>public.kern2.colon</key>
-		<integer>49</integer>
+		<integer>50</integer>
 		<key>public.kern2.comma</key>
-		<integer>79</integer>
+		<integer>80</integer>
 		<key>public.kern2.cyr_alpha</key>
 		<integer>-20</integer>
 		<key>public.kern2.cyr_o_LC</key>
 		<integer>-20</integer>
 		<key>public.kern2.emdash</key>
-		<integer>-59</integer>
+		<integer>-60</integer>
 	</dict>
 	<key>public.kern1.cyr_o_LC</key>
 	<dict>
@@ -3191,9 +3899,9 @@
 		<key>public.kern2.cyr_x</key>
 		<integer>-21</integer>
 		<key>public.kern2.emdash</key>
-		<integer>39</integer>
+		<integer>40</integer>
 		<key>public.kern2.minute</key>
-		<integer>-55</integer>
+		<integer>-56</integer>
 	</dict>
 	<key>public.kern1.cyr_r_LC</key>
 	<dict>
@@ -3223,8 +3931,71 @@
 		<key>public.kern2.minute</key>
 		<integer>30</integer>
 	</dict>
+	<key>public.kern1.e_LC</key>
+	<dict>
+		<key>V</key>
+		<integer>-60</integer>
+		<key>ampersand</key>
+		<integer>50</integer>
+		<key>at</key>
+		<integer>20</integer>
+		<key>backslash</key>
+		<integer>-70</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>60</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>30</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>70</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-150</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-40</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-125</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>30</integer>
+		<key>public.kern2.comma</key>
+		<integer>30</integer>
+		<key>public.kern2.emdash</key>
+		<integer>80</integer>
+		<key>public.kern2.gamma</key>
+		<integer>-13</integer>
+		<key>public.kern2.minute</key>
+		<integer>-80</integer>
+		<key>slash</key>
+		<integer>60</integer>
+	</dict>
 	<key>public.kern1.emdash</key>
 	<dict>
+		<key>Eth</key>
+		<integer>90</integer>
+		<key>Lslash</key>
+		<integer>90</integer>
+		<key>V</key>
+		<integer>-37</integer>
+		<key>X</key>
+		<integer>-50</integer>
+		<key>eth</key>
+		<integer>30</integer>
+		<key>lslash</key>
+		<integer>70</integer>
+		<key>public.kern2.CG_UC</key>
+		<integer>30</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-190</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>10</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>-50</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>-90</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-10</integer>
+		<key>public.kern2.alpha</key>
+		<integer>40</integer>
 		<key>public.kern2.cyr_CG_UC</key>
 		<integer>30</integer>
 		<key>public.kern2.cyr_T_UC</key>
@@ -3243,20 +4014,73 @@
 		<integer>40</integer>
 		<key>public.kern2.cyr_x</key>
 		<integer>-30</integer>
+		<key>public.kern2.gamma</key>
+		<integer>20</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>40</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>20</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>20</integer>
+		<key>x</key>
+		<integer>-30</integer>
 	</dict>
 	<key>public.kern1.eta</key>
 	<dict>
 		<key>public.kern2.minute</key>
 		<integer>-104</integer>
 	</dict>
+	<key>public.kern1.f_LC</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>40</integer>
+		<key>asterisk</key>
+		<integer>100</integer>
+		<key>backslash</key>
+		<integer>240</integer>
+		<key>j</key>
+		<integer>90</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-24</integer>
+		<key>public.kern2.bhk_LC</key>
+		<integer>80</integer>
+		<key>public.kern2.comma</key>
+		<integer>-40</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>55</integer>
+		<key>public.kern2.gamma</key>
+		<integer>120</integer>
+		<key>public.kern2.i_LC</key>
+		<integer>90</integer>
+		<key>public.kern2.minute</key>
+		<integer>16</integer>
+		<key>public.kern2.parens</key>
+		<integer>19</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>65</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>95</integer>
+	</dict>
 	<key>public.kern1.gamma</key>
 	<dict>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>80</integer>
+		<key>at</key>
+		<integer>-30</integer>
+		<key>backslash</key>
+		<integer>20</integer>
 		<key>public.kern2.a_LC</key>
 		<integer>-15</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-13</integer>
 		<key>public.kern2.comma</key>
 		<integer>-107</integer>
+		<key>public.kern2.emdash</key>
+		<integer>20</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>13</integer>
 		<key>public.kern2.minute</key>
 		<integer>15</integer>
 		<key>public.kern2.o_LC</key>
@@ -3264,10 +4088,52 @@
 		<key>public.kern2.uni043B</key>
 		<integer>-41</integer>
 	</dict>
+	<key>public.kern1.hmn_LC</key>
+	<dict>
+		<key>asterisk</key>
+		<integer>-10</integer>
+		<key>backslash</key>
+		<integer>-140</integer>
+		<key>public.kern2.minute</key>
+		<integer>-80</integer>
+	</dict>
+	<key>public.kern1.k_LC</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>30</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-20</integer>
+		<key>public.kern2.colon</key>
+		<integer>50</integer>
+		<key>public.kern2.comma</key>
+		<integer>80</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-60</integer>
+		<key>slash</key>
+		<integer>120</integer>
+	</dict>
 	<key>public.kern1.minute</key>
 	<dict>
+		<key>Eth</key>
+		<integer>30</integer>
+		<key>V</key>
+		<integer>60</integer>
+		<key>eth</key>
+		<integer>-40</integer>
+		<key>lslash</key>
+		<integer>-30</integer>
 		<key>public.kern2.A_UC</key>
 		<integer>-120</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>60</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>50</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>50</integer>
 		<key>public.kern2.a_LC</key>
 		<integer>-50</integer>
 		<key>public.kern2.alpha</key>
@@ -3294,15 +4160,39 @@
 		<integer>30</integer>
 		<key>public.kern2.eta</key>
 		<integer>-20</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>50</integer>
+		<key>public.kern2.gamma</key>
+		<integer>60</integer>
 		<key>public.kern2.minute</key>
 		<integer>-107</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-20</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-61</integer>
 		<key>public.kern2.s_LC</key>
 		<integer>-80</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>50</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>11</integer>
+		<key>public.kern2.z_LC</key>
+		<integer>30</integer>
+		<key>x</key>
+		<integer>30</integer>
 	</dict>
 	<key>public.kern1.o_LC</key>
 	<dict>
+		<key>asterisk</key>
+		<integer>-20</integer>
+		<key>backslash</key>
+		<integer>-120</integer>
+		<key>public.kern2.colon</key>
+		<integer>-20</integer>
+		<key>public.kern2.comma</key>
+		<integer>-20</integer>
+		<key>public.kern2.emdash</key>
+		<integer>40</integer>
 		<key>public.kern2.gamma</key>
 		<integer>-15</integer>
 		<key>public.kern2.minute</key>
@@ -3313,21 +4203,85 @@
 		<integer>-21</integer>
 		<key>public.kern2.z_LC</key>
 		<integer>-16</integer>
+		<key>slash</key>
+		<integer>-20</integer>
+		<key>x</key>
+		<integer>-21</integer>
+	</dict>
+	<key>public.kern1.parens</key>
+	<dict>
+		<key>V</key>
+		<integer>20</integer>
+		<key>j</key>
+		<integer>180</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>-20</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>18</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>22</integer>
+		<key>public.kern2.gamma</key>
+		<integer>60</integer>
 	</dict>
 	<key>public.kern1.r_LC</key>
 	<dict>
+		<key>ampersand</key>
+		<integer>-50</integer>
+		<key>asterisk</key>
+		<integer>50</integer>
+		<key>at</key>
+		<integer>-20</integer>
 		<key>public.kern2.a_LC</key>
 		<integer>-40</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-19</integer>
 		<key>public.kern2.comma</key>
 		<integer>-123</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>15</integer>
 		<key>public.kern2.gamma</key>
 		<integer>18</integer>
 		<key>public.kern2.minute</key>
 		<integer>16</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-20</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>50</integer>
+		<key>public.kern2.w_LC</key>
+		<integer>17</integer>
+		<key>slash</key>
+		<integer>-60</integer>
+	</dict>
+	<key>public.kern1.s_LC</key>
+	<dict>
+		<key>asterisk</key>
+		<integer>-30</integer>
+		<key>backslash</key>
+		<integer>-130</integer>
+		<key>public.kern2.minute</key>
+		<integer>-40</integer>
+	</dict>
+	<key>public.kern1.t_LC</key>
+	<dict>
+		<key>asterisk</key>
+		<integer>10</integer>
+		<key>public.kern2.comma</key>
+		<integer>30</integer>
+		<key>public.kern2.minute</key>
+		<integer>20</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
+		<key>slash</key>
+		<integer>90</integer>
+	</dict>
+	<key>public.kern1.u_LC</key>
+	<dict>
+		<key>backslash</key>
+		<integer>-100</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>-135</integer>
 	</dict>
 	<key>public.kern1.uni0409</key>
 	<dict>
@@ -3401,6 +4355,19 @@
 		<key>public.kern2.x_LC</key>
 		<integer>-11</integer>
 	</dict>
+	<key>public.kern1.w_LC</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>asterisk</key>
+		<integer>60</integer>
+		<key>public.kern2.comma</key>
+		<integer>-124</integer>
+		<key>public.kern2.emdash</key>
+		<integer>20</integer>
+		<key>public.kern2.minute</key>
+		<integer>60</integer>
+	</dict>
 	<key>public.kern1.x_LC</key>
 	<dict>
 		<key>public.kern2.alpha</key>
@@ -3410,10 +4377,23 @@
 	</dict>
 	<key>public.kern1.z_LC</key>
 	<dict>
+		<key>ampersand</key>
+		<integer>-30</integer>
+		<key>backslash</key>
+		<integer>-40</integer>
 		<key>public.kern2.alpha</key>
 		<integer>-16</integer>
 		<key>public.kern2.o_LC</key>
 		<integer>-16</integer>
+		<key>slash</key>
+		<integer>60</integer>
+	</dict>
+	<key>q</key>
+	<dict>
+		<key>backslash</key>
+		<integer>-100</integer>
+		<key>j</key>
+		<integer>80</integer>
 	</dict>
 	<key>question</key>
 	<dict>
@@ -3660,8 +4640,54 @@
 	</dict>
 	<key>slash</key>
 	<dict>
+		<key>Eth</key>
+		<integer>30</integer>
+		<key>V</key>
+		<integer>150</integer>
+		<key>X</key>
+		<integer>100</integer>
+		<key>eth</key>
+		<integer>-30</integer>
+		<key>public.kern2.A_UC</key>
+		<integer>-60</integer>
+		<key>public.kern2.J_UC</key>
+		<integer>-70</integer>
+		<key>public.kern2.S_UC</key>
+		<integer>10</integer>
+		<key>public.kern2.T_UC</key>
+		<integer>140</integer>
+		<key>public.kern2.U_UC</key>
+		<integer>40</integer>
+		<key>public.kern2.W_UC</key>
+		<integer>100</integer>
+		<key>public.kern2.Y_UC</key>
+		<integer>150</integer>
+		<key>public.kern2.Z_UC</key>
+		<integer>90</integer>
+		<key>public.kern2.a_LC</key>
+		<integer>-140</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-130</integer>
+		<key>public.kern2.f_LC</key>
+		<integer>20</integer>
+		<key>public.kern2.gamma</key>
+		<integer>20</integer>
+		<key>public.kern2.mnpr_LC</key>
+		<integer>-110</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-130</integer>
+		<key>public.kern2.s_LC</key>
+		<integer>-120</integer>
+		<key>public.kern2.t_LC</key>
+		<integer>50</integer>
+		<key>public.kern2.u_LC</key>
+		<integer>-110</integer>
+		<key>public.kern2.z_LC</key>
+		<integer>-20</integer>
 		<key>slash</key>
 		<integer>-224</integer>
+		<key>x</key>
+		<integer>-10</integer>
 	</dict>
 	<key>space</key>
 	<dict>
@@ -3672,6 +4698,8 @@
 		<key>Tcedilla</key>
 		<integer>-40</integer>
 		<key>Tcommaaccent</key>
+		<integer>-40</integer>
+		<key>public.kern2.T_UC</key>
 		<integer>-40</integer>
 	</dict>
 	<key>t</key>
@@ -3740,6 +4768,27 @@
 		<integer>-124</integer>
 		<key>quotesinglbase</key>
 		<integer>-124</integer>
+	</dict>
+	<key>x</key>
+	<dict>
+		<key>ampersand</key>
+		<integer>-20</integer>
+		<key>asterisk</key>
+		<integer>30</integer>
+		<key>backslash</key>
+		<integer>-10</integer>
+		<key>public.kern2.alpha</key>
+		<integer>-20</integer>
+		<key>public.kern2.comma</key>
+		<integer>30</integer>
+		<key>public.kern2.emdash</key>
+		<integer>-30</integer>
+		<key>public.kern2.minute</key>
+		<integer>30</integer>
+		<key>public.kern2.o_LC</key>
+		<integer>-20</integer>
+		<key>slash</key>
+		<integer>100</integer>
 	</dict>
 	<key>y</key>
 	<dict>

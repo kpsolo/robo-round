@@ -4,18 +4,18 @@
   <unicode hex="0457"/>
   <outline>
     <contour>
-      <point x="73" y="1242" type="qcurve" smooth="yes"/>
-      <point x="78" y="1265"/>
-      <point x="105" y="1291"/>
-      <point x="132" y="1291" type="qcurve" smooth="yes"/>
-      <point x="157" y="1291"/>
-      <point x="174" y="1265"/>
-      <point x="170" y="1242" type="qcurve" smooth="yes"/>
-      <point x="166" y="1219"/>
-      <point x="138" y="1192"/>
-      <point x="113" y="1192" type="qcurve" smooth="yes"/>
-      <point x="86" y="1192"/>
-      <point x="69" y="1219"/>
+      <point x="69" y="1242" type="qcurve" smooth="yes"/>
+      <point x="74" y="1265"/>
+      <point x="101" y="1291"/>
+      <point x="128" y="1291" type="qcurve" smooth="yes"/>
+      <point x="152" y="1291"/>
+      <point x="169" y="1265"/>
+      <point x="165" y="1242" type="qcurve" smooth="yes"/>
+      <point x="161" y="1219"/>
+      <point x="133" y="1192"/>
+      <point x="108" y="1192" type="qcurve" smooth="yes"/>
+      <point x="82" y="1192"/>
+      <point x="65" y="1219"/>
     </contour>
     <contour>
       <point x="73.16286036753698" y="914.0" type="line"/>
@@ -24,18 +24,18 @@
       <point x="-88.0" y="0.0" type="line"/>
     </contour>
     <contour>
-      <point x="183" y="1242" type="qcurve" smooth="yes"/>
-      <point x="187" y="1265"/>
-      <point x="214" y="1291"/>
-      <point x="240" y="1291" type="qcurve" smooth="yes"/>
-      <point x="267" y="1291"/>
-      <point x="284" y="1265"/>
-      <point x="280" y="1242" type="qcurve" smooth="yes"/>
-      <point x="275" y="1219"/>
-      <point x="248" y="1192"/>
-      <point x="221" y="1192" type="qcurve" smooth="yes"/>
-      <point x="196" y="1192"/>
-      <point x="179" y="1219"/>
+      <point x="188" y="1242" type="qcurve" smooth="yes"/>
+      <point x="192" y="1265"/>
+      <point x="219" y="1291"/>
+      <point x="245" y="1291" type="qcurve" smooth="yes"/>
+      <point x="271" y="1291"/>
+      <point x="288" y="1265"/>
+      <point x="284" y="1242" type="qcurve" smooth="yes"/>
+      <point x="279" y="1219"/>
+      <point x="252" y="1192"/>
+      <point x="225" y="1192" type="qcurve" smooth="yes"/>
+      <point x="201" y="1192"/>
+      <point x="184" y="1219"/>
     </contour>
   </outline>
   <lib>
