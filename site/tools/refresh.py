@@ -15,6 +15,7 @@ import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
+from statistics import median
 
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
@@ -69,6 +70,50 @@ def check_shaping(full, web):
             if not same or any(abs(x - y) > 1 for g, h in zip(a, b) for x, y in zip(g[1:], h[1:])):
                 sys.exit(f"Shaping differs for {text!r} at {axes}:\n  {a}\n  {b}")
     print(f"shaping matches in {len(places) * len(cases)} cases")
+
+
+def edges(font, gid, step=8):
+    """Left and right edge of a glyph in thin horizontal bands."""
+    bands, last = {}, [0, 0]
+
+    def line(x, y):
+        x0, y0 = last
+        n = max(1, int(abs(y - y0) / step * 2))
+        for i in range(n + 1):
+            px, py = x0 + (x - x0) * i / n, y0 + (y - y0) * i / n
+            low, high = bands.get(py // step, (px, px))
+            bands[py // step] = min(low, px), max(high, px)
+        last[:] = x, y
+
+    def quad(cx, cy, x, y):
+        x0, y0 = last
+        for i in range(1, 17):
+            t = i / 16
+            line(*((1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c for a, b, c in ((x0, cx, x), (y0, cy, y))))
+
+    draw = hb.DrawFuncs()
+    draw.set_move_to_func(lambda x, y, _: last.__setitem__(slice(None), (x, y)))
+    draw.set_line_to_func(lambda x, y, _: line(x, y))
+    draw.set_quadratic_to_func(lambda cx, cy, x, y, _: quad(cx, cy, x, y))
+    font.draw_glyph(gid, draw, None)
+    return bands
+
+
+def overlay(path, text):
+    """For each letter: its place in the sharp word, and how far to move the round letter so it covers
+    the sharp one. Round letters stand closer together, so the two words do not line up by themselves. In em."""
+    axes = {"wght": 900, "opsz": 30}  # as .cut in site.css
+    sharp, rounded = hb.Font(face(path)), hb.Font(face(path))
+    sharp.set_variations({**axes, "ROND": 0})
+    rounded.set_variations({**axes, "ROND": 100})
+    out, x = [], 0
+    for char, (_, advance, _, _) in zip(text, shape(path, text, {**axes, "ROND": 0}), strict=True):
+        gid = sharp.get_nominal_glyph(ord(char))
+        a, b = edges(sharp, gid), edges(rounded, gid)
+        move = median(a[k][side] - b[k][side] for k in a.keys() & b.keys() for side in (0, 1))
+        out.append([round(v / face(path).upem, 4) for v in (x, move)])
+        x += advance
+    return out
 
 
 def group_of(cp):
@@ -156,7 +201,9 @@ def main():
     groups = character_groups(full)
     axes = {a.axisTag: [a.minValue, a.defaultValue, a.maxValue]
             for a in full["fvar"].axes if a.axisTag in KEEP}
-    data = {"name": family, "axes": axes, "groups": groups}
+    words = re.findall(r'data-cut="([^"]+)"', (SITE / "index.html").read_text(encoding="utf-8"))
+    words = [w.replace("&amp;", "&") for w in words]
+    data = {"name": family, "axes": axes, "groups": groups, "overlay": {w: overlay(source, w) for w in words}}
     (ASSETS / "font-data.js").write_text(
         "// Written by site/tools/refresh.py. Do not edit.\nwindow.FONT = "
         + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
