@@ -96,3 +96,28 @@ masters. Run it again after changing Latin kerning, then rebuild. The check need
 
 fontc prints thousands of `not a valid group name` kerning warnings. They come from the
 upstream data; the result was compared with the official Roboto Flex and matched.
+
+## Landing page
+
+A static page in `site/`, set in the font itself. Look at it locally at <http://localhost:8765>:
+
+```powershell
+python -m http.server 8765 --directory site
+```
+
+After a new font build, refresh the web font, the download, the character list, and the name and version on the page
+(needs `build/RoundSans-ROND.ttf`, takes about half a minute):
+
+```powershell
+uv run --no-project --python 3.13 --with "fonttools[woff]==4.69.1" --with uharfbuzz==0.57.0 python -X utf8 site/tools/refresh.py
+```
+
+The web font keeps `wght`, `wdth`, `opsz`, `slnt` and `ROND`; the download has every axis. The command stops if the web
+font shapes text differently from the full one.
+
+The page is public at <https://kpsolo.github.io/round-sans/>, served from a separate public repository,
+[kpsolo/round-sans](https://github.com/kpsolo/round-sans), so this one can stay private. Publish the current `site/`:
+
+```powershell
+python site/tools/publish.py "What changed"
+```
