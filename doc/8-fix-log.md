@@ -18,16 +18,16 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 6 | 2026-12-27 | Four heavy dots in `її` ran together | Joined glyph `yi_yi` through `liga`; `ss01` gives four dots | `check_ukrainian.py` | `504a098c` |
 | 7 | 2026-12-27 | The joined `її` simply lost a dot | The two inner dots merge into one shape, 1.6 dots wide | `check_ukrainian.py`, pictures | `bdfb3d4d` |
 | 8 | 2026-12-27 | The font called itself Roboto Flex | Round Sans 0.100 through `tools/rename.py`; maker and trademark lines removed | Name table read back; only `name`, `head`, `OS/2` differ | `a6326ab5` |
-| 9 | 2026-12-27 | Latin and Greek kerning broken outside Regular: `P.` 0 in Black, +274 in thin condensed | `tools/latin_kerning.py`: about 3,500 values taken from the master's own letters, about 28,500 estimated, 649 of them weakened to keep a gap. `P.` is −256 in Black, −215 in thin condensed | `check_latin.py`: Regular unmoved; missing pulls fell from 10,708 to 204 over 72 styles | not committed yet |
-| 10 | 2026-12-27 | Round ends of slanted strokes (К Ж Х R) were lumpy | Sharp corners are drawn with more curve points | Pictures; `check_round.py` | not committed yet |
-| 11 | 2026-12-27 | Upper arms of К and Ж up to 18% thinner than the stem, so their round ends looked small | 94% of the stem in the round drawing; also ж, Latin K, k and variants | Measured before and after; pictures | not committed yet |
-| 12 | 2026-12-27 | Dots slightly square; the two dots of bold ї almost touched | True ovals of the same size in the round drawing; a minimum gap of 0.13 of the letter's width | All four checks; pictures in 8 extreme styles | not committed yet |
-| 13 | 2026-12-27 | After fix 12, `ї!` was 6 units apart in condensed display Bold | 45 units of extra room for that pair in the display Bold master | `check_cyrillic.py` | not committed yet |
-| 14 | 2026-12-27 | Bars looked thin in bold display styles: 72% of the stem, middle bar of B 58% (weight 600, display size) | In the round drawing, letters and digits take a share of the thin-stroke master: bars 83%, middle bar 91% of the outer ones. Black display 71% (counters limit it). Regular unchanged | Measured in 7 styles; all four checks; pictures | not committed yet |
-| 15 | 2026-12-27 | Round stems looked shorter than round letters | In the round drawing, ends that stand on a line pass it by 16 to 24 units; widths unchanged; dots keep 90% of their gap (`i` in Black display: 27 to 24 units) | Measured extents and dot gaps; all four checks; pictures in 3 styles | not committed yet |
-| 16 | 2026-12-27 | `KA` 152 units apart at weight 600, display size (kerning +67); `AA` 63 | Bold display master: K before A +5 instead of +60. Now +30 and 115 units; weight 400 display and Regular unchanged | `check_uniformity.py --pair KA`; picture | not committed yet |
+| 9 | 2026-12-27 | Latin and Greek kerning broken outside Regular: `P.` 0 in Black, +274 in thin condensed | `tools/latin_kerning.py`: about 3,500 values taken from the master's own letters, about 28,500 estimated, 649 of them weakened to keep a gap. `P.` is −256 in Black, −215 in thin condensed | `check_latin.py`: Regular unmoved; missing pulls fell from 10,708 to 204 over 72 styles | 8b94bae9 |
+| 10 | 2026-12-27 | Round ends of slanted strokes (К Ж Х R) were lumpy | Sharp corners are drawn with more curve points | Pictures; `check_round.py` | 8b94bae9 |
+| 11 | 2026-12-27 | Upper arms of К and Ж up to 18% thinner than the stem, so their round ends looked small | 94% of the stem in the round drawing; also ж, Latin K, k and variants | Measured before and after; pictures | 8b94bae9 |
+| 12 | 2026-12-27 | Dots slightly square; the two dots of bold ї almost touched | True ovals of the same size in the round drawing; a minimum gap of 0.13 of the letter's width | All four checks; pictures in 8 extreme styles | 8b94bae9 |
+| 13 | 2026-12-27 | After fix 12, `ї!` was 6 units apart in condensed display Bold | 45 units of extra room for that pair in the display Bold master | `check_cyrillic.py` | 8b94bae9 |
+| 14 | 2026-12-27 | Bars looked thin in bold display styles: 72% of the stem, middle bar of B 58% (weight 600, display size) | In the round drawing, letters and digits take a share of the thin-stroke master: bars 83%, middle bar 91% of the outer ones. Black display 71% (counters limit it). Regular unchanged | Measured in 7 styles; all four checks; pictures | 8b94bae9 |
+| 15 | 2026-12-27 | Round stems looked shorter than round letters | In the round drawing, ends that stand on a line pass it by 16 to 24 units; widths unchanged; dots keep 90% of their gap (`i` in Black display: 27 to 24 units) | Measured extents and dot gaps; all four checks; pictures in 3 styles | 8b94bae9 |
+| 16 | 2026-12-27 | `KA` 152 units apart at weight 600, display size (kerning +67); `AA` 63 | Bold display master: K before A +5 instead of +60. Now +30 and 115 units; weight 400 display and Regular unchanged | `check_uniformity.py --pair KA`; picture | 8b94bae9 |
 
-When you commit, replace "not committed yet" with the commit.
+When you commit, replace "8b94bae9" with the commit.
 
 ## Known limits left by these fixes
 
