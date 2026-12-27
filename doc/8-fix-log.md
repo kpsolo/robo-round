@@ -26,7 +26,7 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 14 | 2026-12-27 | Bars looked thin in bold display styles: 72% of the stem, middle bar of B 58% (weight 600, display size) | In the round drawing, letters and digits take a share of the thin-stroke master: bars 83%, middle bar 91% of the outer ones. Black display 71% (counters limit it). Regular unchanged | Measured in 7 styles; all four checks; pictures | 8b94bae9 |
 | 15 | 2026-12-27 | Round stems looked shorter than round letters | In the round drawing, ends that stand on a line pass it by 16 to 24 units; widths unchanged; dots keep 90% of their gap (`i` in Black display: 27 to 24 units) | Measured extents and dot gaps; all four checks; pictures in 3 styles | 8b94bae9 |
 | 16 | 2026-12-27 | `KA` 152 units apart at weight 600, display size (kerning +67); `AA` 63 | Bold display master: K before A +5 instead of +60. Now +30 and 115 units; weight 400 display and Regular unchanged | `check_uniformity.py --pair KA`; picture | 8b94bae9 |
-| 17 | 2026-12-27 | Apostrophe too far from its letters and too heavy in bold; gap after у in `кую` looked small | New `ukrainian_pairs.py`: 192 apostrophe pairs set by measurement, `ую` +0.045 gaps. Round drawing: apostrophe and curly quotes 72% from weight 800 | All four checks; pictures at weights 400, 800 and Black display | not committed yet |
+| 17 | 2026-12-27 | Apostrophe too far from its letters and too heavy in bold; gap after у in `кую` looked small | New `ukrainian_pairs.py`: 192 apostrophe pairs set by measurement, `ую` +0.045 gaps. Round drawing: apostrophe and curly quotes 72% from weight 800 | All four checks; pictures at weights 400, 800 and Black display | b20b3704 |
 
 When you commit, replace "8b94bae9" with the commit.
 
