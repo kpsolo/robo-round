@@ -143,6 +143,7 @@ repository; redraw them with `compare.py` or replace that script when they go ou
 ## The landing page
 
 The public page is in another repository, `kpsolo/round-sans`, served at
-<https://kpsolo.github.io/round-sans/>. Its source was built in a separate working copy of this
-repository (branch `claude/landing-page-343830`, not merged). Update it only when the owner says a
-build is ready.
+<https://kpsolo.github.io/round-sans/>. Its source is in `site/` of this repository. It is edited in a separate
+working copy (branch `claude/landing-page-343830`) and merged into `main` when the owner asks, so `site/` in
+`main` can be behind the live page. Update the page only when the owner says a build is ready. The page loads
+three web font files; see D31 in [doc/7](7-decisions.md).
