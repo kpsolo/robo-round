@@ -40,6 +40,7 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 28 | 2026-12-27 | Upper arm of round `k`, `к` shorter than the leg in heavy styles | `round_axis.py`: `thicken` moves the arm end out 15% (`K_OUT`) and keeps both sides parallel at the thickness `ARM` | All four checks; picture in Black, Bold, Black display | 092db100 |
 | 29 | 2026-12-28 | Arm of round `r` looked too long in text ("shared", Black) | `round_axis.py`: `ARM_OUT` 0.8 to 0.6; the owner chose from pictures of 80%, 60%, 45%, 30% | All four checks; picture in Black and Bold | da954f97 |
 | 30 | 2026-12-28 | Notch and knob at heavy stroke ends between sharp and round (`a`, `s` at roundness 56 on the landing page) | `round_axis.py`: one more point in up to 3 curves beside a rounded corner (`SPLITS`, `SPLIT_FOLLOW`); the round end is split where it runs the way the sharp side does. `check_round.py` compares the drawn shape with the original, not the stored box | All four checks; pictures at roundness 30, 50, 56, 100 in Black, wide Black, Regular | 07b47ae2 |
+| 31 | 2026-12-28 | After fix 30 the bowl of round `я`, `Я` had a lump on the left in heavy styles | `round_axis.py`: `move_points` moves a curve that only got a point more as the one curve it was, then splits it again; used where the bowl of я is narrowed and the arm of r is stretched | All four checks; picture of я, Я, r in Black at roundness 55 and 100 against a build without the extra points | not committed |
 
 When you commit, replace "8b94bae9" with the commit.
 
@@ -109,5 +110,8 @@ Mistakes made on this project, so they are not made twice.
   master is exact. Measure a style between masters, not only the masters.
 - A distance between two outlines measured from sample points gave "15 units" where the outlines were equal: the samples
   were 30 units apart. Check the tool on two equal shapes first.
+- Fix 30 added points to curves. A later step moves points one by one with a formula that is not a straight line (the bowl of я).
+  With more points the outline followed the formula more closely and showed a lump. After a change of structure, look at every
+  letter that a later step reshapes (я, Я, r, k, quotes), not only at the letters of the request.
 - Twice the request was guessed wrong from a marked-up screenshot (remove a dot or merge two; stems or
   dots). Ask with an enlarged picture and concrete choices.

@@ -698,6 +698,19 @@ def gap_nn(gs):
     g, c, _ = read(gs, "n"); xs = [xy[0] for q in c for xy, _ in q]
     return g.width - max(xs) + min(xs)
 
+def move_points(contour, f):
+    """Move every point with f. A curve that only got a point more (SPLITS) is moved as the one curve it was and split again:
+    its three points, each moved alone, would show every bend of f as a lump."""
+    out = [(f(xy), typ) for xy, typ in contour]; n = len(contour)
+    for i in range(n if n > 4 else 0):
+        (a, ta), (c1, t1), (m, tm), (c2, t2), (b, tb) = (contour[(i + k) % n] for k in range(5))
+        if None in (ta, tm, tb) or t1 is not None or t2 is not None: continue
+        c = (2 * c1[0] - a[0], 2 * c1[1] - a[1])
+        if dist(c, (2 * c2[0] - b[0], 2 * c2[1] - b[1])) > 0.05 or dist(m, lerp(c1, c2, 0.5)) > 0.05 or dist(a, b) < 0.5: continue
+        fa, fc, fb = f(a), f(c), f(b); d1, d2 = lerp(fa, fc, 0.5), lerp(fc, fb, 0.5)
+        out[(i + 1) % n] = (d1, None); out[(i + 2) % n] = (lerp(d1, d2, 0.5), tm); out[(i + 3) % n] = (d2, None)
+    return out
+
 def bowl_in(sharp, soft, side):
     """Narrow the bowl of a letter like я as far as rounding shortened its leg, so the bowl does not overhang it.
     The bowl is scaled towards the stem; the change fades out over the height of the bar under the counter."""
@@ -716,7 +729,7 @@ def bowl_in(sharp, soft, side):
     def move(x, y):
         if side * (x - stem_x) <= 0 or y <= y0: return x
         t = min(1.0, (y - y0) / (y1 - y0)); return x + (stem_x - x) * s * t * t * (3 - 2 * t)
-    return [[((move(x, y), y), typ) for (x, y), typ in c] for c in soft]
+    return [move_points(c, lambda q: (move(q[0], q[1]), q[1])) for c in soft]
 
 def arm_out(sharp, soft, stem_width, share, only=None):
     """Stretch the arm of r or k away from its stem by a share of its length. Returns the outline and how much
@@ -725,7 +738,7 @@ def arm_out(sharp, soft, stem_width, share, only=None):
     reach = lambda cs: max(q[0] for c in cs for q in flatten(to_segments(c)))
     part = [c for i, c in enumerate(soft) if only in (None, i)]; far = reach(part)
     if far <= edge or share <= 0: return soft, 0
-    out = [[((x + max(0.0, x - edge) * share, y), typ) for (x, y), typ in c] if only in (None, i) else c for i, c in enumerate(soft)]
+    out = [move_points(c, lambda q: (q[0] + max(0.0, q[0] - edge) * share, q[1])) if only in (None, i) else c for i, c in enumerate(soft)]
     return out, max(0, round(reach(out) - reach(soft)))
 
 def kind(gs, n, g):
