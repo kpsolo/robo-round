@@ -38,6 +38,7 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 26 | 2026-12-27 | Notch where arm meets tail in heavy round `y`, `у` | `round_axis.py`: `unjog` redraws the last tail curve into the arm (`JOIN` 0.3, owner's choice A of three) | All four checks; picture in Black, Bold, Black display | 092db100 |
 | 27 | 2026-12-27 | Feet of `Д`, `Ц`, `Щ` ran into the next letter in slanted bold round styles (found by the landing-page session; in commit 751ea47a) | `round_axis.py`: `trims` measures along the slant | All four checks; picture of `віддати піддашшя` slanted | 092db100 |
 | 28 | 2026-12-27 | Upper arm of round `k`, `к` shorter than the leg in heavy styles | `round_axis.py`: `thicken` moves the arm end out 15% (`K_OUT`) and keeps both sides parallel at the thickness `ARM` | All four checks; picture in Black, Bold, Black display | 092db100 |
+| 29 | 2026-12-28 | Arm of round `r` looked too long in text ("shared", Black) | `round_axis.py`: `ARM_OUT` 0.8 to 0.6; the owner chose from pictures of 80%, 60%, 45%, 30% | All four checks; picture in Black and Bold | not committed |
 
 When you commit, replace "8b94bae9" with the commit.
 

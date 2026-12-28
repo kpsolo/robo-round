@@ -213,9 +213,9 @@ Each entry: the decision, the reason, and what was rejected.
 - **Exception:** `r`, see D29.
 
 ### D29. The arm of round r is longer in heavy weights
-- **Decision:** in the round drawing the arm of `r` is stretched away from the stem by 80% of its length from
+- **Decision:** in the round drawing the arm of `r` is stretched away from the stem by 60% of its length from
   weight 800 up (`ARM_OUT`, growing from Regular), and the advance grows by the same amount. `r` is left out of
-  the round caps of D28 (`NO_CAPS`). The owner chose 80% from pictures of 80%, 110% and 140% on 2026-12-27.
+  the round caps of D28 (`NO_CAPS`). The owner chose 80% from pictures of 80%, 110% and 140% on 2026-12-27, then 60% from pictures of 80%, 60%, 45% and 30% in the word "shared" on 2026-12-28: at 80% the arm looked too long in text.
 - **Why:** in Black the arm is 227 units long and 342 thick, also in the sharp design, so any round end ate
   the whole arm: the cap of D28 made it a pointed wedge. A first try that only gave back what rounding took
   changed nothing, because rounding took almost nothing.
