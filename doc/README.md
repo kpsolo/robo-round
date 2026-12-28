@@ -14,6 +14,7 @@ Cyrillic letters are drawn differently in different countries.
 | [7. Decisions](7-decisions.md) | Why the project is built this way, and what was rejected |
 | [8. Fix log](8-fix-log.md) | Every fix with numbers before and after, and lessons from mistakes |
 | [9. Repository and scripts](9-repo-and-scripts.md) | Where things are, what each script does, in which order to run them |
+| [Visual references](references/README.md) | Pictures of other round fonts to compare with ours. Not for publishing |
 
 Pages 1 to 4 and 6 are knowledge. Pages 5, 7 and 8 are the project's memory: keep them current with every change.
 Rules for working in the repository are in [AGENTS.md](../AGENTS.md).
