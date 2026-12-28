@@ -227,6 +227,22 @@ Each entry: the decision, the reason, and what was rejected.
 - **Why:** it finds about 990 things, most of them inherited from the original display sizes. A gate that
   always fails teaches people to ignore it. Fix a group, then move it into a failing check.
 
+### D30. Stroke ends stay smooth between sharp and round
+- **Decision:** curves next to a rounded corner get one more point (`SPLITS` = 3 curves on each side). In the round
+  drawing each curve that the cut covers becomes the part of the arc with the same turn, and the curve where the
+  cut ends is split at that place. In the sharp drawing the point lies 60% of the way from the middle of the
+  curve to that place (`SPLIT_FOLLOW`).
+- **Why:** a font shows the shapes between sharp and round by moving every point in a straight line. The cut of a
+  round end may follow a curved side for up to 110 degrees (D28). The sharp points all sat in the corner, so in
+  between the side and the cap met at an angle: a notch and a knob at roundness 20 to 80.
+- **Alternatives:** (1) a third set of drawings at roundness 50: it only halves the fault and adds about half of
+  all round data. (2) A shorter cut (`END_BEND`): it gives up the round ends the owner chose. (3) The extra point
+  in the middle of the curve in every master: the sharp design stays exact, but the round end got flat spots.
+- **Cost, measured:** the font file grew from 4,473,252 to 5,374,480 bytes (20%). With the point at the exact place
+  (`SPLIT_FOLLOW` 1) the sharp design moved by up to 2.6 units between masters, because the place differs from
+  master to master; that failed `check_round.py` for `З`, `Ҙ`, `₡` at slant -10, weight 700. At 0.6 the largest
+  difference measured is 0.8 units and the check passes.
+
 ## Name, license, publishing
 
 ### D16. The font is called Round Sans, version 0.100

@@ -60,6 +60,10 @@ END_ROUND = 0.75               # their curves take at least this share of the cu
 END_SIDE = 0.6                 # and the stroke runs back at least this many cuts on both sides
 END_GAP = 0.1                  # an end that faces a dot ("i", "!") takes at most this share of the gap,
 END_BEND = math.radians(float(os.environ.get("ROUND_END_BEND", 110)))   # at a sideways stroke end a cut may follow the side this far round a bend
+SPLITS = int(os.environ.get("ROUND_SPLITS", 3))   # so many curves on each side of a corner get a point more, so the shapes between sharp and round stay smooth
+SPLIT_FOLLOW = float(os.environ.get("ROUND_SPLIT_FOLLOW", 0.6))   # how far that point follows the end of the cut in the sharp outline, from the middle
+# of its curve (0) to the end of the cut (1). At 1 the shapes between sharp and round are smoothest; but the place then differs from master
+# to master, and that bends the sharp styles between masters a little (2.6 units measured at 1).
 END_SPLIT = float(os.environ.get("ROUND_END_SPLIT", 0.5))   # how the cut of a sideways end is shared: 0 the same radius for both corners, 1 half the cut each
 END_NEAR = 4                   # when the dot is nearer than this many stroke widths
 QUOTES = "quoteright quoteleft quotedblright quotedblleft apostrophemod quotesinglbase quotedblbase".split()
@@ -211,6 +215,51 @@ def arc(p1, x, p2, th, n):
         out.append(tuple(p1[i] + b * (x[i] - p1[i]) + c * (p2[i] - p1[i]) for i in (0, 1)))
     return out
 
+def arc_at(p1, x, p2, th, phi, r=1.0, slope=False):
+    """The point of that arc after a turn of phi (r > 1: off the arc, for a control point), or its direction there."""
+    h = math.tan(th / 2); u, v = (-math.sin(phi), math.cos(phi)) if slope else (r * math.cos(phi) - 1, r * math.sin(phi))
+    c = u / (math.cos(th) - 1); b = (v - c * math.sin(th)) / h
+    return tuple((0 if slope else p1[i]) + b * (x[i] - p1[i]) + c * (p2[i] - p1[i]) for i in (0, 1))
+
+def arc_part(p1, x, p2, th, fa, fb, n=1):
+    """Off-curve points of n curves for the part of that arc between the turns fa and fb."""
+    step = (fb - fa) / n
+    return [arc_at(p1, x, p2, th, fa + (k + 0.5) * step, 1 / math.cos(step / 2)) for k in range(n)]
+
+def arc_turn(p1, x, p2, th, d, last):
+    """How far round the arc its direction is d: the first such place, or the last. 0 (or th) when it never is."""
+    def side(phi):
+        v = arc_at(p1, x, p2, th, phi, slope=True); return v[0] * d[1] - v[1] * d[0]
+    grid = [th * k / 48 for k in range(49)]
+    if last: grid = grid[::-1]
+    d0, d9 = arc_at(p1, x, p2, th, 0.0, slope=True), arc_at(p1, x, p2, th, th, slope=True)
+    way = turn(d, d9) if last else turn(d0, d)             # a side that bends the other way (a counter) has no such place
+    if way * turn(d0, d9) <= 0 or abs(way) > th: return th if last else 0.0
+    for a, b in zip(grid, grid[1:]):
+        if side(a) * side(b) <= 0:
+            for _ in range(30):
+                m = (a + b) / 2
+                if side(a) * side(m) <= 0: b = m
+                else: a = m
+            v = arc_at(p1, x, p2, th, a, slope=True)
+            if v[0] * d[0] + v[1] * d[1] > 0: return (a + b) / 2
+    return th if last else 0.0
+
+def blossom(f, a, b): return lerp(lerp(f[0], f[1], a), lerp(f[1], f[2], a), b)
+
+def split_plan(segs, keep, stop):
+    """The curves that get a point more: up to SPLITS on each side of a rounded corner. A cut that runs along a curve
+    ends inside one of them; with a point there the round outline can follow the sharp one up to it."""
+    n = len(segs); out = set(); ends = set(keep) | set(stop)
+    for i in keep if n > 2 and SPLITS else ():
+        for step in (-1, 1):                               # a short straight piece on the way is passed
+            j = (i - 1) % n if step < 0 else i; found = 0
+            for _ in range(SPLITS + 2):
+                if len(segs[j]) == 3: out.add(j); found += 1
+                if found == SPLITS or (j if step < 0 else (j + 1) % n) in ends: break
+                j = (j + step) % n
+    return out
+
 def find_arms(segs, keep):
     """Upper ends of diagonals: nodes i where the edge i -> i+1 is the flat cut."""
     out = []; n = len(segs); middle = (min(s[0][1] for s in segs) + max(s[0][1] for s in segs)) / 2
@@ -303,13 +352,14 @@ def round_dot(points):
         out.append(((q[0] + lean * q[1], q[1]), typ))
     return out
 
-def sharp_points(segs, keep, parts):
-    """The sharp outline with the extra points that the round one needs."""
-    parts = dict(zip(keep, parts)); out = []
+def sharp_points(segs, keep, parts, split=((), {})):
+    """The sharp outline with the extra points that the round one needs. split: the curves with a point more, and where it lies."""
+    parts = dict(zip(keep, parts)); out = []; flags, tau = split
     for i, s in enumerate(segs):
         p = s[0]; typ = "line" if len(segs[i - 1]) == 2 else "qcurve"
         out += [(p, typ), *[(p, None)] * parts[i], (p, "qcurve")] if i in parts else [(p, typ)]
-        if len(s) == 3: out.append((s[1], None))
+        if len(s) == 3 and i in flags: t = tau.get(i, 0.5); out += [(blossom(s, 0.0, t), None), (seg_point(s, t), "qcurve"), (blossom(s, t, 1.0), None)]
+        elif len(s) == 3: out.append((s[1], None))
     return out
 
 def bend(s, p0, p2):
@@ -384,7 +434,7 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
         s = longer[before]; end = shift(s[-1]); longer[before] = (s[0], end) if len(s) == 2 else (s[0], bend(s, s[0], end), end)
         s = longer[after]; start = shift(s[0]); longer[after] = (start, s[1]) if len(s) == 2 else (start, bend(s, start, s[2]), s[2])
     if longer is not None: return round_contour(longer, keep, stop, list(parts.values()), radius, caps=caps)
-    new = list(segs); arcs = {}
+    new = list(segs); arcs = {}; tfs, tbs = {}, {}
     for i, (d, th) in cut.items():
         left, k = d, i                                    # forwards from the corner
         for _ in range(n):
@@ -394,7 +444,7 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
         if len(s) == 3:                                   # keep the part after t
             full = segs[k]; p2 = seg_point(full, t); s = (p2, lerp(full[1], full[2], t), s[2])
         else: p2 = seg_point(segs[k], t); s = (p2, s[1])
-        new[k] = s; j = i
+        tfs[i] = t; new[k] = s; j = i
         while j != k: new[j] = (p2,) * len(segs[j]); j = (j + 1) % n
         out_dir = seg_dir(s, False) or tangent(segs, k, False)
         arcs[i] = [None, p2, out_dir, th, k]
@@ -405,7 +455,7 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
             if L[k] > left or L[k] and k == i: break
             left -= L[k]; k = (k - 1) % n
         t = 1 - seg_param(tuple(reversed(segs[k])), left)
-        full, cur = segs[k], trimmed[k]; p1 = seg_point(full, t)
+        full, cur = segs[k], trimmed[k]; p1 = seg_point(full, t); tbs[i] = t
         if len(full) == 3:
             # the start may already have been trimmed by the previous corner
             t0 = min((u / 64 for u in range(65)), key=lambda u: dist(seg_point(full, u), cur[0]))
@@ -415,27 +465,68 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
         else: cur = (cur[0], p1)
         trimmed[k] = cur; j = (k + 1) % n
         while j != i: trimmed[j] = (p1,) * len(segs[j]); j = (j + 1) % n
-        arcs[i][0] = p1; arcs[i].append(seg_dir(cur, True) or tangent(segs, k, True))
-    sharp, soft = [], []
+        arcs[i][0] = p1; arcs[i].append(seg_dir(cur, True) or tangent(segs, k, True)); arcs[i].append(k)
+    flags = split_plan(segs, keep, stop); geo = {}; role = {}; node = {}; tau = {}; span = {}
+    mid_dir = lambda j: (lambda f: sub(lerp(f[1], f[2], 0.5), lerp(f[0], f[1], 0.5)) if dist(f[0], f[2]) > 0.5 else tangent(segs, j, True))(segs[j])
+    for i in cut:
+        p1, p2, d2, th, kf, d1, kb = arcs[i]
+        cross = d1[0] * d2[1] - d1[1] * d2[0]; x = segs[i][0]
+        if abs(cross) > 1e-6 * (math.hypot(*d1) * math.hypot(*d2) + 1e-9):
+            # where the two tangents meet: must lie ahead of p1 and behind p2
+            u = ((p2[0]-p1[0]) * d2[1] - (p2[1]-p1[1]) * d2[0]) / cross
+            v = ((p2[0]-p1[0]) * d1[1] - (p2[1]-p1[1]) * d1[0]) / cross
+            c = (p1[0] + d1[0] * u, p1[1] + d1[1] * u)
+            if u > 0 and v < 0 and max(dist(c, p1), dist(c, p2)) < 3 * cut[i][0] + 1: x = c
+        th = min(max(abs(turn(d1, d2)), 0.05), math.radians(170))
+        geo[i] = (p1, x, p2, th); span[i] = [0.0, th]
+    # A cut that runs along a curved side: each curve it covers becomes the part of the arc that turns the same way,
+    # and the curve it ends in is split there. So sharp and round have the same directions at every point,
+    # and the shapes between them have no kink.
+    for i in cut:                                          # the side before the corner
+        g = geo[i]; th = g[3]; kb = arcs[i][6]; run = []; j = kb
+        while j != i: run.append(j); j = (j + 1) % n
+        if not run or not all(j in flags for j in run if len(segs[j]) == 3): continue
+        ang = lambda d, lo: min(max(arc_turn(*g, d, False), lo), th / 2)
+        prev = 0.0
+        if len(segs[kb]) == 3:
+            prev = ang(tangent(segs, kb, True), 0.0)
+            role[kb] = (trimmed[kb][1], g[0], arc_part(*g, 0.0, prev)[0]); tau[kb] = 0.5 + SPLIT_FOLLOW * (tbs[i] - 0.5)
+        for j in run[1:]:
+            node[j] = arc_at(*g, prev) if prev else g[0]
+            if len(segs[j]) == 2: continue
+            pm = ang(mid_dir(j), prev); pe = ang(tangent(segs, j, True), pm)
+            role[j] = (arc_part(*g, prev, pm)[0], arc_at(*g, pm), arc_part(*g, pm, pe)[0]); prev = pe
+        span[i][0] = prev
+    for i in cut:                                          # the side after it
+        g = geo[i]; th = g[3]; kf = arcs[i][4]; run = [i]; j = i
+        while j != kf: j = (j + 1) % n; run.append(j)
+        if not all(j in flags and j not in role for j in run if len(segs[j]) == 3): continue
+        ang = lambda d, hi: max(min(arc_turn(*g, d, True), hi), th / 2)
+        nxt = th
+        if len(segs[kf]) == 3:
+            nxt = ang(tangent(segs, kf, False), th)
+            role[kf] = (arc_part(*g, nxt, th)[0], g[2], trimmed[kf][1]); tau[kf] = 0.5 + SPLIT_FOLLOW * (tfs[i] - 0.5)
+        if kf != i: node[kf] = arc_at(*g, nxt) if nxt < th else g[2]
+        for j in run[-2::-1]:
+            if len(segs[j]) == 3:
+                pm = ang(mid_dir(j), nxt); ps = ang(tangent(segs, j, False), pm)
+                role[j] = (arc_part(*g, ps, pm)[0], arc_at(*g, pm), arc_part(*g, pm, nxt)[0]); nxt = ps
+            if j != i: node[j] = arc_at(*g, nxt) if nxt < th else g[2]
+        span[i][1] = nxt
+    soft = []
     for i in range(n):
-        p = segs[i][0]; typ = "line" if len(segs[i - 1]) == 2 else "qcurve"
+        typ = "line" if len(segs[i - 1]) == 2 else "qcurve"
         if i in cut:
-            p1, p2, d2, th, _, d1 = arcs[i]
-            cross = d1[0] * d2[1] - d1[1] * d2[0]; x = p
-            if abs(cross) > 1e-6 * (math.hypot(*d1) * math.hypot(*d2) + 1e-9):
-                # where the two tangents meet: must lie ahead of p1 and behind p2
-                u = ((p2[0]-p1[0]) * d2[1] - (p2[1]-p1[1]) * d2[0]) / cross
-                v = ((p2[0]-p1[0]) * d1[1] - (p2[1]-p1[1]) * d1[0]) / cross
-                c = (p1[0] + d1[0] * u, p1[1] + d1[1] * u)
-                if u > 0 and v < 0 and max(dist(c, p1), dist(c, p2)) < 3 * cut[i][0] + 1: x = c
-            th = min(max(abs(turn(d1, d2)), 0.05), math.radians(170))
-            soft += [(p1, typ), *((q, None) for q in arc(p1, x, p2, th, parts[i])), (p2, "qcurve")]
-            sharp += [(p, typ), *[(p, None)] * parts[i], (p, "qcurve")]
+            g = geo[i]; fa, fb = span[i]
+            soft += [(arc_at(*g, fa) if fa else g[0], typ), *((q, None) for q in arc_part(*g, fa, fb, parts[i])), (arc_at(*g, fb) if fb < g[3] else g[2], "qcurve")]
         else:
-            soft.append((trimmed[i][0], typ)); sharp.append((p, typ))
-        if len(segs[i]) == 3:
-            soft.append((trimmed[i][1], None)); sharp.append((segs[i][1], None))
-    return sharp, soft
+            soft.append((node.get(i, trimmed[i][0]), typ))
+        if len(segs[i]) == 3 and i in flags:
+            f = trimmed[i]; c1, m, c2 = role.get(i) or (blossom(f, 0.0, 0.5), seg_point(f, 0.5), blossom(f, 0.5, 1.0))
+            soft += [(c1, None), (m, "qcurve"), (c2, None)]
+        elif len(segs[i]) == 3:
+            soft.append((trimmed[i][1], None))
+    return sharp_points(segs, keep, list(parts.values()), (flags, tau)), soft, (flags, tau)
 
 
 # --- thicker bars ----------------------------------------------------------
@@ -684,10 +775,11 @@ def build_master(job):
         for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, plan)):
             s, q = c, c2
             if keep:
-                s = sharp_points(to_segments(c), keep, parts); segs = to_segments(c2)
+                segs = to_segments(c2)
                 if n in JOINS and JOIN * heavy: segs = unjog(segs, JOIN * heavy * width)
                 rest = [xy for o, c3 in enumerate(thick) if o != ci for xy, _ in c3]
-                q = round_contour(thicken(segs, arms, ARM * width, K_OUT * heavy if n in K_OUTS else 0.0) if arms else segs, keep, stop, parts, radius, over, rest, caps)[1]
+                _, q, split = round_contour(thicken(segs, arms, ARM * width, K_OUT * heavy if n in K_OUTS else 0.0) if arms else segs, keep, stop, parts, radius, over, rest, caps)
+                s = sharp_points(to_segments(c), keep, parts, split)
             if dot: q = round_dot(c2)
             inner = bars["holes"].get(n, {}).get(ci)
             if inner and not keep:                         # a small counter loses its corners
@@ -695,8 +787,8 @@ def build_master(job):
                 size = min(max(xs) - min(xs), max(ys) - min(ys))
                 small = min(1.0, max(0.0, (HOLE[1] * width - size) / ((HOLE[1] - HOLE[0]) * width)))
                 rest = tuple(i for i in stop if i not in nodes)
-                s = sharp_points(to_segments(c), nodes, curves)
-                q = round_contour(to_segments(c2), nodes, rest, curves, max(1.0, HOLE_ROUND * small * size / 2))[1]
+                _, q, split = round_contour(to_segments(c2), nodes, rest, curves, max(1.0, HOLE_ROUND * small * size / 2))
+                s = sharp_points(to_segments(c), nodes, curves, split)
             a.append(s); b.append(q)
         if n in bars["fillets"]:
             patches = fillets(thick, bars["fillets"][n], width, b)

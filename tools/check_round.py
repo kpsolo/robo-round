@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from round_axis import OVERSHOOT, QUOTE, QUOTE_DROP, STOP_TRIM
 import uharfbuzz as hb
 from fontTools.pens.areaPen import AreaPen
+from fontTools.pens.boundsPen import BoundsPen
 
 SMALLER = "’‘”“ʼ‚„"              # drawn smaller in heavy round styles on purpose (QUOTE in round_axis.py)
 LOWERED = "’‘”“ʼ"                # ... and standing lower (QUOTE_DROP)
@@ -26,6 +27,11 @@ def font(f, loc):
 def box(f, g):
     e = f.get_glyph_extents(g)
     return (e.x_bearing, e.y_bearing + e.height, e.x_bearing + e.width, e.y_bearing)
+def shape(f, g):
+    """The box of the drawn shape. The box above also holds the control points, and those move when a curve gets a point more
+    (round_axis.py, SPLITS), so it cannot say whether the sharp design still equals the original."""
+    p = BoundsPen(None); f.draw_glyph_with_pen(g, p)
+    return p.bounds or (0, 0, 0, 0)
 def ink(f, g):
     p = AreaPen(); f.draw_glyph_with_pen(g, p); return abs(p.value)
 failed = bool(missing); print("characters", len(chars), "missing", len(missing))
@@ -37,7 +43,7 @@ for loc in LOCS:
         if c in missing: continue
         g, h = new.get_nominal_glyph(c) if hasattr(new, "get_nominal_glyph") else s.get_nominal_glyph(c), r.get_nominal_glyph(c)
         a, b, d = box(s, g), box(r, h), box(q, g)
-        if max(abs(s.get_glyph_h_advance(g) - r.get_glyph_h_advance(h)), *(abs(x - y) for x, y in zip(a, b))) > 2 or abs(ink(s, g) - ink(r, h)) > 0.01 * ink(r, h) + 500: drift.append(chr(c))
+        if max(abs(s.get_glyph_h_advance(g) - r.get_glyph_h_advance(h)), *(abs(x - y) for x, y in zip(shape(s, g), shape(r, h)))) > 2 or abs(ink(s, g) - ink(r, h)) > 0.01 * ink(r, h) + 500: drift.append(chr(c))
         out = max(a[0] - d[0], a[1] - d[1], d[2] - a[2], d[3] - a[3]); i0, i1 = ink(s, g), ink(q, g)
         changed += abs(i1 - i0) > 100
         if out > max(6, reach) + (QUOTE_DROP if chr(c) in LOWERED else STOP_TRIM * max(0, a[0]) + 60 if chr(c) in MOVED else 0) or i1 > i0 * INK + 100 or i1 < i0 * (QUOTE ** 2 - 0.04 if chr(c) in SMALLER else 0.6): bulge.append((chr(c), round(out), round(i1 / i0, 2) if i0 else 0))
