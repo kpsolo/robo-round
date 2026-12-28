@@ -1,11 +1,13 @@
 """Refresh everything on the landing page that comes from the built font.
 
 Reads build/RoundSans-ROND.ttf and writes
-  site/assets/webfont.woff2   smaller web version (fine-tuning axes removed)
+  site/assets/webfont.woff2          what the page loads: upright, optical size from 14
+  site/assets/webfont-slanted.woff2  the same at full slant, loaded for slanted text
+  site/assets/webfont-full.woff2     every slant and optical size, loaded for the two sliders that need it
   site/assets/font-data.js    axis ranges and the character list
   site/<Name>-<version>.zip   full font and its licence, for the download button
 It also updates the font name, version and counts in site/index.html.
-Stops with an error if the web version shapes text differently from the full font.
+Stops with an error if a web version shapes text differently from the full font.
 """
 import json
 import re
@@ -25,6 +27,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 KEEP = ["wght", "wdth", "opsz", "slnt", "ROND"]
+# File name, what it leaves out, and the slants and optical sizes to check. All of them drop the fine-tuning axes.
+WEB = [
+    ("webfont", {"slnt": 0, "opsz": (14, 144)}, (0,), (14, 144)),
+    ("webfont-slanted", {"slnt": -10, "opsz": (14, 144)}, (-10,), (14, 144)),
+    ("webfont-full", {}, (0, -5, -10), (8, 14, 144)),
+]
 FEATURES = {"liga", "ss01", "kern", "mark", "ccmp", "locl"}
 
 
@@ -41,13 +49,14 @@ def shape(path, text, axes, lang="uk", **features):
     buf.guess_segment_properties()
     buf.language = lang
     hb.shape(font, buf, features)
+    # Glyph numbers, not names: the web versions carry no names, and keep every glyph in its place.
     return [
-        (font.glyph_to_string(i.codepoint), p.x_advance, p.x_offset, p.y_offset)
+        (i.codepoint, p.x_advance, p.x_offset, p.y_offset)
         for i, p in zip(buf.glyph_infos, buf.glyph_positions)
     ]
 
 
-def check_shaping(full, web):
+def check_shaping(full, web, slants=(0,), sizes=(14, 144)):
     """Compare glyphs and positions (one unit of rounding allowed)."""
     cases = [
         ("її Її ЇЇ ії", "uk", {}),
@@ -59,17 +68,17 @@ def check_shaping(full, web):
         ("Αυτό Τα Ρω", "el", {}),
     ]
     places = [
-        {"wght": w, "wdth": d, "opsz": o, "ROND": r}
+        {"wght": w, "wdth": d, "opsz": o, "slnt": s, "ROND": r}
         for w in (100, 400, 1000) for d in (25, 100, 151)
-        for o in (14, 144) for r in (0, 100)
+        for o in sizes for s in slants for r in (0, 100)
     ]
     for axes in places:
         for text, lang, feats in cases:
             a, b = (shape(p, text, axes, lang, **feats) for p in (full, web))
             same = [g[0] for g in a] == [g[0] for g in b]
             if not same or any(abs(x - y) > 1 for g, h in zip(a, b) for x, y in zip(g[1:], h[1:])):
-                sys.exit(f"Shaping differs for {text!r} at {axes}:\n  {a}\n  {b}")
-    print(f"shaping matches in {len(places) * len(cases)} cases")
+                sys.exit(f"{web.stem}: shaping differs for {text!r} at {axes}:\n  {a}\n  {b}")
+    return len(places) * len(cases)
 
 
 def edges(font, gid, step=8):
@@ -157,10 +166,26 @@ def character_groups(font):
     return [{"name": n, "chars": c} for n, c in groups.items() if c]
 
 
-def write_woff2(plain, target):
+def write_web(source, name, limits, slants, sizes):
+    """One web version, checked against the full font. Returns its size and the number of cases checked."""
+    font = TTFont(source)
+    drop = {a.axisTag: None for a in font["fvar"].axes if a.axisTag not in KEEP}
+    glyphs = font.getGlyphOrder()
+    font = instancer.instantiateVariableFont(font, {**drop, **limits})
+    if font.getGlyphOrder() != glyphs:
+        sys.exit(f"{name}: glyphs moved, so they cannot be compared by number")
+    present = {r.FeatureTag for t in ("GSUB", "GPOS") for r in font[t].table.FeatureList.FeatureRecord}
+    if FEATURES - present:
+        sys.exit(f"{name}: missing features {FEATURES - present}")
+    font["post"].formatType = 3  # no glyph names
+    plain = ROOT / "build" / f"{name}.ttf"
+    font.save(plain)
+    cases = check_shaping(source, plain, slants, sizes)
     font = TTFont(plain)
     font.flavor = "woff2"
+    target = ASSETS / f"{name}.woff2"
     font.save(target)
+    return target.stat().st_size, cases
 
 
 def write_zip(source, family, slug, target):
@@ -176,27 +201,19 @@ def main():
     family = names.getBestFamilyName()
     version = re.search(r"[\d.]+", names.getDebugName(5)).group()
 
-    # Pin every axis we do not offer on the page to its default.
-    drop = {a.axisTag: None for a in full["fvar"].axes if a.axisTag not in KEEP}
-    web = instancer.instantiateVariableFont(TTFont(source), drop)
-    web.flavor = None
     ASSETS.mkdir(parents=True, exist_ok=True)
-    plain = ROOT / "build" / "web.ttf"
-    web.save(plain)
-    present = {r.FeatureTag for t in ("GSUB", "GPOS") for r in web[t].table.FeatureList.FeatureRecord}
-    if FEATURES - present:
-        sys.exit(f"Missing features: {FEATURES - present}")
-    woff2 = ASSETS / "webfont.woff2"
     slug = f"{family.replace(' ', '')}-{version}"
     for old in SITE.glob("*.zip"):
         old.unlink()
     archive = SITE / f"{slug}.zip"
-    with ProcessPoolExecutor(2) as pool:
-        jobs = [pool.submit(write_woff2, plain, woff2),
-                pool.submit(write_zip, source, family, slug, archive)]
-        check_shaping(source, plain)
-        for job in jobs:
-            job.result()
+    sizes = {}
+    with ProcessPoolExecutor(4) as pool:
+        zipped = pool.submit(write_zip, source, family, slug, archive)
+        jobs = [(row[0], pool.submit(write_web, source, *row)) for row in WEB]
+        for name, job in jobs:
+            sizes[name], cases = job.result()
+            print(f"{name}.woff2: {sizes[name]:,} bytes, shaping matches in {cases} cases")
+        zipped.result()
 
     groups = character_groups(full)
     axes = {a.axisTag: [a.minValue, a.defaultValue, a.maxValue]
@@ -222,14 +239,15 @@ def main():
             "version": version,
             "characters": str(sum(len(g["chars"]) for g in groups)),
             "zip-size": f"{archive.stat().st_size / 1e6:.1f} MB",
-            "web-size": f"{woff2.stat().st_size / 1e6:.1f} MB",
+            "web-size": f"{sizes['webfont'] / 1e6:.2f} MB",
+            "slanted-size": f"{sizes['webfont-slanted'] / 1e6:.2f} MB",
+            "full-size": f"{sizes['webfont-full'] / 1e6:.2f} MB",
         }
         for key, value in facts.items():
             html = re.sub(rf'(<span data-fact="{key}">)[^<]*', rf"\g<1>{value}", html)
         page.write_text(html, encoding="utf-8", newline="\n")
 
-    print(f"{family} {version}: web font {woff2.stat().st_size / 1e6:.2f} MB, "
-          f"download {archive.stat().st_size / 1e6:.2f} MB, "
+    print(f"{family} {version}: download {archive.stat().st_size / 1e6:.2f} MB, "
           f"{sum(len(g['chars']) for g in groups)} characters")
 
 
