@@ -60,6 +60,8 @@ END_ROUND = 0.75               # their curves take at least this share of the cu
 END_SIDE = 0.6                 # and the stroke runs back at least this many cuts on both sides
 END_GAP = 0.1                  # an end that faces a dot ("i", "!") takes at most this share of the gap,
 END_BEND = math.radians(float(os.environ.get("ROUND_END_BEND", 110)))   # at a sideways stroke end a cut may follow the side this far round a bend
+AWAY = tuple(float(v) for v in os.environ.get("ROUND_AWAY", "5 0.4").split())   # a side that bends away from its corner by more than so many
+# degrees under the cut (the flared foot of a) is spread over this share of the round end, see round_contour; empty: off
 SPLITS = int(os.environ.get("ROUND_SPLITS", 3))   # so many curves on each side of a corner get a point more, so the shapes between sharp and round stay smooth
 SPLIT_FOLLOW = float(os.environ.get("ROUND_SPLIT_FOLLOW", 0.6))   # how far that point follows the end of the cut in the sharp outline, from the middle
 # of its curve (0) to the end of the cut (1). At 1 the shapes between sharp and round are smoothest; but the place then differs from master
@@ -483,7 +485,7 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
     # and the curve it ends in is split there. So sharp and round have the same directions at every point,
     # and the shapes between them have no kink.
     for i in cut:                                          # the side before the corner
-        g = geo[i]; th = g[3]; kb = arcs[i][6]; run = []; j = kb
+        g = geo[i]; th = g[3]; kb = arcs[i][6]; run = []; j = kb; way = 1 if turn(tangent(segs, i - 1, True), tangent(segs, i, False)) > 0 else -1
         while j != i: run.append(j); j = (j + 1) % n
         if not run or not all(j in flags for j in run if len(segs[j]) == 3): continue
         ang = lambda d, lo: min(max(arc_turn(*g, d, False), lo), th / 2)
@@ -491,11 +493,20 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
         if len(segs[kb]) == 3:
             prev = ang(tangent(segs, kb, True), 0.0)
             role[kb] = (trimmed[kb][1], g[0], arc_part(*g, 0.0, prev)[0]); tau[kb] = 0.5 + SPLIT_FOLLOW * (tbs[i] - 0.5)
+        # The side bends away from the corner, like the flare at the foot of a: no part of the arc turns that way. With all its
+        # points in one place, the flare stood at half its size beside a half round corner in the shapes between: a bump.
+        # Now each piece takes a part of the arc, by its length. Between sharp and round the bend out and the bend in
+        # cancel, and the side runs straight into the corner.
+        away = AWAY and len(run) > 1 and min(way * turn(arcs[i][5], tangent(segs, j, True)) for j in run[1:]) < -math.radians(AWAY[0])
+        total = sum(L[j] for j in run[1:]) or 1.0; done = 0.0
         for j in run[1:]:
             node[j] = arc_at(*g, prev) if prev else g[0]
-            if len(segs[j]) == 2: continue
-            pm = ang(mid_dir(j), prev); pe = ang(tangent(segs, j, True), pm)
-            role[j] = (arc_part(*g, prev, pm)[0], arc_at(*g, pm), arc_part(*g, pm, pe)[0]); prev = pe
+            if away:
+                done += L[j]; pe = max(prev, AWAY[1] * th * done / total); pm = (prev + pe) / 2
+            elif len(segs[j]) == 2: continue
+            else: pm = ang(mid_dir(j), prev); pe = ang(tangent(segs, j, True), pm)
+            if len(segs[j]) == 3: role[j] = (arc_part(*g, prev, pm)[0], arc_at(*g, pm), arc_part(*g, pm, pe)[0])
+            prev = pe
         span[i][0] = prev
     for i in cut:                                          # the side after it
         g = geo[i]; th = g[3]; kf = arcs[i][4]; run = [i]; j = i
@@ -507,8 +518,15 @@ def round_contour(segs, keep, stop, parts, radius, over=None, others=(), caps=Fa
             nxt = ang(tangent(segs, kf, False), th)
             role[kf] = (arc_part(*g, nxt, th)[0], g[2], trimmed[kf][1]); tau[kf] = 0.5 + SPLIT_FOLLOW * (tfs[i] - 0.5)
         if kf != i: node[kf] = arc_at(*g, nxt) if nxt < th else g[2]
+        way = 1 if turn(tangent(segs, i - 1, True), tangent(segs, i, False)) > 0 else -1
+        away = AWAY and len(run) > 1 and min(way * turn(tangent(segs, j, False), arcs[i][2]) for j in run[:-1]) < -math.radians(AWAY[0])
+        total = sum(L[j] for j in run[:-1]) or 1.0; done = 0.0
         for j in run[-2::-1]:
-            if len(segs[j]) == 3:
+            if away:
+                done += L[j]; ps = min(nxt, th - AWAY[1] * th * done / total); pm = (ps + nxt) / 2
+                if len(segs[j]) == 3: role[j] = (arc_part(*g, ps, pm)[0], arc_at(*g, pm), arc_part(*g, pm, nxt)[0])
+                nxt = ps
+            elif len(segs[j]) == 3:
                 pm = ang(mid_dir(j), nxt); ps = ang(tangent(segs, j, False), pm)
                 role[j] = (arc_part(*g, ps, pm)[0], arc_at(*g, pm), arc_part(*g, pm, nxt)[0]); nxt = ps
             if j != i: node[j] = arc_at(*g, nxt) if nxt < th else g[2]
@@ -713,7 +731,8 @@ def move_points(contour, f):
 
 def bowl_in(sharp, soft, side):
     """Narrow the bowl of a letter like я as far as rounding shortened its leg, so the bowl does not overhang it.
-    The bowl is scaled towards the stem; the change fades out over the height of the bar under the counter."""
+    The bowl is scaled towards the stem. The change grows smoothly from the foot of the letter to the counter, so the top
+    of the leg moves with the bowl: a change over the bar alone left a wave in the side and bared a corner of the leg."""
     areas = [area(flatten(to_segments(c))) for c in sharp]; ink = 1 if sum(areas) > 0 else -1
     holes = [c for c, v in zip(sharp, areas) if v * ink < 0]
     if not holes: return soft
@@ -725,10 +744,10 @@ def bowl_in(sharp, soft, side):
         return max(xs) if xs else None
     leg0, leg1, bowl = reach(sharp, True), reach(soft, True), reach(soft, False)
     if None in (leg0, leg1, bowl) or leg0 - leg1 <= 0 or bowl - side * stem_x <= 0: return soft
-    s = min(0.5, BOWL * (leg0 - leg1) / (bowl - side * stem_x))
+    s = min(0.5, BOWL * (leg0 - leg1) / (bowl - side * stem_x)); foot = min(xy[1] for c in sharp for xy, _ in c)
     def move(x, y):
-        if side * (x - stem_x) <= 0 or y <= y0: return x
-        t = min(1.0, (y - y0) / (y1 - y0)); return x + (stem_x - x) * s * t * t * (3 - 2 * t)
+        if side * (x - stem_x) <= 0 or y <= foot: return x
+        t = min(1.0, (y - foot) / (y1 - foot)); return x + (stem_x - x) * s * t * t * (3 - 2 * t)
     return [move_points(c, lambda q: (move(q[0], q[1]), q[1])) for c in soft]
 
 def arm_out(sharp, soft, stem_width, share, only=None):
