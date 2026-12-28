@@ -41,6 +41,8 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 29 | 2026-12-28 | Arm of round `r` looked too long in text ("shared", Black) | `round_axis.py`: `ARM_OUT` 0.8 to 0.6; the owner chose from pictures of 80%, 60%, 45%, 30% | All four checks; picture in Black and Bold | da954f97 |
 | 30 | 2026-12-28 | Notch and knob at heavy stroke ends between sharp and round (`a`, `s` at roundness 56 on the landing page) | `round_axis.py`: one more point in up to 3 curves beside a rounded corner (`SPLITS`, `SPLIT_FOLLOW`); the round end is split where it runs the way the sharp side does. `check_round.py` compares the drawn shape with the original, not the stored box | All four checks; pictures at roundness 30, 50, 56, 100 in Black, wide Black, Regular | 07b47ae2 |
 | 31 | 2026-12-28 | After fix 30 the bowl of round `я`, `Я` had a lump on the left in heavy styles | `round_axis.py`: `move_points` moves a curve that only got a point more as the one curve it was, then splits it again; used where the bowl of я is narrowed and the arm of r is stretched | All four checks; picture of я, Я, r in Black at roundness 55 and 100 against a build without the extra points | 87ca215e |
+| 32 | 2026-12-28 | Bump on the right of the foot of `a` between sharp and round, heavy styles | `round_axis.py`: a side that bends away from its corner is spread over 40% of the round end (`AWAY`) | All four checks; pictures of a, d, u in wide Black at roundness 30, 40, 56, 70, 100 | c6955235 |
+| 33 | 2026-12-28 | Wavy left side of the bowl of round `я`, `Я`; a bared corner of the leg in slanted heavy styles | `round_axis.py`, `bowl_in`: the change grows from the foot of the letter to the counter | All four checks; pictures of я, Я in wide Black and slanted Black at roundness 30, 55, 100 | c6955235 |
 
 When you commit, replace "8b94bae9" with the commit.
 
@@ -113,5 +115,8 @@ Mistakes made on this project, so they are not made twice.
 - Fix 30 added points to curves. A later step moves points one by one with a formula that is not a straight line (the bowl of я).
   With more points the outline followed the formula more closely and showed a lump. After a change of structure, look at every
   letter that a later step reshapes (я, Я, r, k, quotes), not only at the letters of the request.
+- The bump on the foot of a was not a fault of the drawing: the sharp foot has a flare, the round one has none, and halfway the
+  flare is half as big. A shape that one end has and the other lacks shows at every value between; pair it with a part of the
+  other shape that bends the opposite way, so the two cancel.
 - Twice the request was guessed wrong from a marked-up screenshot (remove a dot or merge two; stems or
   dots). Ask with an enlarged picture and concrete choices.
