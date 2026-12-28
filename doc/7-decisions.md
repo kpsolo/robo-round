@@ -261,3 +261,18 @@ Each entry: the decision, the reason, and what was rejected.
 ### D18. Work lands on `main`; commit and push on request
 - **Decision:** the first work went to a branch, `round-sans`, and was merged at the owner's request.
   Later work is committed to `main` when the owner asks.
+
+### D31. The page loads a smaller web font and fetches the rest on demand
+- **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted
+  letters are a second file (932,484), loaded when slanted text is shown. A third file with every slant and
+  optical size (1,831,360) is loaded by the slant and optical size sliders. The download zip keeps the full font.
+  The owner chose this on 2026-12-28 from measured options.
+- **Why:** the web font had grown from 1,242,136 to 1,834,840 bytes. The optical size axis is two thirds of it,
+  and the page's smallest text is 16 px, so nothing but the slider uses sizes 8 to 14.
+- **Alternatives, measured as real woff2 files:** no optical size at all (583,516; display sizes lose their
+  design); no slant (1,212,448); width 75 to 125 (1,491,824); fewer extra outline points (`SPLITS` 2: 1,788,948,
+  notches return in `~ ζ ς ξ Ą`); a storage tolerance of 1 unit (1,742,836). A split by script was rejected:
+  the page shows every script and would download 2,391,700 bytes, and a simple split breaks kerning between
+  files (`Р.`, `«Т`) and stress marks (`за́мок`).
+- **Not verified:** real Safari and a physical phone. Checked in Chrome, Edge, Firefox and a WebKit build.
+- **Where:** the research report is `build/research/woff-size.md` (not in git). The page tooling is in `site/`.
