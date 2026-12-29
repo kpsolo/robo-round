@@ -3,7 +3,8 @@
 A rounded variable sans with Latin, Greek and Cyrillic, made from [Roboto Flex](https://github.com/googlefonts/roboto-flex).
 It adds a roundness axis (`ROND`, from the original sharp design to fully round), keeps the weight, width,
 optical size and slant axes of Roboto Flex, and improves Ukrainian: the letter ї, a joined її, stress marks and
-Cyrillic kerning. Try it at <https://kpsolo.github.io/round-sans/>.
+Cyrillic kerning. Try it at <https://kpsolo.github.io/robo-round/>.
+To help, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Status:** version 0.100, in progress. No native reader has reviewed the Ukrainian letters yet, and not every style
 has been judged by eye; [AGENTS.md](AGENTS.md) lists what is not verified, and

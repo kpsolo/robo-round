@@ -6,12 +6,13 @@ Three licenses apply, by kind of file.
 |---|---|---|
 | The font: sources, built fonts, web fonts, the download | `robo-round/`, `build/`, `site/assets/*.woff2`, `site/*.zip` | [SIL Open Font License 1.1](robo-round/OFL.txt) |
 | Scripts | `tools/`, `site/tools/`, `.claude/skills/fix-font-letters/scripts/` | [MIT License](LICENSE) |
-| Docs, the working method and the pictures in them | `doc/`, `README.md`, `AGENTS.md`, `.claude/skills/fix-font-letters/SKILL.md`, the text of `site/` | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Docs, the working method and the pictures in them | `doc/`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `.claude/skills/fix-font-letters/SKILL.md`, the text of `site/` | [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## The font
 
 Robo Round is a modified version of [Roboto Flex](https://github.com/googlefonts/roboto-flex),
-Copyright 2017 The Roboto Flex Project Authors, designed by David Berlow after Christian Robertson.
+copyright The Roboto Flex Project Authors, designed by David Berlow after Christian Robertson.
+The original gives two years, 2011 in its license file and 2017 inside the font; both notices are kept as they were.
 The Open Font License lets anyone use, change and share the font, also in commercial work, as long as
 the license and the copyright notices stay with it and changed versions stay under the same license.
 The font cannot be sold by itself.

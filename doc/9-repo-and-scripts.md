@@ -10,6 +10,7 @@ fonts/
 ├── AGENTS.md                  rules and map for agents and new contributors
 ├── CLAUDE.md                  makes Claude Code load AGENTS.md
 ├── README.md                  what the font is, setup, single commands
+├── CONTRIBUTING.md            how to help: read, report, change
 ├── LICENSES.md, LICENSE, AUTHORS.txt   which license covers what, and who made it
 ├── requirements.txt           Python packages (fontc, fontbakery, fontTools, uharfbuzz)
 ├── doc/                       knowledge and logs, see doc/README.md
@@ -160,10 +161,9 @@ repository; redraw them with `compare.py` or replace that script when they go ou
 
 ## The landing page
 
-The public page is in another repository, `kpsolo/round-sans`, served at
-<https://kpsolo.github.io/round-sans/>. Its source is in `site/` of this repository. It is edited in a separate
-working copy (branch `claude/landing-page-343830`) and merged into `main` when the owner asks, so `site/` in
-`main` can be behind the live page. Update the page only when the owner says a build is ready. The page loads
+The public page is served at <https://kpsolo.github.io/robo-round/> from the `gh-pages` branch of this repository,
+which `site/tools/publish.py` writes. Its source is in `site/`. A change to `site/` in `main` is not online until
+`publish.py` runs. The first page lived in its own repository, `kpsolo/round-sans`, which now only redirects. Update the page only when the owner says a build is ready. The page loads
 three web font files; see D31 in [doc/7](7-decisions.md).
 
 After a font change the page still shows the old font until `site/tools/refresh.py` and `publish.py` run (commands in

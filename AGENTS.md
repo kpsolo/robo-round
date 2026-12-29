@@ -8,8 +8,8 @@ this page holds the rules and the map.
 Sources of variable fonts, edited with [Runebender](https://runebender.org/) and built with
 [fontc](https://github.com/googlefonts/fontc). The first font is **Robo Round** (called Round Sans until 2026-12-29): Roboto Flex with an
 added roundness axis (`ROND`) and Ukrainian improvements. The repository is public, at
-<https://github.com/kpsolo/robo-round>; licenses are in [LICENSES.md](LICENSES.md). The landing page is served from a
-second public repository, `kpsolo/round-sans`.
+<https://github.com/kpsolo/robo-round>; licenses are in [LICENSES.md](LICENSES.md). The landing page is served from
+the `gh-pages` branch of the same repository, at <https://kpsolo.github.io/robo-round/>.
 
 Pictures of other people's fonts, kept for comparison, are not in this repository and must never be added to it:
 the owner keeps them in a private repository that includes this one as a submodule.
