@@ -9,22 +9,24 @@ Where things are, what each script does, and in which order to run them. Rules f
 fonts/
 ├── AGENTS.md                  rules and map for agents and new contributors
 ├── CLAUDE.md                  makes Claude Code load AGENTS.md
-├── README.md                  setup, facts about the font, single commands
+├── README.md                  what the font is, setup, single commands
+├── LICENSES.md, LICENSE, AUTHORS.txt   which license covers what, and who made it
 ├── requirements.txt           Python packages (fontc, fontbakery, fontTools, uharfbuzz)
 ├── doc/                       knowledge and logs, see doc/README.md
 │   ├── data/                  data behind the pages (pair frequencies)
 │   └── images/                pictures used by the pages
 ├── tools/                     scripts, described below
-├── round-sans/
+├── robo-round/
 │   ├── OFL.txt                the license; it travels with the font
 │   ├── reference/             two fonts the checks compare against
 │   └── sources/
-│       ├── RoundSans.designspace     lists the masters and the axes
+│       ├── RoboRound.designspace     lists the masters and the axes
 │       └── 1A-drawings/
 │           ├── Mains/                10 masters, plus 23 slanted ones in Mains/slnt/
 │           ├── Duovars/ Trivars/ Quadravars/   37 corner masters (two, three, four axes at once)
 │           ├── Parametric Axes/      16 masters for the fine-tuning axes; no kerning
 │           └── features/RobotoFlex.fea   OpenType features
+├── site/                      the landing page: index.html, assets/ (web fonts), tools/refresh.py and publish.py
 ├── build/                     generated; ignored by git
 └── .claude/skills/fix-font-letters/   working method and compare.py
 ```
@@ -43,7 +45,7 @@ sources (sharp masters)
    │   ukrainian_pairs.py    apostrophe pairs and ую, by measurement    ┘ this order
    ▼
 round_axis.py   →  build/round/        every master plus its round drawing
-fontc           →  build/RoundSans-ROND.ttf
+fontc           →  build/RoboRound-ROND.ttf
 check_*.py      →  build/check-*.txt
 ```
 
@@ -57,9 +59,9 @@ All run from the repository root with `.venv\Scripts\python.exe -X utf8`.
 
 | Script | What it does | Time |
 |---|---|---|
-| `build.py` | Whole font, then all checks. Keeps the last build as `build/previous.ttf` and the last ten in `build/versions/` | 3 to 5 min |
+| `build.py` | Whole font, then all checks. Keeps the last build as `build/previous.ttf` and the last ten in `build/versions/` | 7 to 22 min |
 | `build.py --quick` | Reuses the round outlines; for feature changes only. It stops if kerning or groups changed, because the width of heavy round letters depends on the kerning | about 2 min |
-| `build.py --preview "TEXT"` | Small font with only those characters, in `build/preview.ttf`; no checks | about 20 s |
+| `build.py --preview "TEXT"` | Small font with only those characters, in `build/preview.ttf`; no checks. Text drawn with it may use only those characters | 30 to 70 s |
 | `build.py --check` | Runs the four checks on the current build | under 1 min |
 | `tester.py [FONT.ttf]` | Writes `build/tester.html`, the test page (see Pictures). Called by `build.py` | seconds |
 | `round_axis.py IN.designspace OUT_DIR [--text ..]` | Writes the build copy with round drawings. Called by `build.py` | 1 to 2 min |
@@ -70,8 +72,8 @@ of `not a valid group name` warnings; they come from the original data and are h
 
 ### Scripts that change the sources
 
-Each one edits `round-sans/sources/` in place, can be run again safely, and has `--check`, which only
-reports. Argument: `round-sans\sources\RoundSans.designspace`.
+Each one edits `robo-round/sources/` in place, can be run again safely, and has `--check`, which only
+reports. Argument: `robo-round\sources\RoboRound.designspace`.
 
 | Script | Writes | Run it again after |
 |---|---|---|
@@ -82,7 +84,15 @@ reports. Argument: `round-sans\sources\RoundSans.designspace`.
 | `rename.py "Name" [--version 0.100]` | Family name, version and maker fields in every master | never, unless the name or version changes |
 
 Settings sit at the top of each script as named constants with a comment, for example `RADIUS`, `ARM`, `BAR` (bar thickness) and `OVERSHOOT` (stroke ends)
-in `round_axis.py`, `QUOTE` (apostrophe and quote size in heavy styles; `QUOTES` and `LOW_QUOTES` list them), `TRIM` and `TRIM_FROM` (how much closer round letters stand, and from which weight), `STOP_TRIM` (the same for the comma and full stop), `BOWL` (how far the bowl of я follows its leg), `END_SPLIT` and `END_BEND` (the shape of hook ends), `SPLITS` and `SPLIT_FOLLOW` (extra points that keep stroke ends smooth between sharp and round), `AWAY` (a flared side beside a round corner, as at the foot of a), `ARM_OUT` and `NO_CAPS` (the arm of r), `JOIN` (the join of arm and tail in y), `K_OUT` (the upper arm of k), `CLOSE`, `TIGHT_IN` and `BETWEEN` (room a kerned pair keeps), `QUOTE_DROP` (how low the round apostrophe stands) and `HOLE` (which counters are rounded) in `round_axis.py`, `SET` (kerning chosen by eye) in `latin_kerning.py`, `DOT_GAP` and `MERGED` in `ukrainian.py`, `ROOM` for single pairs that need more space.
+in `round_axis.py`, `QUOTE` (apostrophe and quote size in heavy styles; `QUOTES` and `LOW_QUOTES` list them), `TRIM` and `TRIM_FROM` (how much closer round letters stand, and from which weight), `STOP_TRIM` (the same for the comma and full stop), `BOWL` (how far the bowl of я follows its leg), `END_SPLIT` and `END_BEND` (the shape of hook ends), `SPLITS` and `SPLIT_FOLLOW` (extra points that keep stroke ends smooth between sharp and round), `AWAY` (a flared side beside a round corner, as at the foot of a), `ARM_OUT` and `NO_CAPS` (the arm of r), `JOIN` (the join of arm and tail in y), `K_OUT` (the upper arm of k), `X_OUT` and `X_EVEN` (how far the strokes of x lie flatter in heavy round styles, and how far they become equal and straight), `CLOSE`, `TIGHT_IN` and `BETWEEN` (room a kerned pair keeps), `QUOTE_DROP` (how low the round apostrophe stands) and `HOLE` (which counters are rounded) in `round_axis.py`, `SET` (kerning chosen by eye) in `latin_kerning.py`, `DOT_GAP` and `MERGED` in `ukrainian.py`, `ROOM` for single pairs that need more space.
+
+Many settings of `round_axis.py` can be set for one run with an environment variable of the same name and the prefix
+`ROUND_` (`ROUND_X_OUT=0.25`, `ROUND_ARM_OUT`, `ROUND_SPLITS`, ...; search the script for `environ`). That is how
+options are built for the owner to choose from: one `--preview` per value, each copied aside, then one picture.
+The value in the script is the one that ships.
+
+`ROUND_SHOW="x X"` makes `round_axis.py` print, for every master, how much side room those letters give back and which
+kerned pairs hold them. Use it when a round letter stands far from its neighbours in one style.
 
 ### Checks
 
@@ -90,10 +100,10 @@ Each takes the built font and prints `all good` or lines starting with `FAIL`.
 
 | Script | Passes when | Compares with |
 |---|---|---|
-| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї and Ї excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `round-sans/reference/RobotoFlex.ttf` |
+| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї and Ї excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `robo-round/reference/RobotoFlex.ttf` |
 | `check_ukrainian.py` | `її` joins and splits as designed; four-dot `її` is readable; stress marks sit over their letters | nothing |
 | `check_cyrillic.py` | Open pairs such as `То` are pulled together; no pair gets too close; dots of ї are round and clear of neighbours; 108 styles | nothing |
-| `check_latin.py` | Regular is spaced as before; open pairs such as `P.` and `AV` are pulled together everywhere; nothing gets too close; 72 styles | `round-sans/reference/RoundSans-before-latin-kerning.ttf` |
+| `check_latin.py` | Regular is spaced as before; open pairs such as `P.` and `AV` are pulled together everywhere; nothing gets too close; 72 styles | `robo-round/reference/RoboRound-before-latin-kerning.ttf` |
 
 One more check is a report and never fails the build ([decision D22](7-decisions.md)):
 
@@ -103,8 +113,12 @@ One more check is a report and never fails the build ([decision D22](7-decisions
 | `check_uniformity.py FONT.ttf --pair KA` | One pair in every style: kerning, closest distance, share of the gap in "nn". 20 s |
 | `check_uniformity.py FONT.ttf --style "wght=600,opsz=144"` | Everything found in one style. 15 s |
 
+**What no check covers.** The shapes between sharp and round (roundness 20 to 80): `check_round.py` passes even
+without the extra points of D30, when heavy stroke ends show a notch. Pairs without kerning in the round design.
+Look at pictures for both ([page 5](5-our-font-todo.md), still to do).
+
 Known cases that a check accepts are named in the script with a comment (`KNOWN`), and listed on
-[page 5](5-our-font-todo.md). General font health: `.venv\Scripts\fontbakery.exe check-opentype build\RoundSans-ROND.ttf`.
+[page 5](5-our-font-todo.md). General font health: `.venv\Scripts\fontbakery.exe check-opentype build\RoboRound-ROND.ttf`.
 
 ### Pictures
 
@@ -122,7 +136,7 @@ the page to someone, `tools\tester.py --embed --out build\tester-one-file.html` 
 settings and saves a screenshot. It needs Chrome or Edge.
 
 ```powershell
-.venv\Scripts\python.exe -X utf8 .claude\skills\fix-font-letters\scripts\compare.py --font build\previous.ttf --font build\RoundSans-ROND.ttf --text "її Жк" --base "ROND=100,opsz=14" --style "wght=800,wdth=115" --out build\shot.png
+.venv\Scripts\python.exe -X utf8 .claude\skills\fix-font-letters\scripts\compare.py --font build\previous.ttf --font build\RoboRound-ROND.ttf --text "її Жк" --base "ROND=100,opsz=14" --style "wght=800,wdth=115" --out build\shot.png
 ```
 
 Leave out `--style` to get the extremes: heaviest, lightest, narrowest, widest, largest and smallest
@@ -133,10 +147,14 @@ repository; redraw them with `compare.py` or replace that script when they go ou
 
 | Path | What |
 |---|---|
-| `RoundSans-ROND.ttf` | The font |
+| `RoboRound-ROND.ttf` | The font |
 | `previous.ttf` | The build before the last one |
 | `preview.ttf` | The last `--preview` font |
-| `round/`, `roundwork/` | Build copy of the masters and fontc's cache. Deleting them makes the next build slow (about nine minutes) |
+| `versions/` | The last ten builds, named by time. Compare against one of these, not against `previous.ttf`, after more than one build |
+| `tester.html` | The test page, written by every build |
+| `pictures/` | Pictures and option fonts made while working. Safe to delete |
+| `research/` | The web font size research: `woff-size.md`, its pictures and scripts ([decision D31](7-decisions.md)) |
+| `round/`, `roundwork/` | Build copy of the masters and fontc's cache. Deleting them makes the next build slower |
 | `check-*.txt`, `fontc.log` | Results of the last run |
 | `.building` | Present while a build runs |
 
@@ -147,3 +165,21 @@ The public page is in another repository, `kpsolo/round-sans`, served at
 working copy (branch `claude/landing-page-343830`) and merged into `main` when the owner asks, so `site/` in
 `main` can be behind the live page. Update the page only when the owner says a build is ready. The page loads
 three web font files; see D31 in [doc/7](7-decisions.md).
+
+After a font change the page still shows the old font until `site/tools/refresh.py` and `publish.py` run (commands in
+the [README](../README.md)). Look at the changed letters in the new build before asking for a publish: a faulty build
+went online once because the warning came after the request.
+
+### Web font size
+
+| Fact | Value |
+|---|---|
+| Full font, `build/RoboRound-ROND.ttf` | about 5.4 MB; `gvar` (how points move along the axes) is 95% of it |
+| Page font: upright, `opsz` 14 to 144 | 847,304 bytes |
+| What costs most | `opsz` (two thirds of the 5-axis web font), then `slnt` (one third) |
+| What does not help | Splitting by script on a page that shows every script; other storage settings (already optimal) |
+
+Measure a real `.woff2`, do not estimate from the `.ttf`: the project's `.venv` cannot write woff2 (no `brotli`), but
+the `uv run ... --with "fonttools[woff]"` command in the README can. A split by script needs Cyrillic together with its
+own punctuation, digits and accents, or kerning (`Р.`, `«Т`) and stress marks (`за́мок`) break. The measured options
+are in D31 and in `build/research/woff-size.md` (not in git).

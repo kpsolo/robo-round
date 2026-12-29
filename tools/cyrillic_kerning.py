@@ -1,6 +1,6 @@
 """Give Cyrillic letters the kerning of the Latin letters they resemble. Edits the sources in place.
 
-    python tools/cyrillic_kerning.py round-sans/sources/RoundSans.designspace [--check]
+    python tools/cyrillic_kerning.py robo-round/sources/RoboRound.designspace [--check]
 
 Roboto Flex has kerning for Latin but none for Cyrillic. Each Cyrillic group below takes the values
 of the Latin group whose side has the same shape. Latin kerning is not touched.

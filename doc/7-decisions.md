@@ -9,7 +9,7 @@ Each entry: the decision, the reason, and what was rejected.
 ## Foundations
 
 ### D1. A modified Roboto Flex, not a new design
-- **Decision:** Round Sans starts from [Roboto Flex](https://github.com/googlefonts/roboto-flex) at commit
+- **Decision:** the font starts from [Roboto Flex](https://github.com/googlefonts/roboto-flex) at commit
   `739e06dc`, the one Google Fonts builds from.
 - **Why:** the owner wanted a popular free variable font with solid architecture, many axes and Cyrillic.
   Roboto Flex has 13 axes, Latin, Greek and Cyrillic, and the SIL Open Font License allows changed versions.
@@ -37,7 +37,7 @@ Each entry: the decision, the reason, and what was rejected.
 - **Why:** each of those was a real mistake in this project. See the lessons in [the fix log](8-fix-log.md#lessons).
 
 ### D6. Reference fonts are committed
-- **Decision:** the original Roboto Flex and one early build of ours live in `round-sans/reference/`.
+- **Decision:** the original Roboto Flex and one early build of ours live in `robo-round/reference/`.
 - **Why:** two checks need them. They used to sit in a temporary folder that the system may delete.
 - **Cost:** about 5 MB in the repository.
 
@@ -243,9 +243,34 @@ Each entry: the decision, the reason, and what was rejected.
   master to master; that failed `check_round.py` for `З`, `Ҙ`, `₡` at slant -10, weight 700. At 0.6 the largest
   difference measured is 0.8 units and the check passes.
 
+### D32. The strokes of round x lie flatter in heavy styles
+- **Decision:** in heavy round masters each stroke of `x` and `X` is turned about its own middle and widened so its
+  thickness stays. Its ends move out by 60% of what rounding took off that side of the letter (`X_OUT`); the tool
+  rounds the letter once to measure that, then again. `х`, `Х` and `Χ` are made from them. The owner chose the
+  amount from three pictures on 2026-12-29.
+- **Why:** rounding cuts the pointed corner of each arm, and the round cap must stay inside the height. Round `x` was 25%
+  narrower than sharp `x` in wide Black (1334 to 1000 units) and looked pinched beside `a` and `s`.
+- **Alternatives, measured in wide Black:** the chosen amount gives 1150 units (86% of sharp); more gives 1237 (93%)
+  with strokes at about 45 degrees; still more gives 1329 (100%), and the letter starts to look like a multiplication
+  sign. Stretching the whole letter sideways makes the strokes thicker (lesson in doc/8).
+- **Equal, straight strokes:** in Black one stroke of `x` is a third thicker than the other, and the thinner one is drawn in
+  two shifted halves, so that it seems to run straight through the thick one. With round ends the four lobes then differ
+  in size and place, and the letter seemed to lean. In heavy round masters both strokes get the mean thickness and each
+  becomes one straight band (`X_EVEN`). The loss is measured after that step.
+- **Display Black:** the owner found `x` still small there, saw three widths (79%, 84% and 88% of sharp) and kept the
+  rule of the text styles (79%) on 2026-12-29. A wider `x` would not stand closer: see the known limit in doc/5.
+- **The master between two others:** display Bold (`opsz144_wght700`) gets the mean strength of display Regular and display
+  Black, as it does for side room (`BETWEEN`). At full strength its change reached condensed display Bold, which has no
+  master of its own: `x` was 93% of sharp there and `ox` 11 units apart. Now 88% and 23 units.
+- **Rejected rule:** the pictures were made with ends moved out by 15% of half the letter's width. That is the same in
+  wide Black, but in condensed display Bold, where rounding takes little, it made round `Х` wider than sharp `Х`
+  (104%) and put it 9 units from the dots of `ї`; `check_cyrillic.py` failed. A share of the loss cannot do that.
+- **Limits:** the sharp design and Regular do not change. `v`, `y`, `k`, `V`, `A` lose 11 to 16% and stay as they are.
+  `ҳ`, `Ҳ`, `ӿ`, `Ӿ` are drawn apart and keep the old shape (doc/5, still to do).
+
 ## Name, license, publishing
 
-### D16. The font is called Round Sans, version 0.100
+### D16. The font is called Round Sans, version 0.100 (renamed in D33)
 - **Decision:** new family name and version in all masters. Google is no longer named as the maker and
   the Roboto trademark line is gone. The original copyright, the designer credit and the license stay.
 - **Why:** with the old name an installed copy clashed with the real Roboto Flex, and a changed font must
@@ -254,13 +279,29 @@ Each entry: the decision, the reason, and what was rejected.
 
 ### D17. The landing page lives in its own public repository
 - **Decision:** `kpsolo/round-sans` holds only the page, the web font, the license and credits, and is
-  served by GitHub Pages. This repository stays private.
+  served by GitHub Pages. This repository stays private. (Changed on 2026-12-29: see D33. The page still has its own repository.)
 - **Why:** GitHub Pages sites are public, and serving one from a private repository needs a paid plan.
 - **Rule:** the page is updated only when the owner says a build is ready.
 
 ### D18. Work lands on `main`; commit and push on request
 - **Decision:** the first work went to a branch, `round-sans`, and was merged at the owner's request.
   Later work is committed to `main` when the owner asks.
+
+### D33. The font is called Robo Round and gets a public repository
+- **Decision:** on 2026-12-29 the owner renamed the font to Robo Round and chose to open the sources. The folder is
+  `robo-round/`, the designspace `RoboRound.designspace`, the built font `build/RoboRound-ROND.ttf`. A new public
+  repository holds everything except `doc/references/` (pictures of another font, not ours to publish), with the
+  history copied without those files. The private repository keeps the references and includes the public one as a
+  submodule.
+- **Licenses:** the font stays under the SIL Open Font License 1.1 (`robo-round/OFL.txt`). Scripts are under the MIT
+  License (`LICENSE`), docs and pictures under CC BY 4.0; `LICENSES.md` says which covers what. The owner chose
+  these. The pair counts taken from the BrUK corpus keep that corpus's license, CC BY-NC-SA 4.0.
+- **Name:** the owner first proposed Roboto Round. The original font says "Roboto is a trademark of Google", so the
+  word stays out of the name (rule 9); the description still says the font is a modified Roboto Flex. Round Sans was
+  not unique (D16).
+- **Not verified:** the name was checked with two web searches and a GitHub search only. No trademark search was made.
+- **Commit e-mail:** the author's address stays in the history. The same address is already public in other
+  repositories of the account; the owner made that the condition.
 
 ### D31. The page loads a smaller web font and fetches the rest on demand
 - **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted

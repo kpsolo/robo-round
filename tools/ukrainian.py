@@ -1,6 +1,6 @@
 """Ukrainian spacing and stress marks for the sharp masters. Edits the sources in place.
 
-    python tools/ukrainian.py round-sans/sources/RoundSans.designspace [--check]
+    python tools/ukrainian.py robo-round/sources/RoboRound.designspace [--check]
 
 1. Kerning around ї and Ї. Without it the four dots of "її" are evenly spaced and the
    word is hard to read. The gap to the next letter becomes the gap inside ї plus SHARE

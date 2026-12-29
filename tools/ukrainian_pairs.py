@@ -1,6 +1,6 @@
 """Set a few Ukrainian pairs by measuring the drawings. Edits the sources in place. Run it last.
 
-    python tools/ukrainian_pairs.py round-sans/sources/RoundSans.designspace [--check]
+    python tools/ukrainian_pairs.py robo-round/sources/RoboRound.designspace [--check]
 
 1. The apostrophe. In Regular a letter stands 0.9 of the gap in "nn" from the apostrophe. In bold styles
    the letters move together but the apostrophe did not: in Black it stood 1.4 gaps away. Every pair of

@@ -43,6 +43,9 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 31 | 2026-12-28 | After fix 30 the bowl of round `я`, `Я` had a lump on the left in heavy styles | `round_axis.py`: `move_points` moves a curve that only got a point more as the one curve it was, then splits it again; used where the bowl of я is narrowed and the arm of r is stretched | All four checks; picture of я, Я, r in Black at roundness 55 and 100 against a build without the extra points | 87ca215e |
 | 32 | 2026-12-28 | Bump on the right of the foot of `a` between sharp and round, heavy styles | `round_axis.py`: a side that bends away from its corner is spread over 40% of the round end (`AWAY`) | All four checks; pictures of a, d, u in wide Black at roundness 30, 40, 56, 70, 100 | c6955235 |
 | 33 | 2026-12-28 | Wavy left side of the bowl of round `я`, `Я`; a bared corner of the leg in slanted heavy styles | `round_axis.py`, `bowl_in`: the change grows from the foot of the letter to the counter | All four checks; pictures of я, Я in wide Black and slanted Black at roundness 30, 55, 100 | c6955235 |
+| 34 | 2026-12-29 | Round `x`, `х` (and `X`, `Х`) looked pinched in heavy wide styles: 25% narrower than sharp | `round_axis.py`, `x_out`: the letter is rounded once to measure the loss; then each stroke is turned about its own middle, its ends 60% of the loss further out (times the weight factor), widened so its thickness stays, and rounded again | All four checks; pictures of `axis хХ` in wide Black, Black, Bold and condensed display Bold at roundness 50 and 100 | e66595bc |
+| 35 | 2026-12-29 | Round `x` seemed to lean in Black, most in display Black, and still looked small there | `round_axis.py`, `x_out`: both strokes get the mean thickness and each becomes one straight band (`X_EVEN` 1), before the loss is measured. The master between two others gets their mean strength. `ROUND_SHOW` prints which kerned pairs hold a letter's side room | All four checks; pictures of `axis oxo nxn хХ` in display Black, wide Black, Black at roundness 55, Bold | e66595bc |
+| 36 | 2026-12-29 | The name Round Sans was not unique, and the folder and file names carried it | Renamed to Robo Round: `tools/rename.py` in 85 masters, folder `robo-round/`, `RoboRound.designspace`, built font `build/RoboRound-ROND.ttf`. Licenses and credits added for a public repository (D33) | Full build, all four checks; name table read back; outlines, kerning and features equal to the build before, table by table | 13e98c35 |
 
 When you commit, replace "8b94bae9" with the commit.
 
@@ -68,6 +71,8 @@ Mistakes made on this project, so they are not made twice.
   Keep the size, change only the shape.
 - A master in the middle of an axis also shapes styles far from it. Wider dots in display Bold crowded
   `ї!` in condensed display Bold, though every master passed on its own.
+  It happened again with `x`: all checks passed, and only a measurement in that style showed `ox` at 11 units. A change scaled by
+  weight needs the mean strength in such a master (`BETWEEN`), and a look at condensed display Bold.
 - A master without kerning cannot make room for a shape that grows. Leave its shapes alone.
 - The thin-stroke master was borrowed for thicker bars. It also moves diagonals, the slash and accents:
   398 of 423 drawn glyphs. Measure everything a borrowed drawing moves before using it.
@@ -95,6 +100,18 @@ Mistakes made on this project, so they are not made twice.
   builds it already holds the change. Compare against a named file in `build/versions/`.
 - A limit tightened for Black (counters) undid the owner's choice at weight 600 (middle bar 84%, not 90%).
   After changing a limit, measure again in the style the request was about.
+- A round end on a slanted stroke with a level cut loses far more than a round end on an upright one: the pointed
+  corner goes, and the cap must stay inside the height. In `x` both ends of both strokes lose it, a quarter of the
+  width in Black. Making the arms longer cannot give it back; only flatter strokes can.
+- The first rule for `x` added a share of the letter's width. It was tuned in wide Black, and in condensed display Bold it made
+  the round `Х` wider than the sharp one and pushed it into the dots of `ї`. A correction should be a share of what was
+  lost, measured in each master, not a share of the size.
+- The sharp drawing holds corrections made for flat ends: unequal strokes in `x`, halves shifted where strokes cross. Round ends
+  turn them into faults: lobes of different size, a letter that seems to lean. When a round letter looks crooked, read the
+  point coordinates of the sharp one before changing the rounding.
+- A letter can look small because of the room around it, not its size. In display Black `x` stood 134 units from stems,
+  because one kerned pair (`ox`, -110) held its whole side. Measure the gaps to a stem and to a round letter before
+  making a letter wider: more width does not bring it closer.
 
 **About the work**
 - A script stopped at the first slanted master and left the others half changed. Scripts now work
@@ -105,7 +122,8 @@ Mistakes made on this project, so they are not made twice.
 - A check compared measured gaps, so it failed whenever an outline was redrawn. It now compares the
   kerning itself. When a check fails, test the check as well.
 - The first close-up used letters that the preview font did not hold, and the browser drew them in another
-  font. A preview holds only the characters asked for; ask for every character in the test text.
+  font. A preview holds only the characters asked for; ask for every character in the test text. It happened again
+  with a Cyrillic `о` typed where the preview held the Latin `o`: they look the same in the command.
 - A check of the sharp design compared the box that the font stores. That box holds control points, so it changed when a curve
   got a point more, though the shape was the same (`₡`). Compare the drawn shape.
 - A point that splits a curve at a different place in each master bends the shape between masters, even though every
@@ -118,5 +136,12 @@ Mistakes made on this project, so they are not made twice.
 - The bump on the foot of a was not a fault of the drawing: the sharp foot has a flare, the round one has none, and halfway the
   flare is half as big. A shape that one end has and the other lacks shows at every value between; pair it with a part of the
   other shape that bends the opposite way, so the two cancel.
+- The web font size was first estimated from the uncompressed file (times 0.48), and a split by script was advised.
+  Real files showed the split makes the landing page download more, and breaks Ukrainian kerning and stress marks.
+  Measure the real thing, on the real page, before advising.
+- A build with a lumpy `я` went to the public page: the publish request was sent before anyone had looked at the letters
+  that a later step reshapes. Look first, then ask for the publish.
+- A second session measured sizes with full builds while this one waited. Two sessions share `build/`: agree who builds,
+  and let the other keep a copy of the published font to put back.
 - Twice the request was guessed wrong from a marked-up screenshot (remove a dot or merge two; stems or
   dots). Ask with an enlarged picture and concrete choices.

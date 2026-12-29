@@ -31,7 +31,7 @@ Rounding alone makes a letter look smaller and its thin strokes weaker, so the r
   width and height are equal), and the merged middle of "її" gets half ovals as ends.
 """
 import copy
-import argparse, math, os, unicodedata
+import argparse, glob, math, os, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, SourceDescriptor
 from fontTools.pens.recordingPen import RecordingPointPen
@@ -87,6 +87,9 @@ K_OUTS = ("k", "ka")                                 # at the thickness ARM: its
 JOG = 0.25               # a step shorter than this many stems where a stroke meets a tail (y, у) ...
 JOINS = tuple(os.environ.get("ROUND_JOINS", "y").split())
 JOIN = float(os.environ.get("ROUND_JOIN", 0.3))   # ... is blended away when round and heavy: the tail runs into the side this many stems up
+X_OUT = float(os.environ.get("ROUND_X_OUT", 0.6))    # in heavy round masters the strokes of x lie flatter: their ends move out by this share of what rounding took off that side
+X_EVEN = float(os.environ.get("ROUND_X_EVEN", 1.0))   # ... and get this share of the way to one thickness: in Black one is a third thicker, so its round ends are bigger and x seems to lean
+X_OUTS = ("x", "X")                                  # ... at the same thickness; rounding cuts their pointed corners, a quarter of the width in wide Black (х, Х and Χ are made from them)
 NO_CAPS = tuple(os.environ.get("ROUND_NO_CAPS", "r").split())   # letters whose sideways ends keep the plain corner rounding
 STOPS = "comma period semicolon colon ellipsis".split()
 STOP_TRIM = float(os.environ.get("ROUND_STOP_TRIM", 0.5))   # these marks give back this share of their left side room when round, in every weight
@@ -760,6 +763,42 @@ def arm_out(sharp, soft, stem_width, share, only=None):
     out = [move_points(c, lambda q: (q[0] + max(0.0, q[0] - edge) * share, q[1])) if only in (None, i) else c for i, c in enumerate(soft)]
     return out, max(0, round(reach(out) - reach(soft)))
 
+def span(contours, lean=0.0):
+    """Width of a drawing, measured along the slant."""
+    xs = [q[0] - lean * q[1] for c in contours for q in flatten(to_segments(c))]
+    return max(xs) - min(xs)
+
+def x_out(contours, out, even=0.0, lean=0.0):
+    """Lay the two strokes of x flatter, each about its own middle, so that both ends are out units further from it, and
+    keep their thickness. With even, each stroke also goes that share of the way to the mean thickness of the two, and
+    its two halves, which the drawing shifts against each other where the strokes cross, move that share of the way into
+    one line (a step of one unit stays, so no two points fall together).
+    A stroke is a contour of straight lines from the foot to the top of the letter; any other contour stays."""
+    pts = [(xy[0] - lean * xy[1], xy[1]) for c in contours for xy, _ in c]
+    lo, hi = min(q[1] for q in pts), max(q[1] for q in pts); shift = 2 * out / (hi - lo)
+    strokes = {}
+    for i, c in enumerate(contours):
+        q = [(xy[0] - lean * xy[1], xy[1]) for xy, _ in c]; ys = [v[1] for v in q]
+        ends = [sorted(v[0] for v in q if abs(v[1] - y) < 0.5) for y in (min(ys), max(ys))]
+        if any(typ != "line" for _, typ in c) or min(ys) > lo + 5 or max(ys) < hi - 5 or min(len(e) for e in ends) != 2: continue
+        xb, xt = sum(ends[0]) / 2, sum(ends[1]) / 2; k = (xt - xb) / (max(ys) - min(ys))
+        strokes[i] = (q, xb, xt, k, min(ys), max(ys), (ends[0][1] - ends[0][0] + ends[1][1] - ends[1][0]) / 2 / math.sqrt(1 + k * k))
+    mean = sum(v[-1] for v in strokes.values()) / len(strokes) if strokes else 0
+    res = []
+    for i, c in enumerate(contours):
+        if i not in strokes: res.append(c); continue
+        q, xb, xt, k, y0, y1, thick = strokes[i]; k2 = k + math.copysign(shift, k)
+        f = math.sqrt((1 + k2 * k2) / (1 + k * k)) * (1 + even * (mean / thick - 1)); ym = (y0 + y1) / 2
+        off = [x - xb - (y - y0) * k for x, y in q]            # every point, measured from the middle line of the stroke
+        for side in (-1, 1):
+            foot, top = ([o for o, v in zip(off, q) if abs(v[1] - y) < 0.5 and o * side > 0] for y in (y0, y1))
+            mid = [j for j, v in enumerate(q) if y0 + 0.5 < v[1] < y1 - 0.5 and off[j] * side > 0]
+            if len(foot) != 1 or len(top) != 1 or len(mid) != 2: continue
+            step = abs(off[mid[0]] - off[mid[1]]); share = min(even, 1 - 1 / step) if step > 1 else 0.0
+            for j in mid: off[j] += share * (foot[0] + (top[0] - foot[0]) * (q[j][1] - y0) / (y1 - y0) - off[j])
+        res.append([(((xb + xt) / 2 + (y - ym) * k2 + o * f + lean * y, y), typ) for (x, y), o, (_, typ) in zip(q, off, c)])
+    return res
+
 def kind(gs, n, g):
     """Unicode category of a glyph; an alternate such as ka.bgr takes it from its base glyph."""
     u = g.unicodes if getattr(g, "unicodes", None) else getattr(read(gs, n.split(".")[0])[0], "unicodes", None) if "." in n and n.split(".")[0] in gs else None
@@ -788,6 +827,10 @@ def build_master(job):
     heavy = min(1.0, max(0.0, (width / UPM - QUOTE_FROM) / (QUOTE_FULL - QUOTE_FROM)))
     quote = 1 - (1 - QUOTE) * heavy
     closer = min(1.0, max(0.0, (width / UPM - TRIM_FROM) / (QUOTE_FULL - TRIM_FROM)))
+    flat = heavy                                           # how much of the x rule a master gets: a master between two others gets their mean,
+    if os.path.basename(src) in BETWEEN:                   # or the difference would add to every style beside it (x at opsz 144, weight 700, width 25
+        found = [glob.glob(os.path.join(os.path.dirname(os.path.dirname(src)), "**", m), recursive=True) for m in BETWEEN[os.path.basename(src)]]   # was 93% of sharp, 86% elsewhere)
+        if all(found): flat = sum(min(1.0, max(0.0, (stem(GlyphSet(f[0] + "/glyphs")) / UPM - QUOTE_FROM) / (QUOTE_FULL - QUOTE_FROM))) for f in found) / len(found)
     changes = lambda n: n in QUOTES and quote < 0.995 or n in bars["holes"] or n in bars["fillets"] or n in bars["delta"] or n in bars["waist"] or any(keep or dot for keep, *_, dot in corners.get(n, ()))
     r, w = UFOReader(src), UFOWriter(dst, formatVersion=3)
     info = Glyph(); r.readInfo(info); w.writeInfo(info)
@@ -801,27 +844,34 @@ def build_master(job):
         g, contours, comps = read(gs, n)
         if not changes(n):
             done[n] = (g, contours, comps, None); continue
-        a, b = [], []; caps = kind(gs, n, g) in BAR_KINDS and n not in NO_CAPS
+        caps = kind(gs, n, g) in BAR_KINDS and n not in NO_CAPS
         thick = thicker_bars(n, contours, bars, k, lean)
         plan = corners.get(n) or [((), (), (), (), False)] * len(contours)
-        for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, plan)):
-            s, q = c, c2
-            if keep:
-                segs = to_segments(c2)
-                if n in JOINS and JOIN * heavy: segs = unjog(segs, JOIN * heavy * width)
-                rest = [xy for o, c3 in enumerate(thick) if o != ci for xy, _ in c3]
-                _, q, split = round_contour(thicken(segs, arms, ARM * width, K_OUT * heavy if n in K_OUTS else 0.0) if arms else segs, keep, stop, parts, radius, over, rest, caps)
-                s = sharp_points(to_segments(c), keep, parts, split)
-            if dot: q = round_dot(c2)
-            inner = bars["holes"].get(n, {}).get(ci)
-            if inner and not keep:                         # a small counter loses its corners
-                nodes = [i for i, _ in inner]; curves = [p for _, p in inner]; xs = [xy[0] for xy, _ in c2]; ys = [xy[1] for xy, _ in c2]
-                size = min(max(xs) - min(xs), max(ys) - min(ys))
-                small = min(1.0, max(0.0, (HOLE[1] * width - size) / ((HOLE[1] - HOLE[0]) * width)))
-                rest = tuple(i for i in stop if i not in nodes)
-                _, q, split = round_contour(to_segments(c2), nodes, rest, curves, max(1.0, HOLE_ROUND * small * size / 2))
-                s = sharp_points(to_segments(c), nodes, curves, split)
-            a.append(s); b.append(q)
+        def rounded(thick):
+            a, b = [], []
+            for ci, (c, c2, (keep, stop, parts, arms, dot)) in enumerate(zip(contours, thick, plan)):
+                s, q = c, c2
+                if keep:
+                    segs = to_segments(c2)
+                    if n in JOINS and JOIN * heavy: segs = unjog(segs, JOIN * heavy * width)
+                    rest = [xy for o, c3 in enumerate(thick) if o != ci for xy, _ in c3]
+                    _, q, split = round_contour(thicken(segs, arms, ARM * width, K_OUT * heavy if n in K_OUTS else 0.0) if arms else segs, keep, stop, parts, radius, over, rest, caps)
+                    s = sharp_points(to_segments(c), keep, parts, split)
+                if dot: q = round_dot(c2)
+                inner = bars["holes"].get(n, {}).get(ci)
+                if inner and not keep:                         # a small counter loses its corners
+                    nodes = [i for i, _ in inner]; curves = [p for _, p in inner]; xs = [xy[0] for xy, _ in c2]; ys = [xy[1] for xy, _ in c2]
+                    size = min(max(xs) - min(xs), max(ys) - min(ys))
+                    small = min(1.0, max(0.0, (HOLE[1] * width - size) / ((HOLE[1] - HOLE[0]) * width)))
+                    rest = tuple(i for i in stop if i not in nodes)
+                    _, q, split = round_contour(to_segments(c2), nodes, rest, curves, max(1.0, HOLE_ROUND * small * size / 2))
+                    s = sharp_points(to_segments(c), nodes, curves, split)
+                a.append(s); b.append(q)
+            return a, b
+        a, b = rounded(thick)
+        if n in X_OUTS and (X_OUT or X_EVEN) * flat and not comps:    # round once to see what rounding takes, then again with flatter strokes
+            lost = max(0.0, span(thick, lean) - span(rounded(x_out(thick, 0.0, X_EVEN * flat, lean))[1], lean))
+            a, b = rounded(x_out(thick, X_OUT * flat * lost / 2, X_EVEN * flat, lean))
         if n in bars["fillets"]:
             patches = fillets(thick, bars["fillets"][n], width, b)
             if patches is None:            # this master has no such counter: the patches stay, with no size
@@ -964,6 +1014,8 @@ def main():
             cuts[name] = cut
             if odd: print(f"  {name}: no such counter in {' '.join(odd)}")
             if held: print(f"  {name}: {len(held)} kerned pairs held apart, such as {' '.join(a + '+' + b for a, b in held[:6])}")
+            for n in os.environ.get("ROUND_SHOW", "").split():   # which pairs hold the side room of a letter, and what it gave back
+                print(f"  {name}: {n} gives back {cut.get(n)}, held by {' '.join(x + '+' + y for x, y in held if n in (x, y)) or 'no pair'}")
             if k % 10 == 0 or k == len(jobs): print(f"{k}/{len(jobs)} masters", flush=True)
     for name, (light, heavy) in BETWEEN.items():
         job = next((j for j in jobs if os.path.basename(j[0]) == name), None)
