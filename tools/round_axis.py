@@ -31,7 +31,7 @@ Rounding alone makes a letter look smaller and its thin strokes weaker, so the r
   width and height are equal), and the merged middle of "її" gets half ovals as ends.
 """
 import copy
-import argparse, glob, math, os, unicodedata
+import argparse, glob, math, os, shutil, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, SourceDescriptor
 from fontTools.pens.recordingPen import RecordingPointPen
@@ -89,7 +89,9 @@ JOINS = tuple(os.environ.get("ROUND_JOINS", "y").split())
 JOIN = float(os.environ.get("ROUND_JOIN", 0.3))   # ... is blended away when round and heavy: the tail runs into the side this many stems up
 X_OUT = float(os.environ.get("ROUND_X_OUT", 0.6))    # in heavy round masters the strokes of x lie flatter: their ends move out by this share of what rounding took off that side
 X_EVEN = float(os.environ.get("ROUND_X_EVEN", 1.0))   # ... and get this share of the way to one thickness: in Black one is a third thicker, so its round ends are bigger and x seems to lean
-X_OUTS = ("x", "X")                                  # ... at the same thickness; rounding cuts their pointed corners, a quarter of the width in wide Black (х, Х and Χ are made from them)
+X_OUTS = ("x", "X")
+# pairs of masters whose axes are corrected where both are moved: heavy weight with thinned stems (the fine-tuning axis XOPQ)
+CORRECT = tuple(tuple(p.split("+")) for p in os.environ.get("ROUND_CORRECT", "RobotoFlex_wght1000.ufo+RobotoFlex_XOPQ27.ufo").split(",") if p)                                  # ... at the same thickness; rounding cuts their pointed corners, a quarter of the width in wide Black (х, Х and Χ are made from them)
 NO_CAPS = tuple(os.environ.get("ROUND_NO_CAPS", "r").split())   # letters whose sideways ends keep the plain corner rounding
 STOPS = "comma period semicolon colon ellipsis".split()
 STOP_TRIM = float(os.environ.get("ROUND_STOP_TRIM", 0.5))   # these marks give back this share of their left side room when round, in every weight
@@ -963,6 +965,26 @@ def build_master(job):
     return os.path.basename(src), odd, held, {n: tuple(v) for n, v in cut.items()}
     return dst
 
+def mix(a, b, d, dst, names):
+    """Write a master that nobody drew: a + b - d, point by point (d is the default master). That is the shape the font
+    shows where both axes are moved at once. Kerning and the rest are those of a."""
+    if os.path.exists(dst): shutil.rmtree(dst)
+    shutil.copytree(a, dst)
+    ga, gb, gd, out = (GlyphSet(u + "/glyphs") for u in (a, b, d, dst))
+    add = lambda x, y, z: x + y - z
+    for n in names or ga.keys():
+        if n not in gb or n not in gd: continue
+        (g, ca, pa), (g1, cb, pb), (g0, cd, pd) = (read_file(x, n) for x in (ga, gb, gd))
+        if [len(c) for c in ca] != [len(c) for c in cb] or [len(c) for c in ca] != [len(c) for c in cd] or not len(pa) == len(pb) == len(pd): continue
+        contours = [[((add(x, u[0][0], v[0][0]), add(y, u[0][1], v[0][1])), typ) for ((x, y), typ), u, v in zip(c, c1, c0)] for c, c1, c0 in zip(ca, cb, cd)]
+        comps = [((args[0], tuple(add(x, y, z) for x, y, z in zip(args[1], u[0][1], v[0][1]))), kw) for (args, kw), u, v in zip(pa, pb, pd)]
+        g.width = add(getattr(g, "width", 0), getattr(g1, "width", 0), getattr(g0, "width", 0))
+        marks = [getattr(x, "anchors", None) or [] for x in (g, g1, g0)]
+        if marks[0] and len(marks[0]) == len(marks[1]) == len(marks[2]):
+            g.anchors = [{**m, "x": add(m["x"], u["x"], v["x"]), "y": add(m["y"], u["y"], v["y"])} for m, u, v in zip(*marks)]
+        out.writeGlyph(n, g, draw(contours, comps))
+    return dst
+
 def closure(ufo, text):
     """Glyphs needed for text, including components."""
     gs = GlyphSet(ufo + "/glyphs"); chars = {u: n for n, us in gs.getUnicodes().items() for u in us}
@@ -1005,6 +1027,17 @@ def main():
         s.filename, s.path = name, None
         r = SourceDescriptor(filename=name, layerName=LAYER, name=f"{s.name or name} round", location={**s.location, "ROND": 100})
         s.location = {**s.location, "ROND": 0}; ds.addSource(r)
+    # where two axes are moved at once the round changes of both add up: the long arm of r and the closer spacing of a heavy
+    # weight stay although CORRECT thins the stems again. A round drawing for that corner, made from its real shape, takes them back
+    paths = {os.path.basename(j[0]): j[0] for j in jobs}; flat = {s.filename: s for s in ds.sources if not s.layerName}
+    for one, two in CORRECT:
+        if one not in paths or two not in paths: continue
+        name = one[:-4] + "_" + two.replace("RobotoFlex_", "")
+        src = mix(paths[one], paths[two], default, os.path.join(a.out, "mixed", name), names)
+        jobs.append((src, os.path.join(a.out, name), corners, names, bars))
+        la, lb = flat[one].location, flat[two].location
+        where = {x: (la[x] if la[x] != home[x] else lb[x]) for x in home}
+        ds.addSource(SourceDescriptor(filename=name, layerName=LAYER, name=name[:-4] + " round", location={**where, "ROND": 100}))
     ds.addAxis(AxisDescriptor(tag="ROND", name="ROND", minimum=0, default=0, maximum=100, labelNames={"en": "Roundness"}))
     for i in ds.instances: i.location = {**i.location, "ROND": 0}
     if names: ds.rules, ds.instances = [], []

@@ -324,6 +324,18 @@ Each entry: the decision, the reason, and what was rejected.
 - **Not verified:** real Safari and a physical phone. Checked in Chrome, Edge and Firefox. WebKit on Windows does not
   draw changed letter shapes, so it cannot show the axes that change only heights.
 
+### D36. Heavy weight with thinned stems gets its own round drawing
+- **Decision:** the round design has a correction where weight is 1000 and `XOPQ` is 27 (`CORRECT` in `round_axis.py`).
+  The shape there is not drawn by anyone: it is the heavy master plus the `XOPQ` master minus Regular, which is what
+  the font shows at that point. It is rounded like any master, by its real stem thickness. Chosen by the owner on
+  2026-12-29 over correcting `r` only, or recording a limit.
+- **Why:** every heavy-weight change of the round design (long arm of `r`, wider `x`, closer spacing, smaller quotes)
+  is tied to the weight axis. With the stems thinned again by `XOPQ` those changes stayed and looked wrong.
+- **Cost:** one more round drawing of every changed glyph in the font file.
+- **Limits:** exact only at that corner. Between Regular and the corner the correction grows with both axes multiplied,
+  so at weight 700 with `XOPQ` 53 part of the long arm remains. Display size, narrow and wide heavy styles, the other
+  fine-tuning axes (`YOPQ` thins the bars) and thick stems at a light weight are not corrected.
+
 ### D31. The page loads a smaller web font and fetches the rest on demand
 - **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted
   letters are a second file (932,484), loaded when slanted text is shown. A third file with every slant and
