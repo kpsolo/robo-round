@@ -26,10 +26,10 @@
       <point x="240.7357852128721" y="611.0"/>
     </contour>
     <contour>
-      <point x="-64.39659786462664" y="304.0" type="line"/>
-      <point x="-47.46920771661401" y="400.0" type="line"/>
       <point x="157.530792283386" y="400.0" type="line"/>
       <point x="140.60340213537336" y="304.0" type="line"/>
+      <point x="-64.39659786462664" y="304.0" type="line"/>
+      <point x="-47.46920771661401" y="400.0" type="line"/>
     </contour>
   </outline>
   <lib>

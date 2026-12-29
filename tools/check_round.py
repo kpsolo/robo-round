@@ -15,6 +15,7 @@ from fontTools.pens.boundsPen import BoundsPen
 SMALLER = "’‘”“ʼ‚„"              # drawn smaller in heavy round styles on purpose (QUOTE in round_axis.py)
 LOWERED = "’‘”“ʼ"                # ... and standing lower (QUOTE_DROP)
 MOVED = ",.;:…\u037e"                # ... and standing nearer to the letter before them (STOP_TRIM)
+REPAIRED = "ǺẤẮẾỐ"             # their accent started at another corner in some masters of the original
 INK = 1.12                     # thicker bars and longer stroke ends add at most this much ink
 
 def face(p): return hb.Face(hb.Blob.from_file_path(p))
@@ -47,7 +48,9 @@ for loc in LOCS:
         out = max(a[0] - d[0], a[1] - d[1], d[2] - a[2], d[3] - a[3]); i0, i1 = ink(s, g), ink(q, g)
         changed += abs(i1 - i0) > 100
         if out > max(6, reach) + (QUOTE_DROP if chr(c) in LOWERED else STOP_TRIM * max(0, a[0]) + 60 if chr(c) in MOVED else 0) or i1 > i0 * INK + 100 or i1 < i0 * (QUOTE ** 2 - 0.04 if chr(c) in SMALLER else 0.6): bulge.append((chr(c), round(out), round(i1 / i0, 2) if i0 else 0))
-    drift = [c for c in drift if c not in "їЇ"]      # their dots were redrawn on purpose, see tools/ukrainian.py
+    # їЇ: their dots were redrawn on purpose (tools/ukrainian.py). REPAIRED: letters with the stacked acute accent, which is
+    # twisted in the original between the light small-size masters and their neighbours (tools/fix_start_points.py)
+    drift = [c for c in drift if c not in "їЇ" + REPAIRED]
     failed |= bool(drift)
     print(loc or "default", "| ROND 0 differs:", len(drift), "".join(drift[:20]), "| rounded glyphs:", changed, "| suspicious:", len(bulge), bulge[:8], flush=True)
 sys.exit(failed)

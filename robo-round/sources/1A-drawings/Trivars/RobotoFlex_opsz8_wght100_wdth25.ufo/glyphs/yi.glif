@@ -18,10 +18,10 @@
 			<point x="7" y="1390"/>
 		</contour>
 		<contour>
-			<point x="154" y="0" type="line"/>
 			<point x="154" y="1089" type="line"/>
 			<point x="253" y="1089" type="line"/>
 			<point x="253" y="0" type="line"/>
+			<point x="154" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="252" y="1425" type="qcurve" smooth="yes"/>

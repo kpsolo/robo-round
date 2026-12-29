@@ -82,6 +82,7 @@ reports. Argument: `robo-round\sources\RoboRound.designspace`.
 | `ukrainian.py` | Dots of heavy ї and Ї, the joined glyph `yi_yi`, kerning around ї, `top` anchors on vowels | a change to the shape or width of a vowel, of ї, or of a letter that stands next to ї |
 | `cyrillic_kerning.py` | Cyrillic kerning groups (`cyr_...`) and their values, taken from Latin | any change to Latin kerning |
 | `ukrainian_pairs.py` | Pairs set by measuring the drawings: lowercase letters with the apostrophe, and `ую` ([decision D23](7-decisions.md)) | any of the three above |
+| `fix_start_points.py` | The start point of every contour, where it differs from Regular (a twisted shape between masters) | adding or redrawing a glyph. It reads every drawing and takes several minutes, so `build.py` does not run it; `ukrainian.py` must run after it |
 | `rename.py "Name" [--version 0.100]` | Family name, version and maker fields in every master | never, unless the name or version changes |
 
 Settings sit at the top of each script as named constants with a comment, for example `RADIUS`, `ARM`, `BAR` (bar thickness) and `OVERSHOOT` (stroke ends)
@@ -101,7 +102,7 @@ Each takes the built font and prints `all good` or lines starting with `FAIL`.
 
 | Script | Passes when | Compares with |
 |---|---|---|
-| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї and Ї excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `robo-round/reference/RobotoFlex.ttf` |
+| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї, Ї and five letters with a repaired stacked accent excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `robo-round/reference/RobotoFlex.ttf` |
 | `check_ukrainian.py` | `її` joins and splits as designed; four-dot `її` is readable; stress marks sit over their letters | nothing |
 | `check_cyrillic.py` | Open pairs such as `То` are pulled together; no pair gets too close; dots of ї are round and clear of neighbours; 108 styles | nothing |
 | `check_latin.py` | Regular is spaced as before; open pairs such as `P.` and `AV` are pulled together everywhere; nothing gets too close; 72 styles | `robo-round/reference/RoboRound-before-latin-kerning.ttf` |

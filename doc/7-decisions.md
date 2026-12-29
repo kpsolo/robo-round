@@ -213,9 +213,9 @@ Each entry: the decision, the reason, and what was rejected.
 - **Exception:** `r`, see D29.
 
 ### D29. The arm of round r is longer in heavy weights
-- **Decision:** in the round drawing the arm of `r` is stretched away from the stem by 60% of its length from
+- **Decision:** in the round drawing the arm of `r` is stretched away from the stem by 40% of its length from
   weight 800 up (`ARM_OUT`, growing from Regular), and the advance grows by the same amount. `r` is left out of
-  the round caps of D28 (`NO_CAPS`). The owner chose 80% from pictures of 80%, 110% and 140% on 2026-12-27, then 60% from pictures of 80%, 60%, 45% and 30% in the word "shared" on 2026-12-28: at 80% the arm looked too long in text.
+  the round caps of D28 (`NO_CAPS`). The owner chose 80% from pictures of 80%, 110% and 140% on 2026-12-27, then 60% from pictures of 80%, 60%, 45% and 30% in the word "shared" on 2026-12-28, then 40% from pictures of 60%, 45%, 40% and 35% in wide Black, wide Bold and Black on 2026-12-29 (round `r` in wide Black: 1097 units at 60%, 1027 at 40%; sharp 889): at 80% the arm looked too long in text.
 - **Why:** in Black the arm is 227 units long and 342 thick, also in the sharp design, so any round end ate
   the whole arm: the cap of D28 made it a pointed wedge. A first try that only gave back what rounding took
   changed nothing, because rounding took almost nothing.
@@ -305,7 +305,17 @@ Each entry: the decision, the reason, and what was rejected.
 - **Commit e-mail:** the author's address stays in the history. The same address is already public in other
   repositories of the account; the owner made that the condition.
 
-### D34. The page shows all 14 axes, nine of them under a spoiler
+### D34. Faults of the original that twist a shape are repaired, also in the sharp design
+- **Decision:** where a contour of Roboto Flex starts at another corner in some masters, we give it the start point of
+  Regular (`tools/fix_start_points.py`). This changes the sharp design (`ROND` 0) in the styles between those masters.
+- **Why:** rule 3 keeps the sharp design equal to the original, but here the original is plainly broken: the stem of `ї`
+  is a wedge at weight 324, width 25, optical size 8. The master drawings themselves keep their shape; only the
+  styles in between change. Four grade masters had wrong values from the same cause and are corrected by moving the
+  grade change to the right corners, which is arithmetic, not redrawing.
+- **Limit:** the test for a shifted start compares each contour with Regular in a unit box. It cannot see two contours
+  stored in a different order, or a start shifted on a shape that looks the same after the shift. Not reported upstream yet.
+
+### D35. The page shows all 14 axes, nine of them under a spoiler
 - **Decision:** on 2026-12-29 the owner asked for every axis in "Try it". Grade and the eight fine-tuning axes are in a
   closed block. Opening it loads a fourth web font with all axes (2,495,988 bytes); the other files stay as they are.
 - **Why:** the first load stays at 0.85 MB, and a visitor who only moves slant or optical size still loads 1.83 MB.

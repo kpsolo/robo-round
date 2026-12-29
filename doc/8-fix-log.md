@@ -46,6 +46,8 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 34 | 2026-12-29 | Round `x`, `х` (and `X`, `Х`) looked pinched in heavy wide styles: 25% narrower than sharp | `round_axis.py`, `x_out`: the letter is rounded once to measure the loss; then each stroke is turned about its own middle, its ends 60% of the loss further out (times the weight factor), widened so its thickness stays, and rounded again | All four checks; pictures of `axis хХ` in wide Black, Black, Bold and condensed display Bold at roundness 50 and 100 | 10f485b4 |
 | 35 | 2026-12-29 | Round `x` seemed to lean in Black, most in display Black, and still looked small there | `round_axis.py`, `x_out`: both strokes get the mean thickness and each becomes one straight band (`X_EVEN` 1), before the loss is measured. The master between two others gets their mean strength. `ROUND_SHOW` prints which kerned pairs hold a letter's side room | All four checks; pictures of `axis oxo nxn хХ` in display Black, wide Black, Black at roundness 55, Bold | 10f485b4 |
 | 36 | 2026-12-29 | The name Round Sans was not unique, and the folder and file names carried it | Renamed to Robo Round: `tools/rename.py` in 85 masters, folder `robo-round/`, `RoboRound.designspace`, built font `build/RoboRound-ROND.ttf`. Licenses and credits added for a public repository (D33) | Full build, all four checks; name table read back; outlines, kerning and features equal to the build before, table by table | 3463c14d |
+| 37 | 2026-12-29 | Stem of `ї` (and of the joined `її`) drawn as a crooked wedge at weight 324, width 25, optical size 8, sharp and round; reported from the public page. Inherited from Roboto Flex | New `tools/fix_start_points.py`: 21 contours in 21 files started one or more points ahead of Regular (`ї`, `Ж`, `₽`, `!`, `¡`, five stacked capital accents); four grade masters also got their grade change moved to the right corners. `ukrainian.py` rebuilt `yi_yi` in 3 masters. `check_round.py` names `ǺẤẮẾỐ` as repaired | Full build; all four checks; pictures of `україн її Жж ₽ ! Ấ` before and after at the reported style, sharp and round, and at weight 200, width 40, optical size 10; kerning scripts changed nothing | 1e0f621f |
+| 38 | 2026-12-29 | Arm of round `r` still too long in wide and bold styles | `round_axis.py`: `ARM_OUT` 0.6 to 0.4; the owner chose from pictures of 60%, 45%, 40%, 35% in wide Black, wide Bold and Black | Full build; all four checks; picture of "shared army form" before and after | 1e0f621f |
 
 When you commit, replace "4e009941" with the commit.
 
@@ -59,6 +61,11 @@ When you commit, replace "4e009941" with the commit.
 ## Lessons
 
 Mistakes made on this project, so they are not made twice.
+
+- A letter can look right in every master and still be broken between them. The stem of `ї` started at another corner in
+  three masters; nobody saw it for three days because pictures were taken at Regular, the extremes and heavy styles.
+  Light narrow styles at small optical sizes were never looked at. `fix_start_points.py --check` finds this kind of fault
+  without a picture; run it after adding or redrawing a glyph.
 
 **About the design**
 - The spacing of т was blamed first. It matched four good fonts; the missing kerning was the cause.

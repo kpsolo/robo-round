@@ -19,10 +19,10 @@
 			<point x="819" y="1868"/>
 		</contour>
 		<contour>
-			<point x="486" y="1940" type="line"/>
 			<point x="443" y="2003" type="line"/>
 			<point x="834" y="2249" type="line"/>
 			<point x="905" y="2146" type="line"/>
+			<point x="486" y="1940" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="_top" x="512" y="1456"/>
