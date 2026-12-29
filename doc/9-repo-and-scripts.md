@@ -163,7 +163,7 @@ repository; redraw them with `compare.py` or replace that script when they go ou
 
 The public page is served at <https://kpsolo.github.io/robo-round/> from the `gh-pages` branch of this repository,
 which `site/tools/publish.py` writes. Its source is in `site/`. A change to `site/` in `main` is not online until
-`publish.py` runs. The first page lived in its own repository, `kpsolo/round-sans`, which now only redirects. Update the page only when the owner says a build is ready. The page loads
+`publish.py` runs. Update the page only when the owner says a build is ready. The page loads
 three web font files; see D31 in [doc/7](7-decisions.md).
 
 After a font change the page still shows the old font until `site/tools/refresh.py` and `publish.py` run (commands in

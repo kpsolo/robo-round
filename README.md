@@ -173,9 +173,4 @@ The command stops if a web font shapes text differently from the full one.
 python site/tools/publish.py "What changed"
 ```
 
-The first run creates the branch. Then choose it once in the repository settings, under Pages. When the new page is
-online, turn the old address (`kpsolo/round-sans`) into a redirect. This removes the old page from that repository:
-
-```powershell
-python site/tools/publish.py --redirect
-```
+The first run creates the branch. Then choose it once in the repository settings, under Pages.

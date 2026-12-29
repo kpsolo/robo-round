@@ -1,11 +1,10 @@
 """Publish the landing page to GitHub Pages.
 
     python site/tools/publish.py "What changed"     site/ to the gh-pages branch of kpsolo/robo-round
-    python site/tools/publish.py --redirect         a redirect to the new address, to the old kpsolo/round-sans
 
 Works in its own clones under build/, so nothing but the named files is pushed and your checkout stays as it is.
 The first publish creates the gh-pages branch; then choose it once in the repository settings under Pages.
-Run --redirect only when the new page is online. Commits use the GitHub no-reply address.
+Commits use the GitHub no-reply address.
 """
 import argparse
 import shutil
@@ -56,13 +55,8 @@ def publish(source, repo, branch, clone, message):
 def main():
     parser = argparse.ArgumentParser(description="Publish the landing page to GitHub Pages.")
     parser.add_argument("message", nargs="?", default="Update the page")
-    parser.add_argument("--redirect", action="store_true", help="publish the redirect to the old repository instead")
     args = parser.parse_args()
-    if args.redirect:
-        publish(SITE / "tools" / "redirect", "kpsolo/round-sans", "main", ROOT / "build" / "redirect",
-                "Round Sans is now Robo Round: send visitors to the new page")
-    else:
-        publish(SITE, "kpsolo/robo-round", "gh-pages", ROOT / "build" / "pages", args.message)
+    publish(SITE, "kpsolo/robo-round", "gh-pages", ROOT / "build" / "pages", args.message)
 
 
 if __name__ == "__main__":

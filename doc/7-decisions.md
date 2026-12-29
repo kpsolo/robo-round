@@ -279,7 +279,7 @@ Each entry: the decision, the reason, and what was rejected.
 
 ### D17. The landing page lives in its own public repository
 - **Decision:** `kpsolo/round-sans` holds only the page, the web font, the license and credits, and is
-  served by GitHub Pages. This repository stays private. (Changed on 2026-12-29: see D33. The page still has its own repository.)
+  served by GitHub Pages. This repository stays private. (Changed on 2026-12-29: see D33.)
 - **Why:** GitHub Pages sites are public, and serving one from a private repository needs a paid plan.
 - **Rule:** the page is updated only when the owner says a build is ready.
 
@@ -300,6 +300,8 @@ Each entry: the decision, the reason, and what was rejected.
   word stays out of the name (rule 9); the description still says the font is a modified Roboto Flex. Round Sans was
   not unique (D16).
 - **Not verified:** the name was checked with two web searches and a GitHub search only. No trademark search was made.
+- **The old page:** the first page lived in its own repository, `kpsolo/round-sans`. The owner chose to delete that
+  repository and its page instead of leaving a redirect, so the old address stops working.
 - **Commit e-mail:** the author's address stays in the history. The same address is already public in other
   repositories of the account; the owner made that the condition.
 
