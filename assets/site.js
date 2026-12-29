@@ -13,6 +13,9 @@ const loadFont = (file, family, style = "normal") => extra[file] ??=
 /* ---- Axes. Every control with the same data-axis stays in step. ---- */
 const values = { ROND: 100, wght: 700, wdth: 100, opsz: 36, slnt: 0, size: innerWidth < 700 ? 56 : 96, listwdth: 100 };
 const controls = $$("[data-axis]");
+const fine = $$("#fine [data-axis]").map(input => input.dataset.axis);
+for (const axis of fine) values[axis] = FONT.axes[axis][1];
+const tuned = () => fine.filter(axis => values[axis] !== FONT.axes[axis][1]);
 
 for (const input of controls) {
   const range = FONT.axes[input.dataset.axis.replace("list", "")];
@@ -64,6 +67,8 @@ function set(axis, value) {
     clearTimeout(restTimer);
     restTimer = setTimeout(() => { rested = true; redrawSoon(); }, 200);
     redrawSoon();
+  } else if (fine.includes(axis)) {
+    $("#sample").style.setProperty("--fine", tuned().map(a => `, "${a}" ${values[a]}`).join(""));
   } else $("#sample").style.setProperty("--" + axis, value);
   if (axis === "ROND") press($$("[data-rond]"), $(`[data-rond="${value}"]`));
   for (const el of controls) if (el.dataset.axis === axis && el.value !== String(value)) el.value = value;
@@ -72,22 +77,29 @@ function set(axis, value) {
   showWait();
 }
 
-/* Slanted letters and optical sizes under 14 need the full font. */
-let full = "";
+/* Slanted letters and optical sizes under 14 need the "full" font, the fine-tuning axes the "all" font.
+   "all" can do everything "full" can. */
+const state = { full: "", all: "" };
+const busy = name => state[name] === "ready" || state[name] === "loading";
 function showWait() {
-  for (const [axis, missing] of [["slnt", values.slnt < 0], ["opsz", values.opsz < 14]])
-    $(`[data-out="${axis}"]`).textContent = missing && full !== "ready" ? full : Math.round(values[axis]);
+  if (state.all === "ready") return;
+  const wait = { slnt: values.slnt < 0, opsz: values.opsz < 14 };
+  for (const axis in wait) if (wait[axis] && state.full !== "ready") $(`[data-out="${axis}"]`).textContent = state.full || state.all;
+  for (const axis of tuned()) $(`[data-out="${axis}"]`).textContent = state.all;
 }
-function needFull() {
-  if (full === "ready" || full === "loading") return;
-  full = "loading";
-  loadFont("webfont-full", "Page Font Full").then(
-    () => { full = "ready"; $("#sample").classList.add("full"); },
-    () => { full = "not loaded"; },
-  ).then(showWait);
+function need(name) {
+  if (busy(name) || busy("all")) return;
+  state[name] = "loading";
+  loadFont("webfont-" + name, name === "all" ? "Page Font All" : "Page Font Full").then(
+    () => { state[name] = "ready"; $("#sample").classList.add(name); },
+    () => { state[name] = "not loaded"; },
+  ).then(() => {
+    for (const axis of ["slnt", "opsz", ...fine]) $(`[data-out="${axis}"]`).textContent = Math.round(values[axis]);
+    showWait();
+  });
 }
 const css = (v = values) => `font-variation-settings: ` +
-  ["wght", "wdth", "opsz", "slnt", "ROND"].map(a => `"${a}" ${Math.round(v[a])}`).join(", ") + ";";
+  ["wght", "wdth", "opsz", "slnt", "ROND", ...tuned()].map(a => `"${a}" ${Math.round(v[a])}`).join(", ") + ";";
 
 for (const axis in values) set(axis, values[axis]);
 /* At most one update a frame, with the newest value. */
@@ -97,6 +109,7 @@ function setSoon(axis, value) {
     const now = [...waiting];
     waiting.clear();
     for (const change of now) set(...change);
+    if (now.some(([a]) => fine.includes(a))) cssOut.style.minHeight = heightAt(cssOut, 100) + "px";
   });
   waiting.set(axis, value);
 }
@@ -105,10 +118,14 @@ document.addEventListener("input", e => {
   opening = false;
   const { axis } = e.target.dataset, value = Number(e.target.value);
   /* Optical size: start on the way down, so the font is here by 14. */
-  if (axis === "slnt" || (axis === "opsz" && value < Math.min(values.opsz, 36))) needFull();
+  if (axis === "slnt" || (axis === "opsz" && value < Math.min(values.opsz, 36))) need("full");
+  if (fine.includes(axis)) need("all");
   setSoon(axis, value);
 });
 for (const b of $$("[data-rond]")) b.addEventListener("click", () => { opening = false; set("ROND", b.dataset.rond); });
+
+$("#fine").addEventListener("toggle", e => { if (e.target.open) need("all"); });
+$("#reset").addEventListener("click", () => { for (const axis of fine) setSoon(axis, FONT.axes[axis][1]); });
 
 /* ---- Opening: the page starts sharp and rounds itself once. ---- */
 let opening = !matchMedia("(prefers-reduced-motion: reduce)").matches && scrollY < 100 && !location.hash;
@@ -134,7 +151,7 @@ function heightAt(el, rond) {
   const before = [el.style.getPropertyValue("--rond"), el.style.minHeight];
   el.style.setProperty("--rond", rond);
   el.style.minHeight = "";
-  if (el === cssOut) el.textContent = css(longest);
+  if (el === cssOut) el.textContent = css({ ...values, ...longest });
   const { height } = el.getBoundingClientRect();
   if (el === cssOut) el.textContent = css();
   el.style.setProperty("--rond", before[0]);
@@ -182,10 +199,13 @@ for (const b of cuts) b.addEventListener("click", () => {
 const sample = $("#sample");
 sample.contentEditable = "plaintext-only";
 if (sample.contentEditable !== "plaintext-only") sample.contentEditable = "true";
-for (const b of $$("[data-text]")) b.addEventListener("click", () => {
-  sample.textContent = b.dataset.text;
-  sample.lang = b.dataset.lang;
+const pick = $("#pick");
+pick.addEventListener("change", () => {
+  sample.textContent = pick.value;
+  sample.lang = pick.selectedOptions[0].dataset.lang;
 });
+/* After typing no sample is chosen, so any of them can be picked again. */
+sample.addEventListener("input", () => { pick.value = ""; });
 $("#copy").addEventListener("click", async e => {
   let done = "Copied";
   try { await navigator.clipboard.writeText(css()); } catch { done = "Select the text to copy"; }
