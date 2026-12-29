@@ -9,7 +9,7 @@ Each entry: the decision, the reason, and what was rejected.
 ## Foundations
 
 ### D1. A modified Roboto Flex, not a new design
-- **Decision:** Round Sans starts from [Roboto Flex](https://github.com/googlefonts/roboto-flex) at commit
+- **Decision:** the font starts from [Roboto Flex](https://github.com/googlefonts/roboto-flex) at commit
   `739e06dc`, the one Google Fonts builds from.
 - **Why:** the owner wanted a popular free variable font with solid architecture, many axes and Cyrillic.
   Roboto Flex has 13 axes, Latin, Greek and Cyrillic, and the SIL Open Font License allows changed versions.
@@ -37,7 +37,7 @@ Each entry: the decision, the reason, and what was rejected.
 - **Why:** each of those was a real mistake in this project. See the lessons in [the fix log](8-fix-log.md#lessons).
 
 ### D6. Reference fonts are committed
-- **Decision:** the original Roboto Flex and one early build of ours live in `round-sans/reference/`.
+- **Decision:** the original Roboto Flex and one early build of ours live in `robo-round/reference/`.
 - **Why:** two checks need them. They used to sit in a temporary folder that the system may delete.
 - **Cost:** about 5 MB in the repository.
 
@@ -270,7 +270,7 @@ Each entry: the decision, the reason, and what was rejected.
 
 ## Name, license, publishing
 
-### D16. The font is called Round Sans, version 0.100
+### D16. The font is called Round Sans, version 0.100 (renamed in D33)
 - **Decision:** new family name and version in all masters. Google is no longer named as the maker and
   the Roboto trademark line is gone. The original copyright, the designer credit and the license stay.
 - **Why:** with the old name an installed copy clashed with the real Roboto Flex, and a changed font must
@@ -279,13 +279,29 @@ Each entry: the decision, the reason, and what was rejected.
 
 ### D17. The landing page lives in its own public repository
 - **Decision:** `kpsolo/round-sans` holds only the page, the web font, the license and credits, and is
-  served by GitHub Pages. This repository stays private.
+  served by GitHub Pages. This repository stays private. (Changed on 2026-12-29: see D33. The page still has its own repository.)
 - **Why:** GitHub Pages sites are public, and serving one from a private repository needs a paid plan.
 - **Rule:** the page is updated only when the owner says a build is ready.
 
 ### D18. Work lands on `main`; commit and push on request
 - **Decision:** the first work went to a branch, `round-sans`, and was merged at the owner's request.
   Later work is committed to `main` when the owner asks.
+
+### D33. The font is called Robo Round and gets a public repository
+- **Decision:** on 2026-12-29 the owner renamed the font to Robo Round and chose to open the sources. The folder is
+  `robo-round/`, the designspace `RoboRound.designspace`, the built font `build/RoboRound-ROND.ttf`. A new public
+  repository holds everything except `doc/references/` (pictures of another font, not ours to publish), with the
+  history copied without those files. The private repository keeps the references and includes the public one as a
+  submodule.
+- **Licenses:** the font stays under the SIL Open Font License 1.1 (`robo-round/OFL.txt`). Scripts are under the MIT
+  License (`LICENSE`), docs and pictures under CC BY 4.0; `LICENSES.md` says which covers what. The owner chose
+  these. The pair counts taken from the BrUK corpus keep that corpus's license, CC BY-NC-SA 4.0.
+- **Name:** the owner first proposed Roboto Round. The original font says "Roboto is a trademark of Google", so the
+  word stays out of the name (rule 9); the description still says the font is a modified Roboto Flex. Round Sans was
+  not unique (D16).
+- **Not verified:** the name was checked with two web searches and a GitHub search only. No trademark search was made.
+- **Commit e-mail:** the author's address stays in the history. The same address is already public in other
+  repositories of the account; the owner made that the condition.
 
 ### D31. The page loads a smaller web font and fetches the rest on demand
 - **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted

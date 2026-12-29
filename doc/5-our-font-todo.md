@@ -1,6 +1,6 @@
 # 5. To do in our font
 
-State on 29 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers are [measured].
+State on 29 December 2026, checked in `build/RoboRound-ROND.ttf`. All numbers are [measured].
 
 **Good news:** all 33 Ukrainian letters, ₴, №, « » „ “ and all three apostrophes are there.
 German and Turkish are complete too (checked 2026-12-28): `ÄÖÜäöüß ẞ`, `ÇĞİÖŞÜçğıöşü`, `âîû`, `₺`, and with Turkish or
@@ -135,7 +135,7 @@ widest Black at display size; the original has 0 there.
 ## Bulgarian and Serbian are nearly free
 
 The drawings already exist in the Roboto Flex source. The rules that use them are commented out in
-`round-sans/sources/1A-drawings/features/RobotoFlex.fea`, in the `locl` feature. The source does not say why.
+`robo-round/sources/1A-drawings/features/RobotoFlex.fea`, in the `locl` feature. The source does not say why.
 
 ![Unused Bulgarian and Serbian drawings](images/our-hidden-forms.svg)
 

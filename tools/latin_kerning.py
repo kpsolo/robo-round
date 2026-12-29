@@ -1,6 +1,6 @@
 """Repair the Latin and Greek kerning of Roboto Flex outside Regular. Edits the sources in place.
 
-    python tools/latin_kerning.py round-sans/sources/RoundSans.designspace [--check]
+    python tools/latin_kerning.py robo-round/sources/RoboRound.designspace [--check]
 
 Regular is complete and is never changed. Two faults are repaired in the other masters:
 1. Missing pairs. Most masters lack about 485 of Regular's 710 pairs, and the compiler reads them as 0.

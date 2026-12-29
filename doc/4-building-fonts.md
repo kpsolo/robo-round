@@ -59,7 +59,7 @@ Check that Ї, Й and Ґ are not cut off on the first line of a text box. [pract
 ## Testing
 
 ```powershell
-.venv\Scripts\fontbakery.exe check-googlefonts build\RoundSans-ROND.ttf
+.venv\Scripts\fontbakery.exe check-googlefonts build\RoboRound-ROND.ttf
 ```
 
 Google's guide now uses [Fontspector](https://googlefonts.github.io/gf-guide/qa.html), a newer tool that we have not installed. Fix every FAIL, and read each WARN.
@@ -75,5 +75,5 @@ Then test with real text:
 - Roboto Flex is under the SIL Open Font License. Our version must stay under it, and `OFL.txt` must travel with the font.
 - Google Fonts [requires](https://googlefonts.github.io/gf-guide/requirements.html) names in plain letters, without hyphens, and at most 32 characters including the style.
 - Before choosing a name, search Google Fonts and the web for it. [practice]
-- Our name is not unique: a hobby font called ["Round sans"](https://www.fontspace.com/round-sans-font-f31477) exists. Pick a
+- Our first name, Round Sans, was not unique: a hobby font called ["Round sans"](https://www.fontspace.com/round-sans-font-f31477) exists. Pick a
   more distinctive name before publishing.

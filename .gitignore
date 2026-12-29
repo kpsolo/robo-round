@@ -3,3 +3,6 @@ build/
 exports/
 __pycache__/
 .claude/worktrees/
+
+# other people's pictures and private notes: never in this repository
+private/

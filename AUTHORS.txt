@@ -1,0 +1,8 @@
+# Authors of Robo Round. Each holds the copyright in what they made.
+
+# Roboto Flex, the font that Robo Round is made from (https://github.com/googlefonts/roboto-flex):
+Google LLC
+The Font Bureau, Inc.
+
+# The roundness axis, the Ukrainian and kerning changes, the scripts and the docs:
+Yaroslav Solodkyy

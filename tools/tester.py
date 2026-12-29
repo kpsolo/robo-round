@@ -32,7 +32,7 @@ SAMPLES = {
     "Ukrainian: stress marks": ("uk", "за́мок замо́к, му́ка мука́, а́тлас атла́с, доро́га дорога́, її́ їжа́к, по́літ полі́т, обі́д, ю́рба, я́блуко, є́дність"),
     "English: text": ("en", "The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. Type is the voice of the page: "
                             "rhythm, weight and white space carry the meaning before a single word is read. Wave, Tokyo, Avatar, Yacht, Fjord, Kayak."),
-    "English: headline": ("en", "Round Sans\nHamburgefonstiv\nTyping Waves Today\nKAYAK AVATAR LTD"),
+    "English: headline": ("en", "Robo Round\nHamburgefonstiv\nTyping Waves Today\nKAYAK AVATAR LTD"),
     "English: pairs": ("en", "AV AW AY AT TA VA WA YA LT LV LY FA PA KA KO KY KV XA RA To Te Ta Tr Ty Vo Va Ye Yo We Wa Ky Ka P. P, F. F, T. T, V. V, "
                              "W. Y. Y, r. r, y. y, v. w. f. L’ A’ ’s “A “T T” rf rt ff fi tt ry rv ox xo ke ko"),
     "Other languages": ("", "Polski: Zażółć gęślą jaźń. Deutsch: Falsches Üben von Xylophonmusik quält jeden größeren Zwerg. "
@@ -176,12 +176,12 @@ document.fonts.load('40px New','Hї').then(f=>{$("warn").style.display=f.length?
 </script></body></html>
 """
 
-FIXED = [("before the Latin kerning repair", "round-sans/reference/RoundSans-before-latin-kerning.ttf"),
-         ("original Roboto Flex (always sharp)", "round-sans/reference/RobotoFlex.ttf")]
+FIXED = [("before the Latin kerning repair", "robo-round/reference/RoboRound-before-latin-kerning.ttf"),
+         ("original Roboto Flex (always sharp)", "robo-round/reference/RobotoFlex.ttf")]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("font", nargs="?", default="build/RoundSans-ROND.ttf"); ap.add_argument("--versions", default="build/versions", help="folder with older builds")
+    ap.add_argument("font", nargs="?", default="build/RoboRound-ROND.ttf"); ap.add_argument("--versions", default="build/versions", help="folder with older builds")
     ap.add_argument("--out", default="build/tester.html")
     ap.add_argument("--embed", action="store_true", help="put the font inside the page (one file of about 6 MB that works anywhere; older versions are left out)")
     a = ap.parse_args(); f = TTFont(a.font); here = os.path.dirname(os.path.abspath(a.out))

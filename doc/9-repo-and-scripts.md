@@ -9,18 +9,18 @@ Where things are, what each script does, and in which order to run them. Rules f
 fonts/
 ├── AGENTS.md                  rules and map for agents and new contributors
 ├── CLAUDE.md                  makes Claude Code load AGENTS.md
-├── README.md                  setup, facts about the font, single commands
+├── README.md                  what the font is, setup, single commands
+├── LICENSES.md, LICENSE, AUTHORS.txt   which license covers what, and who made it
 ├── requirements.txt           Python packages (fontc, fontbakery, fontTools, uharfbuzz)
 ├── doc/                       knowledge and logs, see doc/README.md
 │   ├── data/                  data behind the pages (pair frequencies)
-│   ├── images/                pictures used by the pages
-│   └── references/            pictures of other round fonts; not for publishing
+│   └── images/                pictures used by the pages
 ├── tools/                     scripts, described below
-├── round-sans/
+├── robo-round/
 │   ├── OFL.txt                the license; it travels with the font
 │   ├── reference/             two fonts the checks compare against
 │   └── sources/
-│       ├── RoundSans.designspace     lists the masters and the axes
+│       ├── RoboRound.designspace     lists the masters and the axes
 │       └── 1A-drawings/
 │           ├── Mains/                10 masters, plus 23 slanted ones in Mains/slnt/
 │           ├── Duovars/ Trivars/ Quadravars/   37 corner masters (two, three, four axes at once)
@@ -45,7 +45,7 @@ sources (sharp masters)
    │   ukrainian_pairs.py    apostrophe pairs and ую, by measurement    ┘ this order
    ▼
 round_axis.py   →  build/round/        every master plus its round drawing
-fontc           →  build/RoundSans-ROND.ttf
+fontc           →  build/RoboRound-ROND.ttf
 check_*.py      →  build/check-*.txt
 ```
 
@@ -72,8 +72,8 @@ of `not a valid group name` warnings; they come from the original data and are h
 
 ### Scripts that change the sources
 
-Each one edits `round-sans/sources/` in place, can be run again safely, and has `--check`, which only
-reports. Argument: `round-sans\sources\RoundSans.designspace`.
+Each one edits `robo-round/sources/` in place, can be run again safely, and has `--check`, which only
+reports. Argument: `robo-round\sources\RoboRound.designspace`.
 
 | Script | Writes | Run it again after |
 |---|---|---|
@@ -100,10 +100,10 @@ Each takes the built font and prints `all good` or lines starting with `FAIL`.
 
 | Script | Passes when | Compares with |
 |---|---|---|
-| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї and Ї excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `round-sans/reference/RobotoFlex.ttf` |
+| `check_round.py` | With `ROND` 0 every letter equals Roboto Flex (ї and Ї excepted); a round letter passes the sharp one only by the stroke-end overshoot, and gains at most 12% ink | `robo-round/reference/RobotoFlex.ttf` |
 | `check_ukrainian.py` | `її` joins and splits as designed; four-dot `її` is readable; stress marks sit over their letters | nothing |
 | `check_cyrillic.py` | Open pairs such as `То` are pulled together; no pair gets too close; dots of ї are round and clear of neighbours; 108 styles | nothing |
-| `check_latin.py` | Regular is spaced as before; open pairs such as `P.` and `AV` are pulled together everywhere; nothing gets too close; 72 styles | `round-sans/reference/RoundSans-before-latin-kerning.ttf` |
+| `check_latin.py` | Regular is spaced as before; open pairs such as `P.` and `AV` are pulled together everywhere; nothing gets too close; 72 styles | `robo-round/reference/RoboRound-before-latin-kerning.ttf` |
 
 One more check is a report and never fails the build ([decision D22](7-decisions.md)):
 
@@ -118,7 +118,7 @@ without the extra points of D30, when heavy stroke ends show a notch. Pairs with
 Look at pictures for both ([page 5](5-our-font-todo.md), still to do).
 
 Known cases that a check accepts are named in the script with a comment (`KNOWN`), and listed on
-[page 5](5-our-font-todo.md). General font health: `.venv\Scripts\fontbakery.exe check-opentype build\RoundSans-ROND.ttf`.
+[page 5](5-our-font-todo.md). General font health: `.venv\Scripts\fontbakery.exe check-opentype build\RoboRound-ROND.ttf`.
 
 ### Pictures
 
@@ -136,7 +136,7 @@ the page to someone, `tools\tester.py --embed --out build\tester-one-file.html` 
 settings and saves a screenshot. It needs Chrome or Edge.
 
 ```powershell
-.venv\Scripts\python.exe -X utf8 .claude\skills\fix-font-letters\scripts\compare.py --font build\previous.ttf --font build\RoundSans-ROND.ttf --text "її Жк" --base "ROND=100,opsz=14" --style "wght=800,wdth=115" --out build\shot.png
+.venv\Scripts\python.exe -X utf8 .claude\skills\fix-font-letters\scripts\compare.py --font build\previous.ttf --font build\RoboRound-ROND.ttf --text "її Жк" --base "ROND=100,opsz=14" --style "wght=800,wdth=115" --out build\shot.png
 ```
 
 Leave out `--style` to get the extremes: heaviest, lightest, narrowest, widest, largest and smallest
@@ -147,7 +147,7 @@ repository; redraw them with `compare.py` or replace that script when they go ou
 
 | Path | What |
 |---|---|
-| `RoundSans-ROND.ttf` | The font |
+| `RoboRound-ROND.ttf` | The font |
 | `previous.ttf` | The build before the last one |
 | `preview.ttf` | The last `--preview` font |
 | `versions/` | The last ten builds, named by time. Compare against one of these, not against `previous.ttf`, after more than one build |
@@ -174,7 +174,7 @@ went online once because the warning came after the request.
 
 | Fact | Value |
 |---|---|
-| Full font, `build/RoundSans-ROND.ttf` | about 5.4 MB; `gvar` (how points move along the axes) is 95% of it |
+| Full font, `build/RoboRound-ROND.ttf` | about 5.4 MB; `gvar` (how points move along the axes) is 95% of it |
 | Page font: upright, `opsz` 14 to 144 | 847,304 bytes |
 | What costs most | `opsz` (two thirds of the 5-axis web font), then `slnt` (one third) |
 | What does not help | Splitting by script on a page that shows every script; other storage settings (already optimal) |

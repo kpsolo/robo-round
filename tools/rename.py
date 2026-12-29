@@ -1,6 +1,6 @@
 """Set the font's name in every master. Edits the sources in place.
 
-    python tools/rename.py round-sans/sources/RoundSans.designspace "Round Sans" [--version 0.100]
+    python tools/rename.py robo-round/sources/RoboRound.designspace "Robo Round" [--version 0.100]
 
 Removes Google as the maker and the Roboto trademark line, because this is a modified font.
 Keeps the original copyright, designer credit and license, as the Open Font License requires.
