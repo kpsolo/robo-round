@@ -199,10 +199,13 @@ for (const b of cuts) b.addEventListener("click", () => {
 const sample = $("#sample");
 sample.contentEditable = "plaintext-only";
 if (sample.contentEditable !== "plaintext-only") sample.contentEditable = "true";
-for (const b of $$("[data-text]")) b.addEventListener("click", () => {
-  sample.textContent = b.dataset.text;
-  sample.lang = b.dataset.lang;
+const pick = $("#pick");
+pick.addEventListener("change", () => {
+  sample.textContent = pick.value;
+  sample.lang = pick.selectedOptions[0].dataset.lang;
 });
+/* After typing no sample is chosen, so any of them can be picked again. */
+sample.addEventListener("input", () => { pick.value = ""; });
 $("#copy").addEventListener("click", async e => {
   let done = "Copied";
   try { await navigator.clipboard.writeText(css()); } catch { done = "Select the text to copy"; }

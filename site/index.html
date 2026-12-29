@@ -80,14 +80,17 @@
   <div class="wrap">
     <h2>Try it</h2>
     <div class="panel">
-      <div class="sample" id="sample" role="textbox" aria-multiline="true" aria-label="Sample text, editable" contenteditable="true" spellcheck="false">Same bones, softer corners</div>
+      <div class="sample-box">
+        <select class="pick needs-js" id="pick" aria-label="Choose a sample text">
+          <option value="Same bones, softer corners" data-lang="en" selected>English</option>
+          <option value="Її їжак з’їв ґаву" data-lang="uk" lang="uk">Українська</option>
+          <option value="Στρογγυλές γωνίες" data-lang="el" lang="el">Ελληνικά</option>
+          <option value="№ 5, 1 250 ₴, 48% &amp; €9" data-lang="en">Figures</option>
+          <option value="" disabled hidden>Your text</option>
+        </select>
+        <div class="sample" id="sample" role="textbox" aria-multiline="true" aria-label="Sample text, editable" contenteditable="true" spellcheck="false">Same bones, softer corners</div>
+      </div>
       <div class="needs-js">
-        <div class="choices samples" role="group" aria-label="Sample text">
-          <button type="button" data-lang="en" data-text="Same bones, softer corners">English</button>
-          <button type="button" data-lang="uk" data-text="Її їжак з’їв ґаву">Українська</button>
-          <button type="button" data-lang="el" data-text="Στρογγυλές γωνίες">Ελληνικά</button>
-          <button type="button" data-lang="en" data-text="№ 5, 1 250 ₴, 48% &amp; €9">Figures</button>
-        </div>
         <div class="sliders" id="sliders">
           <label>Roundness <output data-out="ROND">100</output><input type="range" data-axis="ROND" min="0" max="100" value="100"></label>
           <label>Weight <output data-out="wght">700</output><input type="range" data-axis="wght" min="100" max="1000" value="700"></label>
