@@ -305,6 +305,15 @@ Each entry: the decision, the reason, and what was rejected.
 - **Commit e-mail:** the author's address stays in the history. The same address is already public in other
   repositories of the account; the owner made that the condition.
 
+### D34. The page shows all 14 axes, nine of them under a spoiler
+- **Decision:** on 2026-12-29 the owner asked for every axis in "Try it". Grade and the eight fine-tuning axes are in a
+  closed block. Opening it loads a fourth web font with all axes (2,495,988 bytes); the other files stay as they are.
+- **Why:** the first load stays at 0.85 MB, and a visitor who only moves slant or optical size still loads 1.83 MB.
+- **Alternatives, measured:** all axes in the third file instead of a fourth (every visitor who moves slant would load
+  2.50 MB); all axes without grade (2,035,076), which would not be every axis.
+- **Not verified:** real Safari and a physical phone. Checked in Chrome, Edge and Firefox. WebKit on Windows does not
+  draw changed letter shapes, so it cannot show the axes that change only heights.
+
 ### D31. The page loads a smaller web font and fetches the rest on demand
 - **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted
   letters are a second file (932,484), loaded when slanted text is shown. A third file with every slant and

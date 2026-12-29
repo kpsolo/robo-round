@@ -147,14 +147,22 @@ html:not(.js) .cut-sharp { visibility: hidden; }
 .sample {
   padding: 1.5rem clamp(1rem, 3vw, 2.5rem); min-height: 12rem; background: var(--mint); border-radius: calc(var(--r) * 2.5rem);
   font-size: calc(var(--size, 96) * 1px); line-height: 1.1; overflow-wrap: anywhere; outline-offset: 4px; caret-color: var(--cherry);
-  font-variation-settings: "wght" var(--wght, 700), "wdth" var(--wdth, 100), "opsz" var(--opsz, 36), "slnt" var(--slnt, 0), "ROND" var(--rond);
+  font-variation-settings: "wght" var(--wght, 700), "wdth" var(--wdth, 100), "opsz" var(--opsz, 36), "slnt" var(--slnt, 0), "ROND" var(--rond) var(--fine,);
 }
 .sample.full { font-family: "Page Font Full", "Page Font", system-ui, sans-serif; }
+.sample.all { font-family: "Page Font All", "Page Font Full", "Page Font", system-ui, sans-serif; }
 .samples { margin-top: 1rem; }
 .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(14rem, 26%), 1fr)); gap: 1rem var(--gap); margin-top: 2rem; }
 .sliders label, .weight-controls label:first-child { display: grid; grid-template-columns: 1fr auto; font-weight: 650; }
 .sliders input, .weight-controls input[type="range"] { grid-column: 1 / -1; }
 output { font-variant-numeric: tabular-nums; }
+.sliders small { font-size: 1rem; font-weight: 400; }
+.fine { margin-top: 1.5rem; }
+.fine summary { width: fit-content; padding: .6rem 0; font-weight: 650; cursor: pointer; }
+.fine summary::marker { color: var(--cherry); }
+.fine summary:hover { text-decoration: underline; text-decoration-color: var(--cherry); text-decoration-thickness: .16em; text-underline-offset: .18em; }
+.fine .sliders { margin-top: 1rem; }
+.fine .actions { margin-top: 1rem; }
 .css-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
 .css-line code { flex: 1 1 20rem; }
 

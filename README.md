@@ -155,13 +155,14 @@ After a new font build, refresh the web font, the download, the character list, 
 uv run --no-project --python 3.13 --with "fonttools[woff]==4.69.1" --with uharfbuzz==0.57.0 python -X utf8 site/tools/refresh.py
 ```
 
-It writes three web fonts; the download has every axis:
+It writes four web fonts:
 
 | File | Holds | Loaded |
 |---|---|---|
 | `webfont.woff2` | `wght`, `wdth`, `ROND`, `opsz` from 14 to 144, upright | With the page |
 | `webfont-slanted.woff2` | The same at slant -10 | When a visitor turns on "Slanted" |
 | `webfont-full.woff2` | The same with all of `opsz` and `slnt` | When the slant slider moves, or the optical size slider goes down |
+| `webfont-all.woff2` | All 14 axes | When a visitor opens the fine-tuning axes in "Try it" |
 
 The command stops if a web font shapes text differently from the full one.
 

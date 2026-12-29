@@ -4,6 +4,7 @@ Reads build/RoboRound-ROND.ttf and writes
   site/assets/webfont.woff2          what the page loads: upright, optical size from 14
   site/assets/webfont-slanted.woff2  the same at full slant, loaded for slanted text
   site/assets/webfont-full.woff2     every slant and optical size, loaded for the two sliders that need it
+  site/assets/webfont-all.woff2      every axis, loaded for the fine-tuning sliders
   site/assets/font-data.js    axis ranges and the character list
   site/<Name>-<version>.zip   full font and its licence, for the download button
 It also updates the font name, version and counts in site/index.html.
@@ -27,12 +28,15 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 LICENSE = ROOT / "robo-round" / "OFL.txt"
-KEEP = ["wght", "wdth", "opsz", "slnt", "ROND"]
-# File name, what it leaves out, and the slants and optical sizes to check. All of them drop the fine-tuning axes.
+MAIN = ["wght", "wdth", "opsz", "slnt", "ROND"]
+FINE = ["GRAD", "XOPQ", "YOPQ", "XTRA", "YTUC", "YTLC", "YTAS", "YTDE", "YTFI"]
+PLAIN = dict.fromkeys(FINE)  # leaves the fine-tuning axes out
+# File name, what it leaves out, and the slants and optical sizes to check.
 WEB = [
-    ("webfont", {"slnt": 0, "opsz": (14, 144)}, (0,), (14, 144)),
-    ("webfont-slanted", {"slnt": -10, "opsz": (14, 144)}, (-10,), (14, 144)),
-    ("webfont-full", {}, (0, -5, -10), (8, 14, 144)),
+    ("webfont", {**PLAIN, "slnt": 0, "opsz": (14, 144)}, (0,), (14, 144)),
+    ("webfont-slanted", {**PLAIN, "slnt": -10, "opsz": (14, 144)}, (-10,), (14, 144)),
+    ("webfont-full", PLAIN, (0, -5, -10), (8, 14, 144)),
+    ("webfont-all", {}, (0, -10), (8, 144)),
 ]
 FEATURES = {"liga", "ss01", "kern", "mark", "ccmp", "locl"}
 
@@ -57,7 +61,7 @@ def shape(path, text, axes, lang="uk", **features):
     ]
 
 
-def check_shaping(full, web, slants=(0,), sizes=(14, 144)):
+def check_shaping(full, web, slants, sizes, fine):
     """Compare glyphs and positions (one unit of rounding allowed)."""
     cases = [
         ("її Її ЇЇ ії", "uk", {}),
@@ -73,6 +77,8 @@ def check_shaping(full, web, slants=(0,), sizes=(14, 144)):
         for w in (100, 400, 1000) for d in (25, 100, 151)
         for o in sizes for s in slants for r in (0, 100)
     ]
+    places += [{"wght": w, "ROND": r, tag: end} for tag, ends in fine.items() for end in ends
+               for w in (100, 400, 1000) for r in (0, 100)]
     for axes in places:
         for text, lang, feats in cases:
             a, b = (shape(p, text, axes, lang, **feats) for p in (full, web))
@@ -170,9 +176,12 @@ def character_groups(font):
 def write_web(source, name, limits, slants, sizes):
     """One web version, checked against the full font. Returns its size and the number of cases checked."""
     font = TTFont(source)
-    drop = {a.axisTag: None for a in font["fvar"].axes if a.axisTag not in KEEP}
+    axes = {a.axisTag: (a.minValue, a.maxValue) for a in font["fvar"].axes}
+    if set(axes) != {*MAIN, *FINE}:
+        sys.exit(f"The axes changed: {' '.join(axes)}. Update MAIN and FINE, and the sliders on the page")
     glyphs = font.getGlyphOrder()
-    font = instancer.instantiateVariableFont(font, {**drop, **limits})
+    if limits:
+        font = instancer.instantiateVariableFont(font, limits)
     if font.getGlyphOrder() != glyphs:
         sys.exit(f"{name}: glyphs moved, so they cannot be compared by number")
     present = {r.FeatureTag for t in ("GSUB", "GPOS") for r in font[t].table.FeatureList.FeatureRecord}
@@ -181,7 +190,7 @@ def write_web(source, name, limits, slants, sizes):
     font["post"].formatType = 3  # no glyph names
     plain = ROOT / "build" / f"{name}.ttf"
     font.save(plain)
-    cases = check_shaping(source, plain, slants, sizes)
+    cases = check_shaping(source, plain, slants, sizes, {tag: axes[tag] for tag in FINE if tag not in limits})
     font = TTFont(plain)
     font.flavor = "woff2"
     target = ASSETS / f"{name}.woff2"
@@ -208,7 +217,7 @@ def main():
         old.unlink()
     archive = SITE / f"{slug}.zip"
     sizes = {}
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(5) as pool:
         zipped = pool.submit(write_zip, source, family, slug, archive)
         jobs = [(row[0], pool.submit(write_web, source, *row)) for row in WEB]
         for name, job in jobs:
@@ -217,8 +226,7 @@ def main():
         zipped.result()
 
     groups = character_groups(full)
-    axes = {a.axisTag: [a.minValue, a.defaultValue, a.maxValue]
-            for a in full["fvar"].axes if a.axisTag in KEEP}
+    axes = {a.axisTag: [a.minValue, a.defaultValue, a.maxValue] for a in full["fvar"].axes}
     words = re.findall(r'data-cut="([^"]+)"', (SITE / "index.html").read_text(encoding="utf-8"))
     words = [w.replace("&amp;", "&") for w in words]
     data = {"name": family, "axes": axes, "groups": groups, "overlay": {w: overlay(source, w) for w in words}}
@@ -243,6 +251,7 @@ def main():
             "web-size": f"{sizes['webfont'] / 1e6:.2f} MB",
             "slanted-size": f"{sizes['webfont-slanted'] / 1e6:.2f} MB",
             "full-size": f"{sizes['webfont-full'] / 1e6:.2f} MB",
+            "all-size": f"{sizes['webfont-all'] / 1e6:.2f} MB",
         }
         for key, value in facts.items():
             html = re.sub(rf'(<span data-fact="{key}">)[^<]*', rf"\g<1>{value}", html)
