@@ -164,9 +164,17 @@ It writes three web fonts; the download has every axis:
 
 The command stops if a web font shapes text differently from the full one.
 
-The page is public at <https://kpsolo.github.io/round-sans/>, served from a separate repository,
-[kpsolo/round-sans](https://github.com/kpsolo/round-sans), which holds only the built page. Publish the current `site/`:
+`publish.py` sends the current `site/` (without `site/tools/`) to the `gh-pages` branch of
+[kpsolo/robo-round](https://github.com/kpsolo/robo-round), which GitHub Pages serves at
+<https://kpsolo.github.io/robo-round/>. Nothing is published until you run it:
 
 ```powershell
 python site/tools/publish.py "What changed"
+```
+
+The first run creates the branch. Then choose it once in the repository settings, under Pages. When the new page is
+online, turn the old address (`kpsolo/round-sans`) into a redirect. This removes the old page from that repository:
+
+```powershell
+python site/tools/publish.py --redirect
 ```

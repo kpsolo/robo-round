@@ -1,6 +1,6 @@
 """Refresh everything on the landing page that comes from the built font.
 
-Reads build/RoundSans-ROND.ttf and writes
+Reads build/RoboRound-ROND.ttf and writes
   site/assets/webfont.woff2          what the page loads: upright, optical size from 14
   site/assets/webfont-slanted.woff2  the same at full slant, loaded for slanted text
   site/assets/webfont-full.woff2     every slant and optical size, loaded for the two sliders that need it
@@ -26,6 +26,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
+LICENSE = ROOT / "robo-round" / "OFL.txt"
 KEEP = ["wght", "wdth", "opsz", "slnt", "ROND"]
 # File name, what it leaves out, and the slants and optical sizes to check. All of them drop the fine-tuning axes.
 WEB = [
@@ -191,11 +192,11 @@ def write_web(source, name, limits, slants, sizes):
 def write_zip(source, family, slug, target):
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(source, f"{slug}/{family.replace(' ', '')}-Variable.ttf")
-        z.write(ROOT / "round-sans" / "OFL.txt", f"{slug}/OFL.txt")
+        z.write(LICENSE, f"{slug}/OFL.txt")
 
 
 def main():
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "RoundSans-ROND.ttf"
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "RoboRound-ROND.ttf"
     full = TTFont(source)
     names = full["name"]
     family = names.getBestFamilyName()
@@ -226,7 +227,7 @@ def main():
         + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8", newline="\n")
 
-    (SITE / "OFL.txt").write_bytes((ROOT / "round-sans" / "OFL.txt").read_bytes())
+    (SITE / "OFL.txt").write_bytes(LICENSE.read_bytes())
 
     page = SITE / "index.html"
     if page.exists():
