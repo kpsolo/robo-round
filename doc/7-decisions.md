@@ -300,8 +300,8 @@ Each entry: the decision, the reason, and what was rejected.
   word stays out of the name (rule 9); the description still says the font is a modified Roboto Flex. Round Sans was
   not unique (D16).
 - **Not verified:** the name was checked with two web searches and a GitHub search only. No trademark search was made.
-- **The old page:** the first page lived in its own repository, `kpsolo/round-sans`. The owner chose to delete that
-  repository and its page instead of leaving a redirect, so the old address stops working.
+- **The old page:** the first page lived in its own repository, `kpsolo/round-sans`. The owner archived that
+  repository and took its page offline on 2026-12-29 instead of leaving a redirect, so the old address stops working.
 - **Commit e-mail:** the author's address stays in the history. The same address is already public in other
   repositories of the account; the owner made that the condition.
 
