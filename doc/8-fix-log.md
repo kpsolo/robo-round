@@ -49,6 +49,7 @@ Units are font units; Roboto Flex has 2048 to the em.
 | 37 | 2026-12-29 | Stem of `ї` (and of the joined `її`) drawn as a crooked wedge at weight 324, width 25, optical size 8, sharp and round; reported from the public page. Inherited from Roboto Flex | New `tools/fix_start_points.py`: 21 contours in 21 files started one or more points ahead of Regular (`ї`, `Ж`, `₽`, `!`, `¡`, five stacked capital accents); four grade masters also got their grade change moved to the right corners. `ukrainian.py` rebuilt `yi_yi` in 3 masters. `check_round.py` names `ǺẤẮẾỐ` as repaired | Full build; all four checks; pictures of `україн її Жж ₽ ! Ấ` before and after at the reported style, sharp and round, and at weight 200, width 40, optical size 10; kerning scripts changed nothing | 1e0f621f |
 | 38 | 2026-12-29 | Arm of round `r` still too long in wide and bold styles | `round_axis.py`: `ARM_OUT` 0.6 to 0.4; the owner chose from pictures of 60%, 45%, 40%, 35% in wide Black, wide Bold and Black | Full build; all four checks; picture of "shared army form" before and after | 1e0f621f |
 | 39 | 2026-12-29 | Round `r` had a thin crooked arm at weight 700 with `XOPQ` 53 (reported from the page's new fine-tuning sliders); every heavy-weight round change had the same blind spot | `round_axis.py`: `mix` writes the master weight 1000 + `XOPQ` 27 as the sum of both differences, and its round drawing joins the font as a correction (`CORRECT`); the owner chose all letters over `r` only | Full build; all four checks; pictures before and after at the reported style, at weight 1000 with `XOPQ` 27, and at each axis alone (unchanged) | 352905b1 |
+| 40 | 2026-12-29 | Round `r` still crooked with thin bars (`YOPQ` 25), and notches in `S`, `e` and the comma, at weight 700 with grade -200, `XOPQ` 27, `YOPQ` 25; reported from the public page. The owner asked to check the other cases too | `round_axis.py`: `CORRECT` names 25 places (D37). `mix` adds up any number of masters, also half way, in the worker processes; the share for thicker bars leaves `YOPQ` out; a letter with a stroke turned inside out is left out (`COLLAPSE`) | Full build; all four checks; 60 styles with `XOPQ` and `YOPQ` at rest and 24 sharp styles are identical to the build before; pictures before and after at 18 settings, among them roundness 0, 30, 55, 80 | @COMMIT@ |
 
 When you commit, replace "4e009941" with the commit.
 
@@ -120,6 +121,11 @@ Mistakes made on this project, so they are not made twice.
 - A letter can look small because of the room around it, not its size. In display Black `x` stood 134 units from stems,
   because one kerned pair (`ox`, -110) held its whole side. Measure the gaps to a stem and to a round letter before
   making a letter wider: more width does not bring it closer.
+- A fault that shows only where several axes are moved cannot be seen in any master. Blend the sharp masters at that
+  setting, round the result directly, and compare: if that is clean, the rounding rules are fine and a drawing is missing.
+- A correction at the end of an axis helps only by its share in between, and it also changes everything beyond its place. A set of 11
+  drawings with a good mean made `S` worse at weight 1000 with both axes thin, where none of them stood. Count what got
+  worse, not only the mean, and cover all corners of the axes you correct.
 
 **About the work**
 - A script stopped at the first slanted master and left the others half changed. Scripts now work

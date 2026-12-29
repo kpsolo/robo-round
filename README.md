@@ -66,7 +66,7 @@ stay smooth (D30).
 
 ### Build
 
-One command builds the font and runs every check (7 to 22 minutes, measured in December 2026). `--quick` is for feature
+One command builds the font and runs every check (7 to 23 minutes, measured in December 2026). `--quick` is for feature
 changes only, `--preview "TEXT"` builds a few characters, `--check` only runs the checks:
 
 ```powershell

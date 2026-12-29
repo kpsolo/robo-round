@@ -31,7 +31,7 @@ Rounding alone makes a letter look smaller and its thin strokes weaker, so the r
   width and height are equal), and the merged middle of "її" gets half ovals as ends.
 """
 import copy
-import argparse, glob, math, os, shutil, unicodedata
+import argparse, glob, math, os, shutil, sys, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, SourceDescriptor
 from fontTools.pens.recordingPen import RecordingPointPen
@@ -89,9 +89,14 @@ JOINS = tuple(os.environ.get("ROUND_JOINS", "y").split())
 JOIN = float(os.environ.get("ROUND_JOIN", 0.3))   # ... is blended away when round and heavy: the tail runs into the side this many stems up
 X_OUT = float(os.environ.get("ROUND_X_OUT", 0.6))    # in heavy round masters the strokes of x lie flatter: their ends move out by this share of what rounding took off that side
 X_EVEN = float(os.environ.get("ROUND_X_EVEN", 1.0))   # ... and get this share of the way to one thickness: in Black one is a third thicker, so its round ends are bigger and x seems to lean
-X_OUTS = ("x", "X")
-# pairs of masters whose axes are corrected where both are moved: heavy weight with thinned stems (the fine-tuning axis XOPQ)
-CORRECT = tuple(tuple(p.split("+")) for p in os.environ.get("ROUND_CORRECT", "RobotoFlex_wght1000.ufo+RobotoFlex_XOPQ27.ufo").split(",") if p)                                  # ... at the same thickness; rounding cuts their pointed corners, a quarter of the width in wide Black (х, Х and Χ are made from them)
+X_OUTS = ("x", "X")                                  # ... at the same thickness; rounding cuts their pointed corners, a quarter of the width in wide Black (х, Х and Χ are made from them)
+# Places where axes are moved together and the round design gets a drawing of its own, made from the masters named (without
+# RobotoFlex_ and .ufo; *0.5 goes half way to a master). Thin stems are XOPQ 27, thick ones 175; thin bars YOPQ 25, thick ones 135.
+# All ends of these two axes at weight 1000 (text and large optical size) and at weight 700 (large size), and both thin at Regular
+ENDS = ("XOPQ27", "XOPQ175", "YOPQ25", "YOPQ135", "XOPQ27+YOPQ25", "XOPQ27+YOPQ135", "XOPQ175+YOPQ25", "XOPQ175+YOPQ135")
+CORRECT = os.environ.get("ROUND_CORRECT", " ".join(["XOPQ27+YOPQ25"] + [f"{w}+{e}" for w in ("wght1000", "opsz144_wght700", "opsz144_wght1000") for e in ENDS])).split()
+COLLAPSE = 0.35          # where two fine-tuning axes are added, a letter is left out of the drawing when a stroke keeps less than this share of
+                         # what the stems keep: the sum can go past zero and turn a thin stroke inside out (the tail of Q, thin stems and bars)
 NO_CAPS = tuple(os.environ.get("ROUND_NO_CAPS", "r").split())   # letters whose sideways ends keep the plain corner rounding
 STOPS = "comma period semicolon colon ellipsis".split()
 STOP_TRIM = float(os.environ.get("ROUND_STOP_TRIM", 0.5))   # these marks give back this share of their left side room when round, in every weight
@@ -821,10 +826,12 @@ def trims(sharp, soft, share, lean=0.0):
 
 def build_master(job):
     src, dst, corners, names, bars, *most = job
+    share, broken = None, set()                            # of the change to thicker bars, for a master that nobody drew
+    if isinstance(src, tuple): src, share, broken = mix(*src, names, bars)
     gs = GlyphSet(src + "/glyphs"); width = stem(gs); radius = width * RADIUS; lean = SLANT if "slnt-10" in src else 0.0
     letter = bowls(read(gs, BAR_GLYPH)[1], lean)
     # the masters of the fine-tuning axes only hold a difference to the default master, so they follow it
-    k = bars["k0"] if "Parametric Axes" in src or not letter else bar_factor(letter, bars)
+    k = share if share is not None else bars["k0"] if "Parametric Axes" in src or not letter else bar_factor(letter, bars)
     over = OVERSHOOT * max(0.0, -min(xy[1] for c in read(gs, "o")[1] for xy, typ in c if typ))
     heavy = min(1.0, max(0.0, (width / UPM - QUOTE_FROM) / (QUOTE_FULL - QUOTE_FROM)))
     quote = 1 - (1 - QUOTE) * heavy
@@ -949,8 +956,10 @@ def build_master(job):
             short = (CLOSE_DOTS if "yi" in (la.lower(), lb.lower()) else room) - (gap(la, lb) + v - total)
             if short > 0:
                 f = max(0.0, 1 - short / total); ra[1] = round(ra[1] * f); rb[0] = round(rb[0] * f); held.append((la, lb))
+    def left_out(n): return n in broken or any(left_out(c[0][0]) for c in done[n][2] if c[0][0] in done)
     for n in sorted(wanted):
         g, a, comps, round_ = done[n]; base.writeGlyph(n, g, draw(a, comps))
+        if broken and left_out(n): continue                # no round drawing here, so the font uses those around it
         letter, part = (follows(n) or (None, None)) if comps and not a else (None, None)
         if letter:                 # as much narrower as its letter, and the accents move with the outline; written in every master
             left, right = cut.get(letter, (0, 0))
@@ -965,25 +974,55 @@ def build_master(job):
     return os.path.basename(src), odd, held, {n: tuple(v) for n, v in cut.items()}
     return dst
 
-def mix(a, b, d, dst, names):
-    """Write a master that nobody drew: a + b - d, point by point (d is the default master). That is the shape the font
-    shows where both axes are moved at once. Kerning and the rest are those of a."""
+def recipe(text):
+    """The masters in an entry of CORRECT and how far to go to each: "wght1000*0.5+YOPQ25"."""
+    return [(p.split("*")[0], float(p.split("*")[1]) if "*" in p else 1.0) for p in text.split("+")]
+
+def mix(parts, default, dst, names, bars):
+    """Write a master that nobody drew: the default master plus the changes of the masters in parts, point by point. That is
+    the shape the font shows where their axes are moved at once. Kerning and the rest are those of the first one.
+    Returns its path, its share of the change to thicker bars and the letters with a collapsed stroke (COLLAPSE). The share is
+    what the masters add up to, but not more than its own B asks for. The thin-stroke axis does not count, or the thicker bars
+    would work against it."""
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.exists(dst): shutil.rmtree(dst)
-    shutil.copytree(a, dst)
-    ga, gb, gd, out = (GlyphSet(u + "/glyphs") for u in (a, b, d, dst))
-    add = lambda x, y, z: x + y - z
-    for n in names or ga.keys():
-        if n not in gb or n not in gd: continue
-        (g, ca, pa), (g1, cb, pb), (g0, cd, pd) = (read_file(x, n) for x in (ga, gb, gd))
-        if [len(c) for c in ca] != [len(c) for c in cb] or [len(c) for c in ca] != [len(c) for c in cd] or not len(pa) == len(pb) == len(pd): continue
-        contours = [[((add(x, u[0][0], v[0][0]), add(y, u[0][1], v[0][1])), typ) for ((x, y), typ), u, v in zip(c, c1, c0)] for c, c1, c0 in zip(ca, cb, cd)]
-        comps = [((args[0], tuple(add(x, y, z) for x, y, z in zip(args[1], u[0][1], v[0][1]))), kw) for (args, kw), u, v in zip(pa, pb, pd)]
-        g.width = add(getattr(g, "width", 0), getattr(g1, "width", 0), getattr(g0, "width", 0))
-        marks = [getattr(x, "anchors", None) or [] for x in (g, g1, g0)]
-        if marks[0] and len(marks[0]) == len(marks[1]) == len(marks[2]):
-            g.anchors = [{**m, "x": add(m["x"], u["x"], v["x"]), "y": add(m["y"], u["y"], v["y"])} for m, u, v in zip(*marks)]
-        out.writeGlyph(n, g, draw(contours, comps))
-    return dst
+    first = GlyphSet(parts[0][0] + "/glyphs"); sets = [(GlyphSet(p + "/glyphs"), f) for p, f in parts]; home = GlyphSet(default + "/glyphs")
+    r, w = UFOReader(parts[0][0]), UFOWriter(dst, formatVersion=3)
+    info = Glyph(); r.readInfo(info); w.writeInfo(info); w.writeGroups(r.readGroups()); w.writeKerning(r.readKerning()); w.writeLib(r.readLib())
+    out = w.getGlyphSet(); shape = lambda v: ([len(c) for c in v[1]], len(v[2]))
+    def add(n, sets):
+        """The glyph record, contours and parts of one glyph; the first master as it is if the drawings do not match."""
+        g, contours, comps = read_file(first, n)
+        if n not in home or any(n not in gs for gs, _ in sets): return g, contours, comps
+        base = read_file(home, n); got = [(read_file(gs, n), f) for gs, f in sets]
+        if any(shape(v) != shape(base) for v, _ in got): return g, contours, comps
+        total = lambda x, xs: x + sum((v - x) * f for v, (_, f) in zip(xs, got))
+        contours = [[(tuple(total(xy[j], [v[1][i][k][0][j] for v, _ in got]) for j in (0, 1)), typ) for k, (xy, typ) in enumerate(c)] for i, c in enumerate(base[1])]
+        comps = [((args[0], tuple(total(x, [v[2][i][0][1][j] for v, _ in got]) for j, x in enumerate(args[1]))), kw) for i, (args, kw) in enumerate(base[2])]
+        g.width = total(getattr(base[0], "width", 0), [getattr(v[0], "width", 0) for v, _ in got])
+        marks = getattr(base[0], "anchors", None) or []; others = [getattr(v[0], "anchors", None) or [] for v, _ in got]
+        if marks and all(len(o) == len(marks) for o in others):
+            g.anchors = [{**m, **{x: total(m[x], [o[i][x] for o in others]) for x in "xy"}} for i, m in enumerate(marks)]
+        return g, contours, comps
+    wide = lambda cs: max(xy[0] for c in cs for xy, _ in c) - min(xy[0] for c in cs for xy, _ in c)
+    least = COLLAPSE * wide(add(STEM_GLYPH, sets)[1]) / wide(read_file(home, STEM_GLYPH)[1]) if sum("Parametric Axes" in p for p, _ in parts) > 1 else 0.0
+    def collapsed(n, contours):
+        was, now = ([area(flatten(to_segments(c))) for c in cs] for cs in (read_file(home, n)[1] if n in home else [], contours))
+        ink = 1 if sum(was) > 0 else -1; return any(a * ink > 0 and b * ink < least * a * ink for a, b in zip(was, now))   # strokes, not counters
+    broken = set()
+    for n in sorted(set(names or first.keys()) | {BAR_GLYPH, STEM_GLYPH, "o", "n"}):   # with the letters that build_master measures
+        if n not in first: continue
+        g, contours, comps = add(n, sets); out.writeGlyph(n, g, draw(contours, comps))
+        if collapsed(n, contours): broken.add(n)
+    out.writeContents(); w.writeLayerContents(["public.default"]); w.close()
+    def own(contours):
+        m = bowls(contours); return bar_factor(m, bars) if m else None
+    share = bars["k0"]
+    for (p, f), (gs, _) in zip(parts, sets):
+        k = None if "Parametric Axes" in p else own(read_file(gs, BAR_GLYPH)[1])
+        if k is not None: share += f * (k - bars["k0"])
+    k = own(add(BAR_GLYPH, [s for s, (p, _) in zip(sets, parts) if BAR_AXIS not in os.path.basename(p)] or [(home, 1.0)])[1])
+    return dst, share if k is None else min(share, k), broken
 
 def closure(ufo, text):
     """Glyphs needed for text, including components."""
@@ -1027,17 +1066,17 @@ def main():
         s.filename, s.path = name, None
         r = SourceDescriptor(filename=name, layerName=LAYER, name=f"{s.name or name} round", location={**s.location, "ROND": 100})
         s.location = {**s.location, "ROND": 0}; ds.addSource(r)
-    # where two axes are moved at once the round changes of both add up: the long arm of r and the closer spacing of a heavy
-    # weight stay although CORRECT thins the stems again. A round drawing for that corner, made from its real shape, takes them back
-    paths = {os.path.basename(j[0]): j[0] for j in jobs}; flat = {s.filename: s for s in ds.sources if not s.layerName}
-    for one, two in CORRECT:
-        if one not in paths or two not in paths: continue
-        name = one[:-4] + "_" + two.replace("RobotoFlex_", "")
-        src = mix(paths[one], paths[two], default, os.path.join(a.out, "mixed", name), names)
-        jobs.append((src, os.path.join(a.out, name), corners, names, bars))
-        la, lb = flat[one].location, flat[two].location
-        where = {x: (la[x] if la[x] != home[x] else lb[x]) for x in home}
-        ds.addSource(SourceDescriptor(filename=name, layerName=LAYER, name=name[:-4] + " round", location={**where, "ROND": 100}))
+    # Where axes are moved together the round changes of all of them add up: the long arm of r and the closer spacing of a heavy
+    # weight stay although XOPQ thins the stems again, and the cuts at the stroke ends no longer meet, which leaves hooks and
+    # notches. A round drawing for such a place, made from its real shape, puts that right
+    paths = {os.path.basename(j[0])[len("RobotoFlex_"):-4]: j[0] for j in jobs}; where = {s.filename[len("RobotoFlex_"):-4]: s.location for s in ds.sources if not s.layerName}
+    for text in CORRECT:
+        parts = recipe(text)
+        if any(p not in paths for p, _ in parts): sys.exit(f"CORRECT names a master that does not exist: {text}")
+        name = "RobotoFlex_" + text.replace("*", "x").replace("+", "_") + ".ufo"
+        jobs.append((([(paths[p], f) for p, f in parts], default, os.path.join(a.out, "mixed", name)), os.path.join(a.out, name), corners, names, bars))
+        place = {x: home[x] + sum(f * (where[p][x] - home[x]) for p, f in parts) for x in home}
+        ds.addSource(SourceDescriptor(filename=name, layerName=LAYER, name=name[:-4] + " round", location={**place, "ROND": 100}))
     ds.addAxis(AxisDescriptor(tag="ROND", name="ROND", minimum=0, default=0, maximum=100, labelNames={"en": "Roundness"}))
     for i in ds.instances: i.location = {**i.location, "ROND": 0}
     if names: ds.rules, ds.instances = [], []
@@ -1051,7 +1090,7 @@ def main():
                 print(f"  {name}: {n} gives back {cut.get(n)}, held by {' '.join(x + '+' + y for x, y in held if n in (x, y)) or 'no pair'}")
             if k % 10 == 0 or k == len(jobs): print(f"{k}/{len(jobs)} masters", flush=True)
     for name, (light, heavy) in BETWEEN.items():
-        job = next((j for j in jobs if os.path.basename(j[0]) == name), None)
+        job = next((j for j in jobs if isinstance(j[0], str) and os.path.basename(j[0]) == name), None)
         if job and light in cuts and heavy in cuts:
             a0, b0 = cuts[light], cuts[heavy]
             most = {n: tuple((a0.get(n, (0, 0))[i] + b0.get(n, (0, 0))[i]) // 2 for i in (0, 1)) for n in set(a0) | set(b0)}

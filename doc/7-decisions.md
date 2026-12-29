@@ -325,6 +325,7 @@ Each entry: the decision, the reason, and what was rejected.
   draw changed letter shapes, so it cannot show the axes that change only heights.
 
 ### D36. Heavy weight with thinned stems gets its own round drawing
+(Extended by D37.)
 - **Decision:** the round design has a correction where weight is 1000 and `XOPQ` is 27 (`CORRECT` in `round_axis.py`).
   The shape there is not drawn by anyone: it is the heavy master plus the `XOPQ` master minus Regular, which is what
   the font shows at that point. It is rounded like any master, by its real stem thickness. Chosen by the owner on
@@ -335,6 +336,37 @@ Each entry: the decision, the reason, and what was rejected.
 - **Limits:** exact only at that corner. Between Regular and the corner the correction grows with both axes multiplied,
   so at weight 700 with `XOPQ` 53 part of the long arm remains. Display size, narrow and wide heavy styles, the other
   fine-tuning axes (`YOPQ` thins the bars) and thick stems at a light weight are not corrected.
+
+### D37. Round drawings for 25 places where axes are moved together
+- **Decision:** `CORRECT` in `round_axis.py` names 25 places instead of the one of D36: the four ends and four corners of `XOPQ`
+  and `YOPQ` at weight 1000, at weight 700 with large optical size and at weight 1000 with large optical size, and both thin
+  at Regular. The owner asked on 2026-12-29 to fix `r` at a low `YOPQ` and to check the other cases.
+- **Why:** each master is rounded well on its own, but the font adds up the changes of all moved axes. The cuts at a stroke end then
+  no longer meet, which shows as hooks and notches. Rounding the blended sharp letter directly gives a clean shape at the
+  same setting, so the rules are right and only drawings were missing.
+- **How the places were chosen:** every pair of ends of ten axes was measured first (141 pairs; those of weight, `XOPQ`,
+  `YOPQ` and grade are the worst, heights hardly matter). Then sets were calculated on a grid of 96 settings (four weights, three
+  optical sizes, ends and middle of `XOPQ` and `YOPQ`) with 23 letters, 2,208 cases. The rows with 1, 11 and 25 drawings were
+  measured on built fonts, the others only calculated. The last column counts cases more than 40 units
+  off that also got more than 25 units worse than before.
+
+  | Drawings | Mean distance | Over 40 units off | Got worse |
+  |---|---|---|---|
+  | 1 (D36) | 34 | 33% | |
+  | 11, picked one by one | 25 | 21% | 55 |
+  | 15 | 22 | 19% | 19 |
+  | 25 (chosen) | 18 | 14% | 5 |
+  | 26 to 28 | 16 to 20 | 12% to 16% | 8 to 38 |
+
+- **Letters left out:** adding up the changes can turn a very thin stroke inside out (the tail of `Q`, the slash, with both axes
+  thin). Such a letter gets no drawing at that place (`COLLAPSE`), so the font uses the drawings around it.
+- **Alternatives:** 11 places, picked by what helped most on average: built and rejected, because `S` at weight 1000 with both axes thin
+  got worse. Clean the sharp design too: no (rule 3: the small notch under the arm of sharp `r` is in Roboto Flex).
+- **Cost:** the font file grows from 5,422,288 to 6,369,068 bytes (17%), the page's web font with all axes from 2,520,992 to
+  2,917,136 (16%), and a full build took 23 minutes. The three other web fonts do not have these axes and stay about the same size.
+- **Limits:** a computed drawing is exact only at its own place. A small nick stays on the arm of `y` at weight 1000 with `XOPQ` 175.
+  A slight wave stays under the arm of `r` with thin bars, from the notch in the sharp design. Not corrected: `XTRA` with a heavy weight, grade together with a thick `XOPQ`, light weights, and narrow, wide and slanted
+  styles with moved fine-tuning axes.
 
 ### D31. The page loads a smaller web font and fetches the rest on demand
 - **Decision:** the landing page loads an upright web font with optical size 14 to 144 (847,304 bytes). Slanted

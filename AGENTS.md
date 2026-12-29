@@ -35,7 +35,7 @@ Run from the repository root. Python is `.venv\Scripts\python.exe -X utf8` (setu
 
 | Goal | Command | Time |
 |---|---|---|
-| Build everything and check it | `tools\build.py` | 7 to 22 min |
+| Build everything and check it | `tools\build.py` | 7 to 23 min |
 | Rebuild after a feature change only (it stops if kerning or groups changed) | `tools\build.py --quick` | about 2 min |
 | Try a shape change on a few letters | `tools\build.py --preview "їЖк"` | 30 to 70 s |
 | Run only the checks | `tools\build.py --check` | under 1 min |

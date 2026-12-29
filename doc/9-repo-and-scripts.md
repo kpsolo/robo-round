@@ -60,7 +60,7 @@ All run from the repository root with `.venv\Scripts\python.exe -X utf8`.
 
 | Script | What it does | Time |
 |---|---|---|
-| `build.py` | Whole font, then all checks. Keeps the last build as `build/previous.ttf` and the last ten in `build/versions/` | 7 to 22 min |
+| `build.py` | Whole font, then all checks. Keeps the last build as `build/previous.ttf` and the last ten in `build/versions/` | 7 to 23 min |
 | `build.py --quick` | Reuses the round outlines; for feature changes only. It stops if kerning or groups changed, because the width of heavy round letters depends on the kerning | about 2 min |
 | `build.py --preview "TEXT"` | Small font with only those characters, in `build/preview.ttf`; no checks. Text drawn with it may use only those characters | 30 to 70 s |
 | `build.py --check` | Runs the four checks on the current build | under 1 min |
@@ -89,7 +89,7 @@ Settings sit at the top of each script as named constants with a comment, for ex
 in `round_axis.py`, `QUOTE` (apostrophe and quote size in heavy styles; `QUOTES` and `LOW_QUOTES` list them), `TRIM` and `TRIM_FROM` (how much closer round letters stand, and from which weight), `STOP_TRIM` (the same for the comma and full stop), `BOWL` (how far the bowl of я follows its leg), `END_SPLIT` and `END_BEND` (the shape of hook ends), `SPLITS` and `SPLIT_FOLLOW` (extra points that keep stroke ends smooth between sharp and round), `AWAY` (a flared side beside a round corner, as at the foot of a), `ARM_OUT` and `NO_CAPS` (the arm of r), `JOIN` (the join of arm and tail in y), `K_OUT` (the upper arm of k), `X_OUT` and `X_EVEN` (how far the strokes of x lie flatter in heavy round styles, and how far they become equal and straight), `CLOSE`, `TIGHT_IN` and `BETWEEN` (room a kerned pair keeps), `QUOTE_DROP` (how low the round apostrophe stands) and `HOLE` (which counters are rounded) in `round_axis.py`, `SET` (kerning chosen by eye) in `latin_kerning.py`, `DOT_GAP` and `MERGED` in `ukrainian.py`, `ROOM` for single pairs that need more space.
 
 Many settings of `round_axis.py` can be set for one run with an environment variable of the same name and the prefix
-`ROUND_` (`ROUND_X_OUT=0.25`, `ROUND_ARM_OUT`, `ROUND_SPLITS`, `ROUND_CORRECT=` to leave out the correction of D36, ...; search the script for `environ`). That is how
+`ROUND_` (`ROUND_X_OUT=0.25`, `ROUND_ARM_OUT`, `ROUND_SPLITS`, `ROUND_CORRECT=` to leave out the computed drawings of D36 and D37, or `ROUND_CORRECT="wght1000+XOPQ27 wght1000*0.5+YOPQ25"` to name others, ...; search the script for `environ`). That is how
 options are built for the owner to choose from: one `--preview` per value, each copied aside, then one picture.
 The value in the script is the one that ships.
 

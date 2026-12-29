@@ -94,7 +94,7 @@ so one path can be restored without losing other work.
 
 ## 4. Try it small, offer choices, then build
 
-A full build takes 7 to 22 minutes, a preview under a minute. So settle the shape on previews, and run the
+A full build takes 7 to 23 minutes, a preview under a minute. So settle the shape on previews, and run the
 full build once.
 
 - **Preview.** `tools/build.py --preview "axisхХ"` writes `build/preview.ttf` with only those characters.
