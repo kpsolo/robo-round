@@ -20,6 +20,8 @@ landing page lives in a separate public repository, `kpsolo/round-sans`.
 | `tools/` | Scripts that change the sources, build the font and check it. See [doc/9](doc/9-repo-and-scripts.md) |
 | `build/` | Everything generated. Ignored by git. Never edit it |
 | `doc/` | Knowledge and logs. Start at [doc/README.md](doc/README.md) |
+| `doc/references/` | Pictures of other round fonts to compare with. Other people's work: never publish them |
+| `site/` | Source of the landing page and its tools. Another session edits it in its own working copy; see [doc/9](doc/9-repo-and-scripts.md) |
 | `.claude/skills/fix-font-letters/` | Working method for letter fixes, with a picture-comparison script |
 
 File names still say `RobotoFlex_...`; the designspace and the tools rely on them. Do not rename them.
@@ -30,9 +32,9 @@ Run from the repository root. Python is `.venv\Scripts\python.exe -X utf8` (setu
 
 | Goal | Command | Time |
 |---|---|---|
-| Build everything and check it | `tools\build.py` | 6 to 8 min |
+| Build everything and check it | `tools\build.py` | 7 to 22 min |
 | Rebuild after a feature change only (it stops if kerning or groups changed) | `tools\build.py --quick` | about 2 min |
-| Try a shape change on a few letters | `tools\build.py --preview "їЖк"` | about 20 s |
+| Try a shape change on a few letters | `tools\build.py --preview "їЖк"` | 30 to 70 s |
 | Run only the checks | `tools\build.py --check` | under 1 min |
 | Try every axis by hand, compare with older builds | open `build\tester.html` in a browser | written by every build |
 | List uneven kerning (a report, not a gate) | `tools\check_uniformity.py build\RoundSans-ROND.ttf` | about 1.5 min |
@@ -53,12 +55,14 @@ A full build belongs in the background. Never run two builds at once; `build.py`
 4. **Generated data has an order:** `latin_kerning.py`, `ukrainian.py`, `cyrillic_kerning.py`,
    `ukrainian_pairs.py`, then the build. After changing one, run the ones after it. `build.py` stops if any is out of date.
 5. **Measure, then look.** Run all checks, then render the result and look at it in the user's style and
-   in the extremes. A passing check only covers what someone thought to measure.
+   in the extremes. A passing check only covers what someone thought to measure. No check covers the shapes
+   between sharp and round: for a change to the rounding, look at roundness 30, 55 and 80 in heavy styles too.
 6. **A failing check is a question.** Find out whether the font or the check is wrong before changing
    either. Never loosen a limit just to pass. Real limits that stay are named in the check and listed
    in [doc/5](doc/5-our-font-todo.md).
 7. **Ask when a request is unclear.** For a marked-up screenshot, send an enlarged render and offer
-   concrete choices. A wrong guess costs a full rebuild.
+   concrete choices. A wrong guess costs a full rebuild. When the amount is a matter of taste, build two or
+   three previews and let the owner pick from one picture (the skill says how).
 8. **Commit and push only when asked.** Nothing public (the landing page, repository visibility) changes
    without the owner's yes.
 9. **License.** The font stays under the SIL Open Font License. Keep the original copyright and designer
@@ -84,5 +88,8 @@ Write in short, plain sentences. State numbers you measured, and mark a point `[
 - No native reader has reviewed the Ukrainian letters.
 - The font has not been opened in Runebender at full size, or tested in design apps such as Figma.
 - Estimated kerning values passed the checks, but nobody has judged every style by eye.
+- German and Turkish have every letter and mark (checked 2026-12-28). The kerning of their accented pairs was not
+  looked at, and no native reader has seen them.
+- The landing page was not tried in real Safari or on a physical phone.
 - The name "Round Sans" is not unique. Choose a more distinctive one before a public release
   (`tools/rename.py`).

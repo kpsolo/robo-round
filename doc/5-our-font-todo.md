@@ -1,8 +1,10 @@
 # 5. To do in our font
 
-State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers are [measured].
+State on 29 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers are [measured].
 
 **Good news:** all 33 Ukrainian letters, ₴, №, « » „ “ and all three apostrophes are there.
+German and Turkish are complete too (checked 2026-12-28): `ÄÖÜäöüß ẞ`, `ÇĞİÖŞÜçğıöşü`, `âîû`, `₺`, and with Turkish or
+Azerbaijani set as the language `fi` and `ffi` do not join. The kerning of accented pairs was not looked at.
 
 ## Fixed
 
@@ -36,6 +38,8 @@ State on 27 December 2026, checked in `build/RoundSans-ROND.ttf`. All numbers ar
 | The arm of round `r` was a short pointed wedge in heavy styles | The arm is 60% longer from weight 800 up (first 80%; the owner asked for a little shorter on 2026-12-28) (`ARM_OUT`; nothing at Regular) and the letter is as much wider; its end keeps the plain corner rounding (`NO_CAPS`), which gives a level top and a blunt round end. `ŕ`, `ř`, `ŗ` follow |
 | Round `y` and `у` had a notch where the arm meets the tail in heavy styles: the drawing has a step of 21 units there and its inner corner is never rounded | In heavy round masters the last curve of the tail is redrawn to run into the arm 0.3 stems up it (`JOIN`, `JOINS`; nothing at Regular) |
 | The upper arm of round `k` and `к` stopped short of the leg in heavy styles: its pointed corner is cut off (211 units in Black) | In heavy round masters the end of the arm moves 15% of its length further out (`K_OUT`, `K_OUTS`) and the arm keeps the thickness of the leg (`ARM`). The owner chose this length and asked for the same thickness as the leg |
+| Round `x`, `X`, `х`, `Х` were pinched in heavy styles: rounding cuts the pointed corners of the four arms, which took 25% of the width in wide Black (1334 to 1000 units), where `v` loses 13% | In heavy round masters the two strokes lie flatter at the same thickness: their ends move out by 60% of what rounding took off that side (`X_OUT`, `X_OUTS`). Wide Black `x` is now 1139 units, 85% of the sharp width; Black 87%, Bold 86%, display Bold 84%, condensed display Bold 88%. Nothing at Regular, full from weight 800. The owner chose this amount from three pictures on 2026-12-29 |
+| Round `x` seemed to lean in Black, most at display size: one stroke is a third thicker than the other (387 and 288 units in Black), and the thinner one is drawn in two halves shifted 76 units against each other. With flat ends that looks right; with round ends the four lobes differ in size and place | In heavy round masters both strokes get the mean thickness and each becomes one straight band (`X_EVEN`). The owner saw three widths for display Black on 2026-12-29 and kept the rule of the text styles there (79% of sharp) |
 | In slanted bold round styles the feet of `Д`, `Ц`, `Щ` ran into the next letter (`віддати`) | Side room that rounding opened is measured along the slant, so a rounded top corner no longer counts as room for the foot |
 | Between sharp and round (roundness about 20 to 80) heavy stroke ends had a notch and a small knob: `a`, `s`, `c`, `e` and others. A cut that runs round a curved side met the cap at an angle in the shapes between | Up to 3 curves on each side of a rounded corner get one more point (`SPLITS`). Each curve under the cut becomes the part of the round end that turns the same way, so sharp and round have the same direction at every point. Full roundness and the sharp design look as before. Steps that reshape a letter afterwards (bowl of я, arm of r) move such a curve as one (`move_points`). The font file grew from 4.47 to 5.37 MB |
 | Between sharp and round the foot of `a` had a bump on the right in heavy styles: the flare of the sharp foot stood at half its size beside a half round corner | A side that bends away from its corner under the cut (`AWAY`, more than 5 degrees) is spread over the first 40% of the round end, piece by piece by length. In between, the bend out and the bend in cancel and the side runs straight into the corner. Full roundness is unchanged |
@@ -91,6 +95,11 @@ That master has no kerning of its own.
   the same way in the sharp design (the base font's Black spacing); the closer round spacing gave back the room
   rounding had opened. The guard covers only pairs with explicit kerning. The owner saw a picture on 2026-12-27
   and chose to publish as is. A fix would be a minimum gap for every pair in round, or kerning in heavy masters.
+- In display Black the round `x` stands about 134 units from a stem (`nx`, `xi`), where `nn` is 85 and the sharp `nx` is 30. `ox` is kerned by -110 units
+  there, for the pointed corners of the sharp `x`; with round ends that pair is already at its limit (26 units), so `x` cannot give back
+  side room on that side. Kerning is the same for sharp and round. `ROUND_SHOW="x"` lists the pairs that hold a letter.
+- In condensed display Black the round `ox` and `xo` are 5 and 4 units apart (19 before the wider `x`; the sharp pair 10, round `oo` 8,
+  `nn` 14). Every pair is that tight in this style. In condensed display Bold `ox` is 23 units (`nn` 46, before 51).
 - The Cyrillic check measures a fixed list of pairs. `дд` and `Цд` are not on it, so it did not see the slanted feet collide.
 - With the longer arm of `r`, a comma or full stop after it stands further from the stem than before.
 - The bowl rule covers `я` and `Я` only. Latin `R`, their mirror image, is unchanged; nobody has asked for it.
@@ -116,6 +125,12 @@ widest Black at display size; the original has 0 there.
 | 6 | Д and Л almost touch the capital before them at display size: `ЕЛ` 12 units and `ЕД` 13 at weight 600, where `нн` is 186 | Ukrainian headlines | Push these pairs apart. `check_uniformity.py --style "wght=600,opsz=144"` lists them |
 | 7 | Cyrillic letters are kerned differently from the Latin letters of the same shape at display size: `ET` +87, `ЕТ` 0. The check finds 130 such groups | English and Ukrainian headlines are spaced differently | Let `cyrillic_kerning.py` take the display values too, then run `check_uniformity.py` |
 | 8 | 693 pairs almost touch in 22 styles, most of them thin or condensed at display size (`AA` 0 units in thin condensed). The original has the same | Thin headlines | Decide per style whether to push them apart; the check lists them, worst style first |
+| 9 | Round `ҳ`, `Ҳ`, `ӿ`, `Ӿ` keep the pinched shape that `х` had in heavy styles: they are drawn apart, with a descender or a bar | Tajik, Uzbek and Nivkh headlines | Lay their strokes flatter as in `x_out`, and move the descender with the foot |
+| 10 | No check looks at the shapes between sharp and round. `check_round.py` passes with `SPLITS` 0, when heavy stroke ends have a notch and a knob at roundness 20 to 80 | A change to the rounding can bring the notches back unseen | A check that measures the turn of the outline at heavy stroke ends at roundness 30, 55 and 80. Until then: pictures |
+| 11 | A small kink at the end of the arm of round `r` near roundness 55, heavy styles. It was there before the extra points | Bold headlines at half roundness | Treat the arm end like the stroke ends of D30 |
+| 12 | The foot corner of `a` looks a little tighter than that of `n` at roundness 56, heavy styles | The same | Compare the two cuts in `round_contour` |
+| 13 | Round `v`, `y`, `k`, `V`, `A`, `K` are 11 to 16% narrower than sharp in Black, for the same reason as `x` was (25%). Nobody has asked for a change | Text reflows when roundness changes | The strokes could lie flatter, as in `x_out` (D32) |
+| 14 | A full build takes 7 to 22 minutes (eight builds on 2026-12-28 and 29: 399 to 1299 s). Most letters do not change between builds | Every fix waits for it | Keep the round drawing of a glyph whose source and settings did not change. Profile first (lesson in [doc/8](8-fix-log.md)) |
 
 ## Bulgarian and Serbian are nearly free
 

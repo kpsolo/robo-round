@@ -45,9 +45,14 @@ Outer corners are rounded and stroke ends become semicircles; inner corners stay
 true ovals of the same size, and the upper arms of К, Ж and Latin K get about the thickness of the lower legs (`ARM`).
 The largest corner radius is set by `RADIUS` at the top of the script.
 
+Heavy round letters get a few more changes so they keep their size and stand as close as the sharp ones: a longer arm
+for `r` and `k`, flatter strokes for `x`, a narrower bowl for `я`, less side room (decisions D24 to D32 in
+[doc/7](doc/7-decisions.md)). Curves beside a rounded corner have one more point, so the shapes between sharp and round
+stay smooth (D30).
+
 ### Build
 
-One command builds the font and runs every check (6 to 8 minutes). `--quick` is for feature
+One command builds the font and runs every check (7 to 22 minutes, measured in December 2026). `--quick` is for feature
 changes only, `--preview "TEXT"` builds a few characters, `--check` only runs the checks:
 
 ```powershell
@@ -63,7 +68,7 @@ The single steps, if you need them. Quick test with a few characters (well under
 .venv\Scripts\fontc.exe build\proto\Round.designspace -o build\proto.ttf -b build\protowork
 ```
 
-Whole font (about nine minutes the first time, about two after that):
+Whole font (these two steps are most of the build time):
 
 ```powershell
 .venv\Scripts\python.exe -X utf8 tools\round_axis.py round-sans\sources\RoundSans.designspace build\round --jobs 8

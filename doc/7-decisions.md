@@ -243,6 +243,31 @@ Each entry: the decision, the reason, and what was rejected.
   master to master; that failed `check_round.py` for `З`, `Ҙ`, `₡` at slant -10, weight 700. At 0.6 the largest
   difference measured is 0.8 units and the check passes.
 
+### D32. The strokes of round x lie flatter in heavy styles
+- **Decision:** in heavy round masters each stroke of `x` and `X` is turned about its own middle and widened so its
+  thickness stays. Its ends move out by 60% of what rounding took off that side of the letter (`X_OUT`); the tool
+  rounds the letter once to measure that, then again. `х`, `Х` and `Χ` are made from them. The owner chose the
+  amount from three pictures on 2026-12-29.
+- **Why:** rounding cuts the pointed corner of each arm, and the round cap must stay inside the height. Round `x` was 25%
+  narrower than sharp `x` in wide Black (1334 to 1000 units) and looked pinched beside `a` and `s`.
+- **Alternatives, measured in wide Black:** the chosen amount gives 1150 units (86% of sharp); more gives 1237 (93%)
+  with strokes at about 45 degrees; still more gives 1329 (100%), and the letter starts to look like a multiplication
+  sign. Stretching the whole letter sideways makes the strokes thicker (lesson in doc/8).
+- **Equal, straight strokes:** in Black one stroke of `x` is a third thicker than the other, and the thinner one is drawn in
+  two shifted halves, so that it seems to run straight through the thick one. With round ends the four lobes then differ
+  in size and place, and the letter seemed to lean. In heavy round masters both strokes get the mean thickness and each
+  becomes one straight band (`X_EVEN`). The loss is measured after that step.
+- **Display Black:** the owner found `x` still small there, saw three widths (79%, 84% and 88% of sharp) and kept the
+  rule of the text styles (79%) on 2026-12-29. A wider `x` would not stand closer: see the known limit in doc/5.
+- **The master between two others:** display Bold (`opsz144_wght700`) gets the mean strength of display Regular and display
+  Black, as it does for side room (`BETWEEN`). At full strength its change reached condensed display Bold, which has no
+  master of its own: `x` was 93% of sharp there and `ox` 11 units apart. Now 88% and 23 units.
+- **Rejected rule:** the pictures were made with ends moved out by 15% of half the letter's width. That is the same in
+  wide Black, but in condensed display Bold, where rounding takes little, it made round `Х` wider than sharp `Х`
+  (104%) and put it 9 units from the dots of `ї`; `check_cyrillic.py` failed. A share of the loss cannot do that.
+- **Limits:** the sharp design and Regular do not change. `v`, `y`, `k`, `V`, `A` lose 11 to 16% and stay as they are.
+  `ҳ`, `Ҳ`, `ӿ`, `Ӿ` are drawn apart and keep the old shape (doc/5, still to do).
+
 ## Name, license, publishing
 
 ### D16. The font is called Round Sans, version 0.100
