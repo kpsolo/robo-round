@@ -1,7 +1,6 @@
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const root = document.documentElement;
 const press = (buttons, active) => buttons.forEach(b => b.setAttribute("aria-pressed", String(b === active)));
 
 /* ---- Extra fonts. The page loads upright letters for sizes from 14 up; the rest arrives when a visitor asks for it.
@@ -20,12 +19,55 @@ for (const input of controls) {
   if (range) [input.min, , input.max] = range;
 }
 
+/* A browser needs about 5 ms to set text at an axis value it has not used before, and the page has some
+   40 text styles. So each frame redraws what fits into its budget: text on screen first, in turn, and
+   the rest once the slider rests. */
+const BUDGET = 8;
+const texts = $$(".bar-name, .hero h1 span, h2, h3, .cut, #sample, .weight-list li, .yi-big, .spec, blockquote, .big")
+  .map(el => ({ el, els: [el], rows: el.matches(".weight-list li"), rond: 100, width: 100, seen: !!el.closest(".bar, .hero") }));
+/* The character grid is redrawn in groups of cells. */
+const grid = $("#grid"), gridArea = { el: grid, seen: false };
+const cells = [];
+/* Panels and controls are quick to draw. Those on screen change at once. */
+const areas = $$(".bar, main > section, .license").map(el => ({ el, rond: 100, seen: el.matches(".bar, .hero") }));
+let turn = 0, rested = true, frame = 0, restTimer;
+const stale = t => t.rond !== values.ROND || (t.rows && t.width !== values.listwdth);
+function redraw() {
+  frame = 0;
+  const end = performance.now() + BUDGET;
+  for (const a of areas) if ((a.seen || rested) && a.rond !== values.ROND) a.el.style.setProperty("--r", (a.rond = values.ROND) / 100);
+  const all = [...texts, ...cells];
+  const due = t => ((t.area ?? t).seen || rested) && stale(t);
+  for (let n = 0; n < all.length; n++, turn++) {
+    const t = all[turn %= all.length];
+    if (!due(t)) continue;
+    if (performance.now() > end) break;
+    t.rond = values.ROND;
+    for (const el of t.els) el.style.setProperty("--rond", t.rond);
+    if (t.rows) t.el.style.setProperty("--listwdth", t.width = values.listwdth);
+    t.els[0].getBoundingClientRect();   // lay it out now, so the clock counts it
+  }
+  if (all.some(due)) redrawSoon();
+}
+function redrawSoon() { frame ||= requestAnimationFrame(redraw); }
+const byElement = new Map([...texts, ...areas, gridArea].map(item => [item.el, item]));
+const watch = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) byElement.get(target).seen = isIntersecting;
+  redrawSoon();
+});
+for (const el of byElement.keys()) watch.observe(el);
+
 function set(axis, value) {
   values[axis] = Number(value);
-  root.style.setProperty("--" + axis.toLowerCase(), value);
+  if (axis === "ROND" || axis === "listwdth") {
+    rested = false;
+    clearTimeout(restTimer);
+    restTimer = setTimeout(() => { rested = true; redrawSoon(); }, 200);
+    redrawSoon();
+  } else $("#sample").style.setProperty("--" + axis, value);
+  if (axis === "ROND") press($$("[data-rond]"), $(`[data-rond="${value}"]`));
   for (const el of controls) if (el.dataset.axis === axis && el.value !== String(value)) el.value = value;
   for (const el of $$(`[data-out="${axis}"]`)) el.textContent = Math.round(value);
-  if (axis === "ROND") press($$("[data-rond]"), $(`[data-rond="${value}"]`));
   $("#css-out").textContent = css();
   showWait();
 }
@@ -44,55 +86,76 @@ function needFull() {
     () => { full = "not loaded"; },
   ).then(showWait);
 }
-const css = () => `font-variation-settings: ` +
-  ["wght", "wdth", "opsz", "slnt", "ROND"].map(a => `"${a}" ${Math.round(values[a])}`).join(", ") + ";";
+const css = (v = values) => `font-variation-settings: ` +
+  ["wght", "wdth", "opsz", "slnt", "ROND"].map(a => `"${a}" ${Math.round(v[a])}`).join(", ") + ";";
 
 for (const axis in values) set(axis, values[axis]);
+/* At most one update a frame, with the newest value. */
+const waiting = new Map();
+function setSoon(axis, value) {
+  if (!waiting.size) requestAnimationFrame(() => {
+    const now = [...waiting];
+    waiting.clear();
+    for (const change of now) set(...change);
+  });
+  waiting.set(axis, value);
+}
 document.addEventListener("input", e => {
   if (!e.target.dataset.axis) return;
   opening = false;
   const { axis } = e.target.dataset, value = Number(e.target.value);
   /* Optical size: start on the way down, so the font is here by 14. */
   if (axis === "slnt" || (axis === "opsz" && value < Math.min(values.opsz, 36))) needFull();
-  set(axis, value);
+  setSoon(axis, value);
 });
 for (const b of $$("[data-rond]")) b.addEventListener("click", () => { opening = false; set("ROND", b.dataset.rond); });
 
 /* ---- Opening: the page starts sharp and rounds itself once. ---- */
 let opening = !matchMedia("(prefers-reduced-motion: reduce)").matches && scrollY < 100 && !location.hash;
-if (opening) {
-  set("ROND", 0);
-  const run = () => {
-    const start = performance.now() + 500;
-    const step = now => {
-      if (!opening) return;
-      const t = Math.min(1, Math.max(0, (now - start) / 1400));
-      set("ROND", Math.round(100 * (1 - (1 - t) ** 3)));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  document.fonts.load('1em "Page Font"').then(run, run);
-}
+if (opening) set("ROND", 0);
+const fontReady = document.fonts.load('1em "Page Font"').catch(() => {});
+const opened = fontReady.then(() => new Promise(done => {
+  const start = performance.now() + 500;
+  requestAnimationFrame(function step(now) {
+    if (!opening) return done();
+    const t = Math.min(1, Math.max(0, (now - start) / 1400));
+    set("ROND", Math.round(100 * (1 - (1 - t) ** 3)));
+    if (t < 1) requestAnimationFrame(step); else done();
+  });
+}));
 
-/* ---- Large text can rewrap as it rounds. Reserve its tallest height, so nothing below it moves. ---- */
-const large = $$("h2, blockquote");
-let heldWidth = 0;
-function hold() {
-  if (heldWidth === innerWidth) return;
-  heldWidth = innerWidth;
-  for (const el of large) el.style.minHeight = "";
-  const tallest = large.map(() => 0);
-  for (const rond of [0, 25, 50, 75, 100]) {
-    root.style.setProperty("--rond", rond);
-    large.forEach((el, i) => { tallest[i] = Math.max(tallest[i], el.getBoundingClientRect().height); });
-  }
-  root.style.setProperty("--rond", values.ROND);
-  large.forEach((el, i) => { el.style.minHeight = tallest[i] + "px"; });
+/* ---- Large text can rewrap as it rounds. Reserve its tallest height, so nothing below it moves.
+   One measurement at a time, so the page keeps answering. Not before the font is here: heights measured
+   in the system font would be wrong and stay. ---- */
+const cssOut = $("#css-out");
+const large = [...$$("h2, blockquote"), $("#sample"), cssOut];
+const longest = { wght: 1000, wdth: 100, opsz: 100, slnt: -10, ROND: 100 };
+function heightAt(el, rond) {
+  const before = [el.style.getPropertyValue("--rond"), el.style.minHeight];
+  el.style.setProperty("--rond", rond);
+  el.style.minHeight = "";
+  if (el === cssOut) el.textContent = css(longest);
+  const { height } = el.getBoundingClientRect();
+  if (el === cssOut) el.textContent = css();
+  el.style.setProperty("--rond", before[0]);
+  el.style.minHeight = before[1];
+  return height;
 }
-/* Only once the font is here: heights measured in the system font would be wrong and stay. */
-let holdTimer;
-document.fonts.load('1em "Page Font"').then(hold, hold).then(() => addEventListener("resize", () => {
+let heldWidth = 0, holdTimer;
+async function hold() {
+  if (heldWidth === innerWidth) return;
+  const width = heldWidth = innerWidth;
+  for (const el of large) {
+    let tallest = 0;
+    for (const rond of el === cssOut ? [100] : [0, 25, 50, 75, 100]) {
+      tallest = Math.max(tallest, heightAt(el, rond));
+      await new Promise(next => setTimeout(next));
+      if (heldWidth !== width) return;
+    }
+    el.style.minHeight = tallest + "px";
+  }
+}
+opened.then(hold).then(() => addEventListener("resize", () => {
   clearTimeout(holdTimer);
   holdTimer = setTimeout(hold, 150);
 }));
@@ -144,7 +207,6 @@ $("#four").addEventListener("change", e => { $("#yi-word").style.fontFeatureSett
 $("#kern").addEventListener("change", e => { $("#kern-word").style.fontKerning = e.target.checked ? "" : "none"; });
 
 /* ---- Characters ---- */
-const grid = $("#grid");
 const inspect = button => {
   press($$("[aria-pressed=true]", grid), null);
   $$("[tabindex='0']", grid).forEach(b => { b.tabIndex = -1; });
@@ -162,10 +224,14 @@ const showGroup = group => {
     b.title = name;
     b.setAttribute("aria-label", name);
     b.setAttribute("aria-pressed", "false");
+    b.style.setProperty("--rond", values.ROND);
     b.value = cp.toString(16).toUpperCase().padStart(4, "0");
     b.textContent = (group.name === "Combining marks" ? "o" : "") + String.fromCodePoint(cp);
     return b;
   }));
+  cells.length = 0;
+  for (let i = 0; i < grid.children.length; i += 24)
+    cells.push({ els: [...grid.children].slice(i, i + 24), area: gridArea, rond: values.ROND });
   inspect(grid.firstChild);
 };
 FONT.groups.forEach((group, i) => {
