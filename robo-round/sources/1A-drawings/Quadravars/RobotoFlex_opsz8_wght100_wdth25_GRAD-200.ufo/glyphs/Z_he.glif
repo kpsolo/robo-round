@@ -24,10 +24,10 @@
       <point x="797.75" y="713.5" type="line"/>
     </contour>
     <contour>
-      <point x="117.75" y="0.0" type="line"/>
-      <point x="-15.25" y="-8.5" type="line"/>
-      <point x="500.75" y="789.0" type="line"/>
-      <point x="596.0" y="745.0" type="line"/>
+      <point x="-6.25" y="0" type="line"/>
+      <point x="510.75" y="780.5" type="line"/>
+      <point x="593.75" y="745" type="line"/>
+      <point x="101" y="0" type="line"/>
     </contour>
     <contour>
       <point x="797.75" y="793.25" type="line"/>

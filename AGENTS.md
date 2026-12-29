@@ -40,6 +40,7 @@ Run from the repository root. Python is `.venv\Scripts\python.exe -X utf8` (setu
 | Try a shape change on a few letters | `tools\build.py --preview "їЖк"` | 30 to 70 s |
 | Run only the checks | `tools\build.py --check` | under 1 min |
 | Try every axis by hand, compare with older builds | open `build\tester.html` in a browser | written by every build |
+| Find contours that start at different points in different masters | `tools\fix_start_points.py robo-round\sources\RoboRound.designspace --check` | several minutes |
 | List uneven kerning (a report, not a gate) | `tools\check_uniformity.py build\RoboRound-ROND.ttf` | about 1.5 min |
 | One pair in every style | `tools\check_uniformity.py build\RoboRound-ROND.ttf --pair KA` | 20 s |
 | Before-and-after picture | `.claude\skills\fix-font-letters\scripts\compare.py --font build\previous.ttf --font build\RoboRound-ROND.ttf --text "..." --out shot.png` | seconds |

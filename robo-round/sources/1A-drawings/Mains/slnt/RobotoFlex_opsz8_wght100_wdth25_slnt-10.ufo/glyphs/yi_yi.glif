@@ -17,10 +17,10 @@
 			<point x="124" y="1390"/>
 		</contour>
 		<contour>
-			<point x="26" y="0" type="line"/>
 			<point x="218" y="1089" type="line"/>
 			<point x="317" y="1089" type="line"/>
 			<point x="125" y="0" type="line"/>
+			<point x="26" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="405" y="1425" type="qcurve" smooth="yes"/>
@@ -39,10 +39,10 @@
 			<point x="398" y="1390"/>
 		</contour>
 		<contour>
-			<point x="434" y="0" type="line"/>
 			<point x="626" y="1089" type="line"/>
 			<point x="725" y="1089" type="line"/>
 			<point x="533" y="0" type="line"/>
+			<point x="434" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="783" y="1425" type="qcurve" smooth="yes"/>
