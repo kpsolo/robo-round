@@ -215,6 +215,12 @@ output { font-variant-numeric: tabular-nums; }
 .grid button:hover { background: var(--blossom); }
 .grid button[aria-pressed="true"] { background: var(--pine); color: var(--white); }
 
+/* Contribute */
+.contribute { background: var(--blossom); }
+.contribute .lead { margin-top: 1.5rem; max-width: 34rem; }
+.contribute h3 { margin-bottom: .4rem; }
+.contribute .actions { margin-top: 2.5rem; }
+
 /* License */
 .license { background: var(--pine); color: var(--mint); }
 .license .button { background: var(--mint); border-color: var(--mint); color: var(--pine); }
